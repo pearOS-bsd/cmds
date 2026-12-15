@@ -1,0 +1,21 @@
+name: build and diff against Apple's tools
+on:
+  push:
+    branches: [shell-tools]
+    paths: ['tools/**', 'tests/**', 'manifest/**', 'include/**', 'generated/**', 'upstream/**', '.github/workflows/diff.yml']
+  workflow_dispatch:
+jobs:
+  macos:
+    runs-on: macos-15-intel
+    steps:
+      - uses: actions/checkout@v4
+      - name: build
+        run: for r in shell_cmds file_cmds text_cmds; do python3 tools/build.py $r --out out -j 3 | tail -n 15; done
+      - name: diff against the system tools
+        run: |
+          for r in shell_cmds file_cmds text_cmds; do
+            python3 tests/difftest.py --ours out/$r --work "$RUNNER_TEMP/w" --report out/r_$r.json tests/cases/$r.txt | grep -v '^PASS' || true
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: reports, path: out/r_*.json }

@@ -62,12 +62,41 @@ def resolve(s):
     if len(c) == 1: return c[0]
     return None
 
+_hdirs = None
+def header_dirs():
+    # every directory of the project that holds a header (Apple's Xcode projects use per-target search paths)
+    global _hdirs
+    if _hdirs is None:
+        _hdirs = []
+        for dp, dn, fn in os.walk(src):
+            dn[:] = [d for d in dn if d not in ('tests', 'test', '.git')]
+            if any(f.endswith('.h') for f in fn): _hdirs.append(dp)
+        _hdirs.sort()
+    return _hdirs
+
+VERSIONS = {'shell_cmds': '329', 'file_cmds': '479', 'system_cmds': '1042.120.1', 'text_cmds': '199',
+            'network_cmds': '741.100.2', 'adv_cmds': '237', 'diskdev_cmds': '757'}
+def xcconfig(path, seen=None):
+    """Read an .xcconfig (with #include) into a dict of key -> string."""
+    d = {}
+    if not path or not os.path.exists(path): return d
+    for ln in open(path, errors='replace'):
+        ln = ln.split('//')[0].strip()
+        m = re.match(r'#include\s+"(.+)"', ln)
+        if m: d.update(xcconfig(os.path.join(os.path.dirname(path), m.group(1)))); continue
+        m = re.match(r'([A-Z0-9_]+)(\[[^\]]*\])?\s*=\s*(.*)$', ln)
+        if m and not m.group(2): d[m.group(1)] = m.group(3).replace('$(RC_ProjectSourceVersion)', VERSIONS.get(a.repo, '1')).replace('$(inherited)', '')
+    return d
+
 def build(name):
     t = man[name]; ov = overrides.get(name, {})
     st = {}
     st.update(proj); st.update(t.get('settings', {}))
+    xc = xcconfig(os.path.join(src, t['xcconfig'])) if t.get('xcconfig') else {}
+    for k in ('OTHER_CFLAGS', 'OTHER_LDFLAGS', 'GCC_PREPROCESSOR_DEFINITIONS', 'HEADER_SEARCH_PATHS'):
+        if k in xc: st[k] = (lst(st.get(k)) if k != 'GCC_PREPROCESSOR_DEFINITIONS' else []) + shlex.split(xc[k])
     defs = []
-    for k in (proj, t.get('settings', {})):
+    for k in (proj, t.get('settings', {}), {'GCC_PREPROCESSOR_DEFINITIONS': xc.get('GCC_PREPROCESSOR_DEFINITIONS', '')}):
         defs += [d for d in lst(k.get('GCC_PREPROCESSOR_DEFINITIONS')) if '$(' not in d]
     cf = clean(lst(st.get('OTHER_CFLAGS')))
     lf = clean(lst(st.get('OTHER_LDFLAGS')))
@@ -78,20 +107,26 @@ def build(name):
     prod = ov.get('product') or st.get('PRODUCT_NAME', name)
     if prod.startswith('$('): prod = name
     if ov.get('skip'): return name, 'SKIP', ov['skip']
+    if all(('/tests/' in x or x.startswith('Derived Files')) for x in srcs): return name, 'SKIP', 'test helper'
     tmp = os.path.join(out, '.obj', name); os.makedirs(tmp, exist_ok=True)
     base = ['clang', '-arch', arch, '-isysroot', sdk, '-mmacosx-version-min=' + str(st.get('MACOSX_DEPLOYMENT_TARGET', '14.0')),
             '-O2', '-g0', '-w', '-std=' + std, '-I' + src, '-I' + os.path.join(src, name)]
+    base += ['-I' + os.path.join(root, 'include')] + ['-I' + d for d in header_dirs() if d.startswith(os.path.join(src, name) + '/')]
+    base += ['-I' + d for d in header_dirs() if not d.startswith(os.path.join(src, name) + '/')]
     base += ['-D' + d for d in defs] + ['-D' + d for d in ov.get('defs', [])]
     base += ['-I' + i for i in inc] + cf + ov.get('cflags', [])
-    objs = []; log = ''
+    objs = []; log = ''; usecxx = [False]
     for s in srcs:
         p = resolve(s)
         if not p: return name, 'FAIL', 'missing source ' + s
         if p.endswith('.y'):
-            c = os.path.join(tmp, os.path.basename(p)[:-2] + '.c'); h = os.path.join(tmp, 'y.tab.h')
-            r = subprocess.run(['yacc', '-d', '-o', c, p], cwd=tmp, capture_output=True, text=True); log += r.stderr
-            if r.returncode: return name, 'FAIL', log
-            p = c
+            # parsers are generated once with byacc (public domain) into generated/<repo>/; no yacc/bison needed here
+            b = os.path.basename(p)[:-2]
+            g = os.path.join(root, 'generated', a.repo)
+            if not os.path.exists(os.path.join(g, b + '.c')): return name, 'FAIL', 'no generated parser for ' + b
+            shutil.copy(os.path.join(g, b + '.c'), tmp); shutil.copy(os.path.join(g, b + '.h'), os.path.join(tmp, 'y.tab.h'))
+            shutil.copy(os.path.join(g, b + '.h'), tmp)
+            p = os.path.join(tmp, b + '.c')
         if p.endswith('.l'):
             c = os.path.join(tmp, os.path.basename(p)[:-2] + '.c')
             r = subprocess.run(['lex', '-o', c, p], cwd=tmp, capture_output=True, text=True); log += r.stderr
@@ -99,7 +134,11 @@ def build(name):
             p = c
         if not p.endswith(('.c', '.m', '.mm', '.cc', '.cpp')): continue
         o = os.path.join(tmp, re.sub(r'[/]', '_', os.path.relpath(p, src if p.startswith(src) else tmp)) + '.o')
-        r = subprocess.run(base + ['-I' + tmp, '-c', p, '-o', o], capture_output=True, text=True)
+        cxx = p.endswith(('.cc', '.cpp', '.mm'))
+        cmd = list(base)
+        if cxx:
+            cmd[0] = 'clang++'; cmd = [x for x in cmd if not x.startswith('-std=')] + ['-std=gnu++14']; usecxx[0] = True
+        r = subprocess.run(cmd + ['-I' + tmp, '-c', p, '-o', o], capture_output=True, text=True)
         if r.returncode: return name, 'FAIL', (r.stderr or r.stdout)[-1500:]
         objs.append(o)
     libs = []
@@ -110,7 +149,7 @@ def build(name):
         elif b.endswith('.framework'): libs += ['-framework', b[:-10]]
     libs += ov.get('libs', [])
     exe = os.path.join(out, prod)
-    r = subprocess.run(['clang', '-arch', arch, '-isysroot', sdk, '-mmacosx-version-min=' + str(st.get('MACOSX_DEPLOYMENT_TARGET', '14.0'))] + objs + lf + libs + ['-o', exe],
+    r = subprocess.run(['clang++' if usecxx[0] else 'clang', '-arch', arch, '-isysroot', sdk, '-mmacosx-version-min=' + str(st.get('MACOSX_DEPLOYMENT_TARGET', '14.0'))] + objs + lf + libs + ['-o', exe],
                        capture_output=True, text=True)
     if r.returncode: return name, 'FAIL', (r.stderr or r.stdout)[-1500:]
     return name, 'OK', prod
