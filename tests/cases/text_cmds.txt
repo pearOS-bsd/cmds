@@ -1,0 +1,345 @@
+cat words.txt
+cat -n words.txt
+cat -b lines.txt
+cat -e tabs.txt
+cat -t tabs.txt
+cat -v bin.dat | head -3
+cat -s words.txt nums.txt
+cat -u words.txt
+cat nonexistent
+cat - < words.txt
+cat a
+cat words.txt noeol.txt
+cat -l words.txt
+head words.txt
+head -n 3 big.txt
+head -3 big.txt
+head -c 20 big.txt
+head -n -2 words.txt
+head -n 0 words.txt
+head words.txt nums.txt
+head -q words.txt nums.txt
+head nonexistent
+head -n x words.txt
+tail words.txt
+tail -n 3 big.txt
+tail -3 big.txt
+tail -n +295 big.txt
+tail -c 30 big.txt
+tail -r -n 3 big.txt
+tail -r lines.txt
+tail words.txt nums.txt
+tail -q words.txt nums.txt
+tail -b 2 big.txt
+tail nonexistent
+tail -n +3 noeol.txt
+sort words.txt
+sort -r words.txt
+sort -u words.txt
+sort -f words.txt
+sort -n nums.txt
+sort -nr nums.txt
+sort -k2 -t, csv.txt
+sort -t, -k2,2nr csv.txt
+sort -g nums.txt
+sort -h nums.txt
+sort -M words.txt
+sort -V words.txt
+sort -c words.txt; echo $?
+sort -C nums.txt; echo $?
+sort -s -k1,1 words.txt
+sort -o sorted.out words.txt; cat sorted.out
+sort -b -k 2 tabs.txt
+sort -d words.txt
+sort -z words.txt | od -c | head -2
+sort --version
+sort -R words.txt | wc -l
+sort nonexistent
+sort -k 0 words.txt
+sort -m join1.txt join2.txt
+sort --parallel=2 words.txt
+sort --stable -r words.txt
+sort -S 10M words.txt
+uniq words.txt
+sort words.txt | uniq
+sort words.txt | uniq -c
+sort words.txt | uniq -d
+sort words.txt | uniq -u
+sort words.txt | uniq -i
+sort words.txt | uniq -f 1
+sort words.txt | uniq -s 2
+uniq -c nonexistent
+uniq -x
+wc words.txt
+wc -l words.txt nums.txt
+wc -w lines.txt
+wc -c words.txt
+wc -m utf8.txt
+wc -L lines.txt
+wc < words.txt
+wc -lw words.txt noeol.txt
+wc nonexistent
+wc -l empty.txt
+wc -z
+wc -m bin.dat
+cut -c1-3 lines.txt
+cut -d, -f2 csv.txt
+cut -d, -f1,3 csv.txt
+cut -f2 tabs.txt
+cut -b1-4 utf8.txt
+cut -d' ' -f2- lines.txt
+cut -s -d, -f2 words.txt
+cut -n -b 1-2 utf8.txt
+cut
+cut -f
+paste words.txt nums.txt
+paste -s words.txt
+paste -d, words.txt nums.txt
+paste -d '\n' words.txt nums.txt
+paste -sd: nums.txt
+paste - - < words.txt
+paste nonexistent
+tr a-z A-Z < words.txt
+tr -d aeiou < words.txt
+tr -s ' ' < lines.txt
+tr -cd '0-9\n' < lines.txt
+tr -c a-z X < words.txt
+tr '[:lower:]' '[:upper:]' < words.txt
+tr -dc '[:alpha:]\n' < tabs.txt
+tr abc
+tr
+tr 'a-c' 'x' < words.txt
+tr -s 'a-z' < words.txt
+tr '\t' ' ' < tabs.txt
+tr -C -d '[:alnum:]' < words.txt
+tr -u a b < words.txt
+tr '\0' x < bin.dat | wc -c
+comm words.txt nums.txt
+sort words.txt > w.s; sort nums.txt > n.s; comm w.s n.s
+sort words.txt > w.s; comm -12 w.s w.s
+sort words.txt > w.s; comm -23 w.s w.s
+comm -1 join1.txt join2.txt
+comm -i join1.txt join2.txt
+comm --nocheck-order join1.txt join2.txt
+comm join1.txt
+join join1.txt join2.txt
+join -a 1 join1.txt join2.txt
+join -v 1 join1.txt join2.txt
+join -o 1.1,2.2 join1.txt join2.txt
+join -e X -a1 -o 0,2.2 join1.txt join2.txt
+join -1 1 -2 1 -t' ' join1.txt join2.txt
+join -i join1.txt join2.txt
+join nonexistent join1.txt
+nl words.txt
+nl -ba words.txt
+nl -nrz -w3 lines.txt
+nl -s: -w2 lines.txt
+nl -b pfox lines.txt
+nl -v10 -i5 words.txt
+nl -ht words.txt
+nl -d '!!' words.txt
+nl -p words.txt
+fold -w 20 long.txt
+fold -s -w 25 long.txt
+fold -b -w 10 utf8.txt
+fold -w 0 long.txt
+fold nonexistent
+fmt -w 30 long.txt
+fmt long.txt
+fmt -s lines.txt
+fmt -c -w 20 long.txt
+fmt -p 'line' lines.txt
+fmt -m 5 -w 20 long.txt
+fmt nonexistent
+pr words.txt
+pr -2 -t words.txt
+pr -l 5 -h hdr words.txt
+pr -n words.txt
+pr -w 40 -2 -t big.txt
+pr -m -t words.txt nums.txt
+pr -d -t words.txt
+pr -o 5 -t words.txt
+pr -s: -2 -t words.txt
+pr -f -l 4 words.txt | od -c | head -3
+pr -e4 -i4 -t tabs.txt
+rev words.txt
+rev utf8.txt
+rev nonexistent
+column -t csv.txt
+column -t -s, csv.txt
+column words.txt
+column -c 40 words.txt
+column -x -c 30 words.txt
+column -s, -t csv.txt
+column -t nonexistent
+colrm 3 < lines.txt
+colrm 2 4 < words.txt
+colrm
+col -b < tabs.txt
+col -x < tabs.txt
+col -p < words.txt
+col -f < words.txt
+col -l 2 < words.txt
+expand tabs.txt
+expand -t 4 tabs.txt
+expand -t 2,6 tabs.txt
+unexpand -a tabs.txt
+unexpand lines.txt
+unexpand -t 4 -a tabs.txt
+ul < words.txt
+ul -t dumb < words.txt
+ul -i < words.txt
+sed 's/hello/bye/' sed.txt
+sed -n '2p' sed.txt
+sed 's/o/0/g' sed.txt
+sed -e 's/hello/x/' -e 's/foo/y/' sed.txt
+sed '2d' sed.txt
+sed '1!d' sed.txt
+sed -n '/foo/p' sed.txt
+sed 's/\(hello\) \(.*\)/\2 \1/' sed.txt
+sed -E 's/(hello) (.*)/\2 \1/' sed.txt
+sed -i '' 's/foo/baz/' sed.txt; cat sed.txt
+sed -i.bak 's/foo/baz/' sed.txt; ls; cat sed.txt
+sed '$!N;s/\n/ /' sed.txt
+sed -n '$=' sed.txt
+sed 'y/abc/xyz/' sed.txt
+sed "$(printf '1i\\\ninserted')" sed.txt
+sed "$(printf '2a\\\nappended')" sed.txt
+sed "$(printf '2c\\\nchanged')" sed.txt
+sed -s -n '$p' sed.txt words.txt
+sed -n 'l' bin.dat
+sed -f /dev/null sed.txt
+sed 's/x/y' sed.txt
+sed -n '2{p;q}' sed.txt
+sed '/hello/,/foo/d' sed.txt
+sed 's/hello/&&/' sed.txt
+sed = sed.txt
+sed -u 's/a/b/' sed.txt
+sed --version
+sed
+sed -n -e '1p;3p' sed.txt
+sed 's/[[:space:]]*$//' sed.txt
+sed 's/o/0/2' sed.txt
+sed 's/hello/\U&/' sed.txt
+sed 's/\bhello\b/X/' sed.txt
+sed -l 5 -n l sed.txt
+sed 'w w.out' sed.txt; cat w.out
+sed -a 's/a/b/' sed.txt
+sed -z 's/\n/,/g' sed.txt
+split -l 100 big.txt; ls
+split -b 500 big.txt pre; ls
+split -b 1k bin.dat; ls
+split -l 100 -a 3 big.txt x; ls
+split -d -l 100 big.txt; ls
+split -n 3 words.txt; ls
+split -p fig words.txt; ls
+split -l 0 words.txt
+split nonexistent
+csplit lines.txt 5 15; ls
+csplit -k lines.txt /line\ 05/ /line\ 12/; ls
+csplit -s -f part lines.txt 3; ls
+csplit -n 4 lines.txt 7; ls
+csplit lines.txt '/nomatch/'; ls
+csplit -z lines.txt 5; ls
+csplit
+grep fox lines.txt | head -3
+grep -c fox lines.txt
+grep -n 'line 1' lines.txt
+grep -v fox lines.txt
+grep -i PEAR words.txt
+grep -w fig words.txt
+grep -x fig words.txt
+grep -l fox lines.txt words.txt
+grep -L fox lines.txt words.txt
+grep -E 'pear|fig' words.txt
+grep -F 'a.b' words.txt
+grep -e pear -e fig words.txt
+grep -f words.txt nums.txt
+grep -o 'a[a-z]*' words.txt
+grep -m 2 e words.txt
+grep -A1 fig words.txt
+grep -B1 fig words.txt
+grep -C1 fig words.txt
+grep -H pear words.txt
+grep -h pear words.txt nums.txt
+grep -r deep a | sort
+grep -rn leaf a
+grep -rl . a | sort
+grep -R --include='*.c' int a
+grep -r --exclude='*.c' . a | sort
+grep -b pear words.txt
+grep -s pear nonexistent; echo $?
+grep pear nonexistent
+grep -q pear words.txt; echo $?
+grep '[' words.txt
+grep -P 'a.' words.txt
+grep -z pear words.txt | od -c | head -2
+grep -U pear bin.dat
+grep -a pear bin.dat
+grep --color=always pear words.txt
+grep --null -l pear words.txt | od -c | head -1
+grep --line-buffered pear words.txt
+grep -e
+grep
+egrep 'pear|fig' words.txt
+fgrep 'a.b' words.txt
+head -c 5 bin.dat | od -c
+md5 words.txt
+md5 -s hello
+md5 -q words.txt
+md5 -r words.txt
+md5 -p < words.txt
+md5 -c nothing
+md5 nonexistent
+md5 -x
+echo hello | md5
+sha1 words.txt
+sha256 words.txt
+sha512 -s abc
+sha384 -q words.txt
+sha224 -s x
+sha512t256 -s abc
+rmd160 -s abc
+md5 -s
+base64 words.txt
+base64 < words.txt
+base64 -d < words.txt
+base64 -i words.txt -o b64.out; cat b64.out
+base64 -b 20 -i long.txt
+base64 -D < b64.out
+echo cGVhcgo= | base64 -D
+echo cGVhcgo= | base64 -d
+base64 -i nonexistent
+look app words.txt
+look -f APP words.txt
+look -t = x words.txt
+look -d fig words.txt
+look
+rs 3 2 < words.txt
+rs -c, -C: 2 < words.txt
+rs -T < csv.txt
+rs -t 3 0 < words.txt
+lam words.txt nums.txt
+lam -s X words.txt nums.txt
+lam -f 1.2 words.txt nums.txt
+lam
+banner hi
+banner -w 40 ok
+vis words.txt
+vis -c tabs.txt
+vis -w tabs.txt
+vis -n bin.dat | head -3
+vis -o utf8.txt
+vis -s words.txt
+vis -D tabs.txt
+vis nonexistent
+vis words.txt | unvis
+vis -f words.txt | unvis
+unvis < words.txt
+unvis -h < words.txt
+printf '%s\n' '1d' 'w' 'q' | ed -s ed.txt
+printf '%s\n' ',s/a/A/g' ',p' 'q' | ed -s ed.txt
+printf '%s\n' 'a' 'new' '.' 'w out.ed' 'q' | ed -s ed.txt
+ed nonexistent < /dev/null
+ed -p '*' -s ed.txt < /dev/null
+printf '%s\n' '$' '-1p' ',n' 'q' | ed -s ed.txt

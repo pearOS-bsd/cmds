@@ -1,0 +1,140 @@
+# shell_cmds: same line, Apple's tool vs ours
+basename /usr/local/lib/foo.tar.gz .gz
+basename -a a/b c/d.e
+basename -s .c a/b/x.c y.c
+dirname /usr/lib/x.so
+dirname a/b/ c d/
+dirname
+echo hello world
+echo -n no newline
+echo -e 'a\tb'
+echo 'a\tb'
+env FOO=bar sh -c 'echo $FOO'
+env -i A=1 /usr/bin/env
+env -u HOME sh -c 'echo ${HOME-unset}'
+env -0 -i A=1 B=2 /usr/bin/env | od -c
+expr 1 + 2 \* 3
+expr 10 / 3
+expr 10 % 3
+expr abc : 'a\(.*\)'
+expr length foo
+expr 2 \> 1
+expr 1 / 0
+expr
+false
+true
+getopt abc:d "$@" -a -c val -d -- x y
+getopt ab: -b
+getopt 'a:b' -x
+hexdump -C bin.dat
+hexdump -e '16/1 "%02x " "\n"' words.txt
+hexdump -n 16 -v bin.dat
+hostname -s
+id -u
+id -un
+id -gn
+id -G
+jot 5
+jot 5 10
+jot -r 3 1 1 
+jot -w 'n%03d' 4
+jot - 1 10 3
+jot -b x 3
+logname
+mktemp -u /tmp/xx.XXXXXX | sed 's/[A-Za-z0-9]\{6\}$/RAND/'
+mktemp -d nonexistent/XXXX 2>&1 | sed 's/nonexistent[^:]*:/X:/'
+nice -n 5 sh -c 'nice'
+nice sh -c 'nice'
+printenv HOME
+printenv NOPE_NOT_SET
+printf '%d %s %5.2f|%-5s|%05d\n' 42 str 3.14159 ab 7
+printf '%x %o %c %%\n' 255 8 z
+printf '%b\n' 'a\tb\\n'
+printf '%s\n' a b c
+printf '%q\n' 'a b'
+printf
+pwd
+pwd -P
+realpath link
+realpath -q dangling
+realpath .
+realpath nonexistent
+realpath a/../a/sub
+seq 5
+seq 2 2 10
+seq -f '%03g' 3
+seq -s, 1 5
+seq 5 -1 1
+seq -w 8 11
+seq 0.5 0.5 2
+seq
+sleep 0
+sleep abc
+tee out1.txt < words.txt
+tee -a words.txt < nums.txt
+test -f words.txt && echo isfile
+test -d a && echo isdir
+test -L link && echo islink
+test -x b/x.sh && echo exec
+test 3 -lt 10 && echo lt
+test -n "" || echo empty
+test a = b || echo ne
+[ -s empty.txt ] || echo zero
+[ words.txt -nt nums.txt ] || echo notnewer
+uname
+uname -s
+uname -m
+uname -srm
+what /usr/bin/true
+which sh
+which -a sh
+which -s nonexistent_cmd_xyz; echo $?
+which nonexistent_cmd_xyz
+whereis ls
+whereis -b sh
+xargs echo < words.txt
+xargs -n 3 echo < words.txt
+xargs -I {} echo item-{} < words.txt
+xargs -0 -n1 echo < words.txt
+xargs -t -n 5 echo < nums.txt
+xargs -P 1 -n 2 echo < nums.txt
+xargs -r echo < empty.txt
+xargs -s 30 echo < words.txt
+yes | head -3
+yes abc | head -2
+date -u -r 86400
+date -u -r 1700000000 +%Y-%m-%dT%H:%M:%S
+date -u -r 1700000000 '+%a %b %e %j %U %w %Z %z %s'
+date -j -f '%Y-%m-%d %H:%M:%S' '2021-03-04 05:06:07' +%s
+date -u -v+1d -r 0
+date -u -v-1m -v+3H -r 1700000000
+date -j -u 202103040506.07 '+%F %T'
+lockf -t 0 lk true; echo $?
+lockf -k -t 0 lk2 sh -c 'echo got'
+seq 3 | tee /dev/null
+find . -name '*.txt' | sort
+find . -type d | sort
+find . -type f -name '*.c' -o -name '*.h' | sort
+find . -maxdepth 1 -type l | sort
+find a -mindepth 1 -maxdepth 2 | sort
+find . -size +1k -type f | sort
+find . -perm 600 | sort
+find . -perm -u=x -type f | sort
+find a -name '*.txt' -exec echo {} \;
+find a -name '*.txt' -exec echo {} +
+find . -empty | sort
+find a -type f -print0 | xargs -0 echo
+find . -newer nums.txt | sort
+find a ! -name '*.c' -type f | sort
+find a -name '*.c' -delete; ls a
+find . -mtime +1 -maxdepth 1 | sort
+find . -iname 'WORDS*' 
+find a -path '*sub*' | sort
+find a -depth | sort
+find . -regex '.*\.txt' -maxdepth 1 | sort
+find . -user nobody
+find . -nonesuch
+find . -type f -exec grep -l fox {} \; | sort
+find a -name '*.c' -o -name '*.h' -print
+find . -xdev -maxdepth 1 -name words.txt
+find -E . -regex '.*(one|two)\..' | sort
