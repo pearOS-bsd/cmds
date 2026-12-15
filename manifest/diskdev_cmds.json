@@ -1,0 +1,732 @@
+{
+ "dirs_cleaner": {
+  "type": "com.apple.product-type.tool",
+  "product": "dirs_cleaner",
+  "src": [
+   "dirs_cleaner/dirs_cleaner.c"
+  ],
+  "settings": {
+   "CLANG_ANALYZER_NONNULL": "YES",
+   "CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION": "YES_AGGRESSIVE",
+   "CLANG_CXX_LANGUAGE_STANDARD": "gnu++14",
+   "CLANG_CXX_LIBRARY": "libc++",
+   "CLANG_ENABLE_MODULES": "YES",
+   "CLANG_ENABLE_OBJC_ARC": "YES",
+   "CLANG_ENABLE_OBJC_WEAK": "YES",
+   "CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING": "YES",
+   "CLANG_WARN_BOOL_CONVERSION": "YES",
+   "CLANG_WARN_COMMA": "YES",
+   "CLANG_WARN_CONSTANT_CONVERSION": "YES",
+   "CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS": "YES",
+   "CLANG_WARN_DIRECT_OBJC_ISA_USAGE": "YES_ERROR",
+   "CLANG_WARN_DOCUMENTATION_COMMENTS": "YES",
+   "CLANG_WARN_EMPTY_BODY": "YES",
+   "CLANG_WARN_ENUM_CONVERSION": "YES",
+   "CLANG_WARN_INFINITE_RECURSION": "YES",
+   "CLANG_WARN_INT_CONVERSION": "YES",
+   "CLANG_WARN_NON_LITERAL_NULL_CONVERSION": "YES",
+   "CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF": "YES",
+   "CLANG_WARN_OBJC_LITERAL_CONVERSION": "YES",
+   "CLANG_WARN_OBJC_ROOT_CLASS": "YES_ERROR",
+   "CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER": "YES",
+   "CLANG_WARN_RANGE_LOOP_ANALYSIS": "YES",
+   "CLANG_WARN_STRICT_PROTOTYPES": "YES",
+   "CLANG_WARN_SUSPICIOUS_MOVE": "YES",
+   "CLANG_WARN_UNGUARDED_AVAILABILITY": "YES_AGGRESSIVE",
+   "CLANG_WARN_UNREACHABLE_CODE": "YES",
+   "CLANG_WARN__DUPLICATE_METHOD_MATCH": "YES",
+   "CODE_SIGN_ENTITLEMENTS": "dirs_cleaner/dirs_cleaner.entitlements",
+   "CODE_SIGN_IDENTITY": "-",
+   "CODE_SIGN_STYLE": "Automatic",
+   "COPY_PHASE_STRIP": "YES",
+   "DEVELOPMENT_TEAM": "",
+   "ENABLE_NS_ASSERTIONS": "NO",
+   "ENABLE_STRICT_OBJC_MSGSEND": "YES",
+   "GCC_C_LANGUAGE_STANDARD": "gnu11",
+   "GCC_NO_COMMON_BLOCKS": "YES",
+   "GCC_WARN_64_TO_32_BIT_CONVERSION": "YES",
+   "GCC_WARN_ABOUT_RETURN_TYPE": "YES_ERROR",
+   "GCC_WARN_UNDECLARED_SELECTOR": "YES",
+   "GCC_WARN_UNINITIALIZED_AUTOS": "YES_AGGRESSIVE",
+   "GCC_WARN_UNUSED_FUNCTION": "YES",
+   "GCC_WARN_UNUSED_VARIABLE": "YES",
+   "INSTALL_PATH": "/usr/libexec",
+   "MACOSX_DEPLOYMENT_TARGET": "10.15",
+   "MTL_ENABLE_DEBUG_INFO": "NO",
+   "MTL_FAST_MATH": "YES",
+   "PRODUCT_NAME": "$(TARGET_NAME)",
+   "PROVISIONING_PROFILE_SPECIFIER": "",
+   "SDKROOT": "macosx.internal"
+  },
+  "libs": [],
+  "deps": []
+ },
+ "libdisk": {
+  "type": "com.apple.product-type.library.static",
+  "product": "disklib",
+  "src": [
+   "disklib/disklib/dkcksum.c",
+   "disklib/disklib/dksecsize.c",
+   "disklib/disklib/preen.c",
+   "disklib/disklib/vfslist.c",
+   "disklib/disklib/dkdisklabel.c",
+   "disklib/disklib/dkopen.c"
+  ],
+  "settings": {
+   "EXECUTABLE_PREFIX": "lib",
+   "HEADER_SEARCH_PATHS": "/System/Library/Frameworks/System.framework/PrivateHeaders",
+   "PRODUCT_NAME": "disk",
+   "SKIP_INSTALL": "YES",
+   "WARNING_CFLAGS": [
+    "-Wall",
+    "-Wformat-nonliteral"
+   ]
+  },
+  "libs": [],
+  "deps": []
+ },
+ "fdisk": {
+  "type": "com.apple.product-type.tool",
+  "product": "fdisk",
+  "src": [
+   "fdisk.tproj/cmd.c",
+   "fdisk.tproj/disk.c",
+   "fdisk.tproj/fdisk.c",
+   "fdisk.tproj/getrawpartition.c",
+   "fdisk.tproj/mbr.c",
+   "fdisk.tproj/misc.c",
+   "fdisk.tproj/opendev.c",
+   "fdisk.tproj/part.c",
+   "fdisk.tproj/user.c",
+   "fdisk.tproj/auto.c"
+  ],
+  "settings": {
+   "HEADER_SEARCH_PATHS": "/System/Library/Frameworks/System.framework/PrivateHeaders",
+   "INSTALL_PATH": "/usr/sbin",
+   "PRODUCT_NAME": "$(TARGET_NAME)",
+   "WARNING_CFLAGS": [
+    "-Wall",
+    "-Wformat-nonliteral"
+   ]
+  },
+  "libs": [],
+  "deps": []
+ },
+ "fsck": {
+  "type": "com.apple.product-type.tool",
+  "product": "fsck",
+  "src": [
+   "edt_fstab/edt_fstab.c",
+   "fsck.tproj/fsck.c"
+  ],
+  "settings": {
+   "CODE_SIGN_IDENTITY": "-",
+   "INSTALL_PATH": "/sbin",
+   "PRODUCT_NAME": "$(TARGET_NAME)",
+   "SYSTEM_FRAMEWORK_SEARCH_PATHS": [
+    "$(inherited)",
+    "$(SDKROOT)$(SYSTEM_LIBRARY_DIR)/PrivateFrameworks"
+   ],
+   "WARNING_CFLAGS": [
+    "-Wall",
+    "-Wformat-nonliteral"
+   ]
+  },
+  "libs": [
+   "Frameworks/System/Library/Frameworks/CoreFoundation.framework",
+   "Frameworks/System/Library/PrivateFrameworks/APFS.framework",
+   "Frameworks/System/Library/Frameworks/IOKit.framework"
+  ],
+  "deps": []
+ },
+ "mount": {
+  "type": "com.apple.product-type.tool",
+  "product": "mount",
+  "src": [
+   "disklib/disklib/fskit_support.m",
+   "mount.tproj/mount_tmpfs.c",
+   "edt_fstab/edt_fstab.c",
+   "mount.tproj/mount.c",
+   "mount_flags_dir/mount_flags.c"
+  ],
+  "settings": {
+   "CLANG_ENABLE_OBJC_ARC": "YES",
+   "CODE_SIGN_ENTITLEMENTS": "mount.tproj/mount.entitlements",
+   "CODE_SIGN_IDENTITY": "-",
+   "CODE_SIGN_STYLE": "Automatic",
+   "DEVELOPMENT_TEAM": "",
+   "INSTALL_PATH": "/sbin",
+   "PRODUCT_NAME": "$(TARGET_NAME)",
+   "PROVISIONING_PROFILE_SPECIFIER": "",
+   "SYSTEM_FRAMEWORK_SEARCH_PATHS": [
+    "$(inherited)",
+    "$(SDKROOT)$(SYSTEM_LIBRARY_DIR)/PrivateFrameworks",
+    "$(SDKROOT)$(SYSTEM_LIBRARY_DIR)/Frameworks"
+   ],
+   "WARNING_CFLAGS": [
+    "-Wall",
+    "-Wformat-nonliteral"
+   ]
+  },
+  "libs": [
+   "Frameworks/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.Internal.sdk/System/Library/PrivateFrameworks/FSKit.framework",
+   "Frameworks/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.Internal.sdk/System/Library/PrivateFrameworks/LiveFS.framework",
+   "Frameworks/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS17.0.Internal.sdk/System/Library/PrivateFrameworks/UserManagementLayout.framework",
+   "Frameworks/System/Library/Frameworks/CoreFoundation.framework",
+   "Frameworks/System/Library/PrivateFrameworks/APFS.framework",
+   "Frameworks/System/Library/Frameworks/IOKit.framework",
+   "Products/libdisk.a"
+  ],
+  "deps": [
+   "libdisk"
+  ]
+ },
+ "umount": {
+  "type": "com.apple.product-type.tool",
+  "product": "umount",
+  "src": [
+   "edt_fstab/edt_fstab.c",
+   "umount.tproj/umount.c"
+  ],
+  "settings": {
+   "CODE_SIGN_IDENTITY": "-",
+   "INSTALL_PATH": "/sbin",
+   "PRODUCT_NAME": "$(TARGET_NAME)",
+   "SYSTEM_FRAMEWORK_SEARCH_PATHS": [
+    "$(inherited)",
+    "$(SDKROOT)$(SYSTEM_LIBRARY_DIR)/PrivateFrameworks"
+   ],
+   "WARNING_CFLAGS": [
+    "-Wall",
+    "-Wformat-nonliteral"
+   ]
+  },
+  "libs": [
+   "Frameworks/System/Library/Frameworks/CoreFoundation.framework",
+   "Frameworks/System/Library/Frameworks/IOKit.framework",
+   "Frameworks/System/Library/PrivateFrameworks/APFS.framework",
+   "Products/libdisk.a"
+  ],
+  "deps": [
+   "libdisk"
+  ]
+ },
+ "edquota": {
+  "type": "com.apple.product-type.tool",
+  "product": "edquota",
+  "src": [
+   "edquota.tproj/edquota.c"
+  ],
+  "settings": {
+   "INSTALL_PATH": "/usr/sbin",
+   "PRODUCT_NAME": "$(TARGET_NAME)",
+   "WARNING_CFLAGS": [
+    "-Wall",
+    "-Wformat-nonliteral"
+   ]
+  },
+  "libs": [],
+  "deps": []
+ },
+ "quota": {
+  "type": "com.apple.product-type.tool",
+  "product": "quota",
+  "src": [
+   "quota.tproj/quota.c"
+  ],
+  "settings": {
+   "INSTALL_MODE_FLAG": "04555",
+   "INSTALL_PATH": "/usr/bin",
+   "PRODUCT_NAME": "$(TARGET_NAME)",
+   "WARNING_CFLAGS": [
+    "-Wall",
+    "-Wformat-nonliteral"
+   ]
+  },
+  "libs": [],
+  "deps": []
+ },
+ "quotacheck": {
+  "type": "com.apple.product-type.tool",
+  "product": "quotacheck",
+  "src": [
+   "quotacheck.tproj/quotacheck.c",
+   "quotacheck.tproj/hfs_quotacheck.c"
+  ],
+  "settings": {
+   "INSTALL_PATH": "/sbin",
+   "PRODUCT_NAME": "$(TARGET_NAME)",
+   "WARNING_CFLAGS": [
+    "-Wall",
+    "-Wformat-nonliteral"
+   ]
+  },
+  "libs": [
+   "Products/libdisk.a"
+  ],
+  "deps": []
+ },
+ "quotaon": {
+  "type": "com.apple.product-type.tool",
+  "product": "quotaon",
+  "src": [
+   "quotaon.tproj/quotaon.c"
+  ],
+  "settings": {
+   "INSTALL_PATH": "/usr/sbin",
+   "PRODUCT_NAME": "$(TARGET_NAME)",
+   "WARNING_CFLAGS": [
+    "-Wall",
+    "-Wformat-nonliteral"
+   ]
+  },
+  "libs": [],
+  "deps": []
+ },
+ "repquota": {
+  "type": "com.apple.product-type.tool",
+  "product": "repquota",
+  "src": [
+   "repquota.tproj/repquota.c"
+  ],
+  "settings": {
+   "INSTALL_PATH": "/usr/sbin",
+   "PRODUCT_NAME": "$(TARGET_NAME)",
+   "WARNING_CFLAGS": [
+    "-Wall",
+    "-Wformat-nonliteral"
+   ]
+  },
+  "libs": [],
+  "deps": []
+ },
+ "mount_devfs": {
+  "type": "com.apple.product-type.tool",
+  "product": "mount_devfs",
+  "src": [
+   "mount_devfs.tproj/mount_devfs.c"
+  ],
+  "settings": {
+   "INSTALL_PATH": "/sbin",
+   "PRODUCT_NAME": "$(TARGET_NAME)",
+   "WARNING_CFLAGS": [
+    "-Wall",
+    "-Wformat-nonliteral"
+   ]
+  },
+  "libs": [
+   "Libraries/usr/lib/libutil.dylib"
+  ],
+  "deps": []
+ },
+ "mount_fdesc": {
+  "type": "com.apple.product-type.tool",
+  "product": "mount_fdesc",
+  "src": [
+   "mount_fdesc.tproj/mount_fdesc.c"
+  ],
+  "settings": {
+   "INSTALL_PATH": "/sbin",
+   "PRODUCT_NAME": "$(TARGET_NAME)",
+   "WARNING_CFLAGS": [
+    "-Wall",
+    "-Wformat-nonliteral"
+   ]
+  },
+  "libs": [
+   "Libraries/usr/lib/libutil.dylib"
+  ],
+  "deps": []
+ },
+ "vsdbutil": {
+  "type": "com.apple.product-type.tool",
+  "product": "vsdbutil",
+  "src": [
+   "mount_flags_dir/mount_flags.c",
+   "vsdbutil.tproj/vsdbutil_main.c"
+  ],
+  "settings": {
+   "INSTALL_PATH": "/usr/sbin",
+   "PRODUCT_NAME": "$(TARGET_NAME)",
+   "WARNING_CFLAGS": [
+    "-Wall",
+    "-Wformat-nonliteral"
+   ]
+  },
+  "libs": [],
+  "deps": []
+ },
+ "dev_mkdb": {
+  "type": "com.apple.product-type.tool",
+  "product": "dev_mkdb",
+  "src": [
+   "dev_mkdb.tproj/dev_mkdb.c"
+  ],
+  "settings": {
+   "INSTALL_PATH": "/usr/sbin",
+   "PRODUCT_NAME": "$(TARGET_NAME)",
+   "WARNING_CFLAGS": [
+    "-Wall",
+    "-Wformat-nonliteral"
+   ]
+  },
+  "libs": [],
+  "deps": []
+ },
+ "fstyp": {
+  "type": "com.apple.product-type.tool",
+  "product": "fstyp",
+  "src": [
+   "fstyp.tproj/fstyp.c"
+  ],
+  "settings": {
+   "INSTALL_PATH": "/sbin",
+   "PRODUCT_NAME": "$(TARGET_NAME)",
+   "WARNING_CFLAGS": [
+    "-Wall",
+    "-Wformat-nonliteral"
+   ]
+  },
+  "libs": [],
+  "deps": []
+ },
+ "fstyp_msdos": {
+  "type": "com.apple.product-type.tool",
+  "product": "fstyp_msdos",
+  "src": [
+   "fstyp.tproj/fstyp_msdos.c"
+  ],
+  "settings": {
+   "INSTALL_PATH": "/sbin",
+   "PRODUCT_NAME": "$(TARGET_NAME)",
+   "WARNING_CFLAGS": [
+    "-Wall",
+    "-Wformat-nonliteral"
+   ]
+  },
+  "libs": [],
+  "deps": []
+ },
+ "fstyp_ntfs": {
+  "type": "com.apple.product-type.tool",
+  "product": "fstyp_ntfs",
+  "src": [
+   "fstyp.tproj/fstyp_ntfs.c"
+  ],
+  "settings": {
+   "INSTALL_PATH": "/sbin",
+   "PRODUCT_NAME": "$(TARGET_NAME)",
+   "WARNING_CFLAGS": [
+    "-Wall",
+    "-Wformat-nonliteral"
+   ]
+  },
+  "libs": [],
+  "deps": []
+ },
+ "fstyp_udf": {
+  "type": "com.apple.product-type.tool",
+  "product": "fstyp_udf",
+  "src": [
+   "fstyp.tproj/fstyp_udf.c"
+  ],
+  "settings": {
+   "INSTALL_PATH": "/sbin",
+   "PRODUCT_NAME": "$(TARGET_NAME)",
+   "WARNING_CFLAGS": [
+    "-Wall",
+    "-Wformat-nonliteral"
+   ]
+  },
+  "libs": [],
+  "deps": []
+ },
+ "setclass": {
+  "type": "com.apple.product-type.tool",
+  "product": "setclass",
+  "src": [
+   "setclass.tproj/setclass.c"
+  ],
+  "settings": {
+   "PRODUCT_NAME": "$(TARGET_NAME)",
+   "WARNING_CFLAGS": [
+    "-Wall",
+    "-Wformat-nonliteral"
+   ]
+  },
+  "libs": [],
+  "deps": []
+ },
+ "fuser": {
+  "type": "com.apple.product-type.tool",
+  "product": "fuser",
+  "src": [],
+  "settings": {
+   "INSTALL_PATH": "/usr/bin",
+   "PRODUCT_NAME": "$(TARGET_NAME)",
+   "WARNING_CFLAGS": [
+    "-Wall",
+    "-Wformat-nonliteral"
+   ]
+  },
+  "libs": [],
+  "deps": []
+ },
+ "XCTests": {
+  "type": "com.apple.product-type.bundle.unit-test",
+  "product": "Tests_mount",
+  "src": [
+   "mount.tproj/mount.c",
+   "mount_flags_dir/mount_flags.c",
+   "disklib/disklib/fskit_support.m"
+  ],
+  "settings": {
+   "ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS": "YES",
+   "CLANG_ANALYZER_NONNULL": "YES",
+   "CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION": "YES_AGGRESSIVE",
+   "CLANG_CXX_LANGUAGE_STANDARD": "gnu++20",
+   "CLANG_ENABLE_MODULES": "YES",
+   "CLANG_ENABLE_OBJC_ARC": "YES",
+   "CLANG_ENABLE_OBJC_WEAK": "YES",
+   "CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING": "YES",
+   "CLANG_WARN_BOOL_CONVERSION": "YES",
+   "CLANG_WARN_COMMA": "YES",
+   "CLANG_WARN_CONSTANT_CONVERSION": "YES",
+   "CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS": "YES",
+   "CLANG_WARN_DIRECT_OBJC_ISA_USAGE": "YES_ERROR",
+   "CLANG_WARN_DOCUMENTATION_COMMENTS": "YES",
+   "CLANG_WARN_EMPTY_BODY": "YES",
+   "CLANG_WARN_ENUM_CONVERSION": "YES",
+   "CLANG_WARN_INFINITE_RECURSION": "YES",
+   "CLANG_WARN_INT_CONVERSION": "YES",
+   "CLANG_WARN_NON_LITERAL_NULL_CONVERSION": "YES",
+   "CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF": "YES",
+   "CLANG_WARN_OBJC_LITERAL_CONVERSION": "YES",
+   "CLANG_WARN_OBJC_ROOT_CLASS": "YES_ERROR",
+   "CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER": "YES",
+   "CLANG_WARN_RANGE_LOOP_ANALYSIS": "YES",
+   "CLANG_WARN_STRICT_PROTOTYPES": "YES",
+   "CLANG_WARN_SUSPICIOUS_MOVE": "YES",
+   "CLANG_WARN_UNGUARDED_AVAILABILITY": "YES_AGGRESSIVE",
+   "CLANG_WARN_UNREACHABLE_CODE": "YES",
+   "CLANG_WARN__DUPLICATE_METHOD_MATCH": "YES",
+   "CODE_SIGN_STYLE": "Automatic",
+   "COPY_PHASE_STRIP": "NO",
+   "CURRENT_PROJECT_VERSION": "1",
+   "ENABLE_NS_ASSERTIONS": "NO",
+   "ENABLE_STRICT_OBJC_MSGSEND": "YES",
+   "ENABLE_USER_SCRIPT_SANDBOXING": "YES",
+   "GCC_C_LANGUAGE_STANDARD": "gnu17",
+   "GCC_NO_COMMON_BLOCKS": "YES",
+   "GCC_WARN_64_TO_32_BIT_CONVERSION": "YES",
+   "GCC_WARN_ABOUT_RETURN_TYPE": "YES_ERROR",
+   "GCC_WARN_UNDECLARED_SELECTOR": "YES",
+   "GCC_WARN_UNINITIALIZED_AUTOS": "YES_AGGRESSIVE",
+   "GCC_WARN_UNUSED_FUNCTION": "YES",
+   "GCC_WARN_UNUSED_VARIABLE": "YES",
+   "GENERATE_INFOPLIST_FILE": "YES",
+   "INSTALL_PATH": "/AppleInternal/CoreOS/tests/diskdev_cmds/",
+   "LOCALIZATION_PREFERS_STRING_CATALOGS": "YES",
+   "MARKETING_VERSION": "1.0",
+   "MTL_ENABLE_DEBUG_INFO": "NO",
+   "MTL_FAST_MATH": "YES",
+   "PRODUCT_BUNDLE_IDENTIFIER": "diskdev-cmds.XCTests",
+   "PRODUCT_NAME": "$(TARGET_NAME)",
+   "STRING_CATALOG_GENERATE_SYMBOLS": "NO",
+   "SUPPORTED_PLATFORMS": "macosx",
+   "SWIFT_EMIT_LOC_STRINGS": "NO"
+  },
+  "libs": [
+   "Frameworks/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS19.0.Internal.sdk/System/Library/Frameworks/CoreFoundation.framework",
+   "Frameworks/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS19.0.Internal.sdk/System/Library/Frameworks/IOKit.framework",
+   "Products/libdisk.a"
+  ],
+  "deps": [
+   "mount",
+   "libdisk"
+  ]
+ },
+ "fsck_fskit": {
+  "type": "com.apple.product-type.tool",
+  "product": "fsck_fskit",
+  "src": [
+   "disklib/disklib/fskit_support.m",
+   "fsck_fskit/fsck_fskit.c"
+  ],
+  "settings": {
+   "ARCHS": "$(ARCHS_STANDARD)",
+   "ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS": "YES",
+   "CLANG_ANALYZER_NONNULL": "YES_NONAGGRESSIVE",
+   "CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION": "YES",
+   "CLANG_CXX_LANGUAGE_STANDARD": "compiler-default",
+   "CLANG_ENABLE_MODULES": "YES",
+   "CLANG_ENABLE_OBJC_ARC": "YES",
+   "CLANG_ENABLE_OBJC_WEAK": "YES",
+   "CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING": "NO",
+   "CLANG_WARN_BOOL_CONVERSION": "NO",
+   "CLANG_WARN_COMMA": "NO",
+   "CLANG_WARN_CONSTANT_CONVERSION": "NO",
+   "CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS": "NO",
+   "CLANG_WARN_DIRECT_OBJC_ISA_USAGE": "YES",
+   "CLANG_WARN_DOCUMENTATION_COMMENTS": "NO",
+   "CLANG_WARN_EMPTY_BODY": "NO",
+   "CLANG_WARN_ENUM_CONVERSION": "NO",
+   "CLANG_WARN_INFINITE_RECURSION": "NO",
+   "CLANG_WARN_INT_CONVERSION": "NO",
+   "CLANG_WARN_NON_LITERAL_NULL_CONVERSION": "NO",
+   "CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF": "YES",
+   "CLANG_WARN_OBJC_LITERAL_CONVERSION": "NO",
+   "CLANG_WARN_OBJC_ROOT_CLASS": "YES",
+   "CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER": "NO",
+   "CLANG_WARN_RANGE_LOOP_ANALYSIS": "NO",
+   "CLANG_WARN_STRICT_PROTOTYPES": "NO",
+   "CLANG_WARN_SUSPICIOUS_MOVE": "NO",
+   "CLANG_WARN_UNGUARDED_AVAILABILITY": "YES",
+   "CLANG_WARN_UNREACHABLE_CODE": "NO",
+   "CLANG_WARN__DUPLICATE_METHOD_MATCH": "NO",
+   "CODE_SIGN_ENTITLEMENTS": "fsck_fskit/fsck_fskit.entitlements",
+   "CODE_SIGN_IDENTITY": "-",
+   "CODE_SIGN_STYLE": "Automatic",
+   "COPY_PHASE_STRIP": "YES",
+   "DEVELOPMENT_TEAM": "",
+   "ENABLE_NS_ASSERTIONS": "YES",
+   "ENABLE_STRICT_OBJC_MSGSEND": "YES",
+   "ENABLE_USER_SCRIPT_SANDBOXING": "NO",
+   "EXCLUDED_ARCHS": "",
+   "GCC_C_LANGUAGE_STANDARD": "compiler-default",
+   "GCC_NO_COMMON_BLOCKS": "NO",
+   "GCC_WARN_64_TO_32_BIT_CONVERSION": "NO",
+   "GCC_WARN_64_TO_32_BIT_CONVERSION[arch=*64]": "YES",
+   "GCC_WARN_ABOUT_DEPRECATED_FUNCTIONS": "YES",
+   "GCC_WARN_ABOUT_RETURN_TYPE": "NO",
+   "GCC_WARN_UNDECLARED_SELECTOR": "YES",
+   "GCC_WARN_UNINITIALIZED_AUTOS": "NO",
+   "GCC_WARN_UNUSED_FUNCTION": "NO",
+   "GCC_WARN_UNUSED_VARIABLE": "NO",
+   "INSTALL_PATH": "/sbin",
+   "LOCALIZATION_PREFERS_STRING_CATALOGS": "NO",
+   "MACOSX_DEPLOYMENT_TARGET": "15.0",
+   "MTL_ENABLE_DEBUG_INFO": "NO",
+   "MTL_FAST_MATH": "YES",
+   "PRODUCT_NAME": "$(TARGET_NAME)",
+   "PROVISIONING_PROFILE_SPECIFIER": "",
+   "SDKROOT": "macosx.internal",
+   "SYSTEM_FRAMEWORK_SEARCH_PATHS": [
+    "$(inherited)",
+    "$(SDKROOT)$(SYSTEM_LIBRARY_DIR)/PrivateFrameworks",
+    "$(SDKROOT)$(SYSTEM_LIBRARY_DIR)/Frameworks"
+   ],
+   "TAPI_VERIFY_MODE": "ErrorsOnly",
+   "WARNING_CFLAGS": [
+    "-Wall",
+    "-Wformat-nonliteral"
+   ]
+  },
+  "libs": [
+   "Products/libdisk.a",
+   "Frameworks/LiveFS.framework",
+   "Frameworks/FSKit.framework"
+  ],
+  "deps": [
+   "libdisk"
+  ]
+ },
+ "newfs_fskit": {
+  "type": "com.apple.product-type.tool",
+  "product": "fsck_fskit",
+  "src": [
+   "disklib/disklib/fskit_support.m",
+   "newfs_fskit/newfs_fskit.c"
+  ],
+  "settings": {
+   "ARCHS": "$(ARCHS_STANDARD)",
+   "ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS": "YES",
+   "CLANG_ANALYZER_NONNULL": "YES_NONAGGRESSIVE",
+   "CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION": "YES",
+   "CLANG_CXX_LANGUAGE_STANDARD": "compiler-default",
+   "CLANG_ENABLE_MODULES": "YES",
+   "CLANG_ENABLE_OBJC_ARC": "YES",
+   "CLANG_ENABLE_OBJC_WEAK": "YES",
+   "CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING": "NO",
+   "CLANG_WARN_BOOL_CONVERSION": "NO",
+   "CLANG_WARN_COMMA": "NO",
+   "CLANG_WARN_CONSTANT_CONVERSION": "NO",
+   "CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS": "NO",
+   "CLANG_WARN_DIRECT_OBJC_ISA_USAGE": "YES",
+   "CLANG_WARN_DOCUMENTATION_COMMENTS": "NO",
+   "CLANG_WARN_EMPTY_BODY": "NO",
+   "CLANG_WARN_ENUM_CONVERSION": "NO",
+   "CLANG_WARN_INFINITE_RECURSION": "NO",
+   "CLANG_WARN_INT_CONVERSION": "NO",
+   "CLANG_WARN_NON_LITERAL_NULL_CONVERSION": "NO",
+   "CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF": "YES",
+   "CLANG_WARN_OBJC_LITERAL_CONVERSION": "NO",
+   "CLANG_WARN_OBJC_ROOT_CLASS": "YES",
+   "CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER": "NO",
+   "CLANG_WARN_RANGE_LOOP_ANALYSIS": "NO",
+   "CLANG_WARN_STRICT_PROTOTYPES": "NO",
+   "CLANG_WARN_SUSPICIOUS_MOVE": "NO",
+   "CLANG_WARN_UNGUARDED_AVAILABILITY": "YES",
+   "CLANG_WARN_UNREACHABLE_CODE": "NO",
+   "CLANG_WARN__DUPLICATE_METHOD_MATCH": "NO",
+   "CODE_SIGN_ENTITLEMENTS": "newfs_fskit/newfs_fskit.entitlements",
+   "CODE_SIGN_IDENTITY": "-",
+   "CODE_SIGN_STYLE": "Automatic",
+   "COPY_PHASE_STRIP": "YES",
+   "DEVELOPMENT_TEAM": "",
+   "ENABLE_NS_ASSERTIONS": "YES",
+   "ENABLE_STRICT_OBJC_MSGSEND": "YES",
+   "ENABLE_USER_SCRIPT_SANDBOXING": "NO",
+   "EXCLUDED_ARCHS": "",
+   "GCC_C_LANGUAGE_STANDARD": "compiler-default",
+   "GCC_NO_COMMON_BLOCKS": "NO",
+   "GCC_WARN_64_TO_32_BIT_CONVERSION": "NO",
+   "GCC_WARN_64_TO_32_BIT_CONVERSION[arch=*64]": "YES",
+   "GCC_WARN_ABOUT_DEPRECATED_FUNCTIONS": "YES",
+   "GCC_WARN_ABOUT_RETURN_TYPE": "NO",
+   "GCC_WARN_UNDECLARED_SELECTOR": "YES",
+   "GCC_WARN_UNINITIALIZED_AUTOS": "NO",
+   "GCC_WARN_UNUSED_FUNCTION": "NO",
+   "GCC_WARN_UNUSED_VARIABLE": "NO",
+   "INSTALL_PATH": "/sbin",
+   "LOCALIZATION_PREFERS_STRING_CATALOGS": "NO",
+   "MACOSX_DEPLOYMENT_TARGET": "15.0",
+   "MTL_ENABLE_DEBUG_INFO": "NO",
+   "MTL_FAST_MATH": "YES",
+   "PRODUCT_NAME": "$(TARGET_NAME)",
+   "PROVISIONING_PROFILE_SPECIFIER": "",
+   "SDKROOT": "macosx.internal",
+   "SYSTEM_FRAMEWORK_SEARCH_PATHS": [
+    "$(inherited)",
+    "$(SDKROOT)$(SYSTEM_LIBRARY_DIR)/PrivateFrameworks",
+    "$(SDKROOT)$(SYSTEM_LIBRARY_DIR)/Frameworks"
+   ],
+   "TAPI_VERIFY_MODE": "ErrorsOnly",
+   "WARNING_CFLAGS": [
+    "-Wall",
+    "-Wformat-nonliteral"
+   ]
+  },
+  "libs": [
+   "Products/libdisk.a",
+   "Frameworks/LiveFS.framework",
+   "Frameworks/FSKit.framework"
+  ],
+  "deps": [
+   "libdisk"
+  ]
+ },
+ "__project__": {
+  "settings": {
+   "ALWAYS_SEARCH_USER_PATHS": "NO",
+   "ARCHS": "$(ARCHS_STANDARD_64_BIT)",
+   "DEAD_CODE_STRIPPING": "YES",
+   "DEBUG_INFORMATION_FORMAT": "dwarf-with-dsym",
+   "INSTALL_MODE_FLAG": "ugo-w,a+rX",
+   "OTHER_CFLAGS": "",
+   "SDKROOT": "macosx.internal",
+   "SUPPORTED_PLATFORMS": "macosx iphoneos",
+   "WARNING_CFLAGS": "-Wall"
+  }
+ }
+}
