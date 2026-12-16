@@ -89,6 +89,19 @@ def xcconfig(path, seen=None):
         if m and not m.group(2): d[m.group(1)] = m.group(3).replace('$(RC_ProjectSourceVersion)', VERSIONS.get(a.repo, '1')).replace('$(inherited)', '')
     return d
 
+def gen_sh(out):
+    """sh: the generated sources (nodes.c, syntax.c, builtins.c, token.h ...) that FreeBSD's Makefile makes with mknodes, mksyntax, mkbuiltins and mktokens (host tools,
+    plain C and shell; Apple's project lists them as sh/BUILT/*).  Returns the directory."""
+    g = os.path.join(out, '.gen', 'sh'); os.makedirs(g, exist_ok=True)
+    s = os.path.join(src, 'sh')
+    hostdefs = ['-DSHELL', '-w', '-I' + g, '-I' + s, '-D__FBSDID(x)=', '-D__printf0like(a,b)=']
+    for tool in ('mknodes', 'mksyntax'):
+        subprocess.run(['clang', '-isysroot', sdk] + hostdefs + [os.path.join(s, tool + '.c'), '-o', os.path.join(g, tool)], check=True, capture_output=True)
+    for cmd in (['./mknodes', os.path.join(s, 'nodetypes'), os.path.join(s, 'nodes.c.pat')], ['./mksyntax'], ['sh', os.path.join(s, 'mkbuiltins'), s], ['sh', os.path.join(s, 'mktokens')]):
+        r = subprocess.run(cmd, cwd=g, capture_output=True, text=True)
+        if r.returncode: raise RuntimeError('sh generator %s: %s' % (cmd[0], r.stderr[-400:]))
+    return g
+
 def build(name):
     t = man[name]; ov = overrides.get(name, {})
     st = {}
@@ -105,6 +118,11 @@ def build(name):
     std = st.get('GCC_C_LANGUAGE_STANDARD', 'gnu99')
     if std == 'compiler-default': std = 'gnu11'
     srcs = list(dict.fromkeys(t['src'])); srcs = ov.get('src', srcs)
+    gen = None
+    if any('/BUILT/' in x for x in srcs) and name == 'sh':
+        try: gen = gen_sh(out)
+        except Exception as e: return name, 'FAIL', str(e)
+        srcs = [os.path.join(gen, os.path.basename(x)) if '/BUILT/' in x else x for x in srcs]
     prod = ov.get('product') or st.get('PRODUCT_NAME', name)
     if prod.startswith('$('): prod = name
     if ov.get('skip'): return name, 'SKIP', ov['skip']
@@ -116,9 +134,10 @@ def build(name):
     base += ['-I' + d for d in header_dirs() if not d.startswith(os.path.join(src, name) + '/')]
     base += ['-D' + d for d in defs] + ['-D' + d for d in ov.get('defs', [])]
     base += ['-I' + i for i in inc] + cf + ov.get('cflags', [])
+    if gen: base += ['-I' + gen]
     objs = []; log = ''; usecxx = [False]
     for s in srcs:
-        p = resolve(s)
+        p = s if os.path.isabs(s) else resolve(s)
         if not p: return name, 'FAIL', 'missing source ' + s
         if p.endswith('.y'):
             # parsers are generated once with byacc (public domain) into generated/<repo>/; no yacc/bison needed here

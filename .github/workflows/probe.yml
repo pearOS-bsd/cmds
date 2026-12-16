@@ -11,8 +11,9 @@ jobs:
       - uses: actions/checkout@v4
       - name: probe
         run: |
-          for r in shell_cmds system_cmds; do
-            python3 tools/build.py $r --out out --probe --only sh,su,nohup,shutdown,reboot,w,ps,pkill,who,users,login,passwd,getty,sync,sysctl,newgrp,chpass,dmesg,vm_stat,iostat,ac,lsmp,mkfile,nvram,getconf,hostinfo,pagesize,sa,zdump,zic,arch,pwd_mkdb,vipw,vifs,kill,time,xargs,script,find | grep -v '^PROBE.* ok$'
+          python3 tools/build.py shell_cmds --out out --only sh,nohup,su,w -j 3 | tail -n 20
+          for r in adv_cmds shell_cmds system_cmds; do
+            python3 tools/build.py $r --out out --probe --only ps,pkill,sh,su,nohup,shutdown,reboot,w,ps,pkill,who,users,login,passwd,getty,sync,sysctl,newgrp,chpass,dmesg,vm_stat,iostat,ac,lsmp,mkfile,nvram,getconf,hostinfo,pagesize,sa,zdump,zic,arch,pwd_mkdb,vipw,vifs,kill,time,xargs,script,find | grep -v '^PROBE.* ok$'
           done
       - name: sdk headers
         run: |
