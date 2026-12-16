@@ -15,6 +15,7 @@ ap.add_argument('repo'); ap.add_argument('--out', default='out')
 ap.add_argument('--only', default=''); ap.add_argument('-j', type=int, default=4)
 ap.add_argument('--sdk', default=''); ap.add_argument('--arch', default='')
 ap.add_argument('--upstream', default='upstream')
+ap.add_argument('--probe', action='store_true', help='list the headers a tool needs that do not exist (clang -M -MG), build nothing')
 a = ap.parse_args()
 here = os.path.dirname(os.path.abspath(__file__))
 root = os.path.dirname(here)
@@ -138,9 +139,16 @@ def build(name):
         cmd = list(base)
         if cxx:
             cmd[0] = 'clang++'; cmd = [x for x in cmd if not x.startswith('-std=')] + ['-std=gnu++14']; usecxx[0] = True
+        if a.probe:
+            r = subprocess.run(cmd + ['-I' + tmp, '-M', '-MG', p], capture_output=True, text=True)
+            deps = re.sub(r'\\\n', ' ', r.stdout).split(':', 1)[-1].split()
+            miss = sorted(set(d for d in deps if not os.path.exists(d)))
+            if miss or r.returncode: log += '%s: missing %s %s\n' % (os.path.basename(p), ' '.join(miss), (r.stderr or '')[-300:].replace('\n', ' '))
+            continue
         r = subprocess.run(cmd + ['-I' + tmp, '-c', p, '-o', o], capture_output=True, text=True)
         if r.returncode: return name, 'FAIL', (r.stderr or r.stdout)[-1500:]
         objs.append(o)
+    if a.probe: return name, 'PROBE', log or 'ok'
     libs = []
     for l in t.get('libs', []):
         b = os.path.basename(l)
