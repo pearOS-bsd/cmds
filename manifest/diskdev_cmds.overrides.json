@@ -1,0 +1,25 @@
+{
+ "vsdbutil": {
+  "private": true
+ },
+ "umount": {
+  "private": true,
+  "droplibs": [
+   "APFS"
+  ]
+ },
+ "quotacheck": {
+  "private": true
+ },
+ "fsck_fskit": {
+  "skip": "needs the closed FSKit framework"
+ },
+ "newfs_fskit": {
+  "skip": "needs the closed FSKit framework"
+ },
+ "fsck": {
+  "droplibs": [
+   "APFS"
+  ]
+ }
+}

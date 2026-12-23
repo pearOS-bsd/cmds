@@ -1,0 +1,38 @@
+{
+ "arch": {
+  "private": true
+ },
+ "lsmp": {
+  "private": true
+ },
+ "lskq": {
+  "private": true
+ },
+ "memory_pressure": {
+  "private": true
+ },
+ "nvram": {
+  "private": true
+ },
+ "sc_usage": {
+  "private": true
+ },
+ "latency": {
+  "private": true
+ },
+ "stackshot": {
+  "private": true
+ },
+ "taskpolicy": {
+  "private": true
+ },
+ "vm_purgeable_stat": {
+  "private": true
+ },
+ "shutdown": {
+  "private": true
+ },
+ "getconf": {
+  "private": true
+ }
+}

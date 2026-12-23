@@ -1,0 +1,1289 @@
+{
+ "stackshot": {
+  "type": "com.apple.product-type.tool",
+  "product": "stackshot",
+  "src": [
+   "stackshot/stackshot.c"
+  ],
+  "settings": {
+   "ALWAYS_SEARCH_USER_PATHS": "NO",
+   "CLANG_ANALYZER_NONNULL": "YES",
+   "CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION": "YES_AGGRESSIVE",
+   "CLANG_CXX_LANGUAGE_STANDARD": "gnu++0x",
+   "CLANG_CXX_LIBRARY": "libc++",
+   "CLANG_ENABLE_MODULES": "NO",
+   "CLANG_ENABLE_OBJC_ARC": "YES",
+   "CLANG_WARN_BOOL_CONVERSION": "YES",
+   "CLANG_WARN_CONSTANT_CONVERSION": "YES",
+   "CLANG_WARN_DIRECT_OBJC_ISA_USAGE": "YES_ERROR",
+   "CLANG_WARN_DOCUMENTATION_COMMENTS": "YES",
+   "CLANG_WARN_EMPTY_BODY": "YES",
+   "CLANG_WARN_ENUM_CONVERSION": "YES",
+   "CLANG_WARN_INFINITE_RECURSION": "YES",
+   "CLANG_WARN_INT_CONVERSION": "YES",
+   "CLANG_WARN_OBJC_ROOT_CLASS": "YES_ERROR",
+   "CLANG_WARN_SUSPICIOUS_MOVE": "YES",
+   "CLANG_WARN_UNREACHABLE_CODE": "YES",
+   "CLANG_WARN__DUPLICATE_METHOD_MATCH": "YES",
+   "CODE_SIGN_ENTITLEMENTS": "stackshot/entitlements.plist",
+   "CODE_SIGN_IDENTITY": "-",
+   "COPY_PHASE_STRIP": "NO",
+   "DEBUG_INFORMATION_FORMAT": "dwarf-with-dsym",
+   "ENABLE_NS_ASSERTIONS": "NO",
+   "ENABLE_STRICT_OBJC_MSGSEND": "YES",
+   "GCC_C_LANGUAGE_STANDARD": "gnu99",
+   "GCC_NO_COMMON_BLOCKS": "YES",
+   "GCC_WARN_ABOUT_RETURN_TYPE": "YES_ERROR",
+   "GCC_WARN_UNDECLARED_SELECTOR": "YES",
+   "GCC_WARN_UNINITIALIZED_AUTOS": "YES_AGGRESSIVE",
+   "GCC_WARN_UNUSED_FUNCTION": "YES",
+   "GCC_WARN_UNUSED_VARIABLE": "YES",
+   "HEADER_SEARCH_PATHS": "$(SDKROOT)/System/Library/Frameworks/System.framework/PrivateHeaders",
+   "MACOSX_DEPLOYMENT_TARGET": "10.13",
+   "MTL_ENABLE_DEBUG_INFO": "NO",
+   "PRODUCT_NAME": "$(TARGET_NAME)",
+   "SDKROOT": "macosx.internal"
+  },
+  "libs": [],
+  "deps": []
+ },
+ "kpgo": {
+  "type": "com.apple.product-type.tool",
+  "product": "kpgo",
+  "src": [
+   "kpgo/kpgo.c"
+  ],
+  "settings": {
+   "ALWAYS_SEARCH_USER_PATHS": "NO",
+   "CLANG_CXX_LANGUAGE_STANDARD": "gnu++0x",
+   "CLANG_CXX_LIBRARY": "libc++",
+   "CLANG_ENABLE_OBJC_ARC": "YES",
+   "CLANG_WARN_BOOL_CONVERSION": "YES",
+   "CLANG_WARN_CONSTANT_CONVERSION": "YES",
+   "CLANG_WARN_DIRECT_OBJC_ISA_USAGE": "YES_ERROR",
+   "CLANG_WARN_EMPTY_BODY": "YES",
+   "CLANG_WARN_ENUM_CONVERSION": "YES",
+   "CLANG_WARN_INT_CONVERSION": "YES",
+   "CLANG_WARN_OBJC_ROOT_CLASS": "YES_ERROR",
+   "CLANG_WARN_UNREACHABLE_CODE": "YES",
+   "CLANG_WARN__DUPLICATE_METHOD_MATCH": "YES",
+   "COPY_PHASE_STRIP": "YES",
+   "DEBUG_INFORMATION_FORMAT": "dwarf-with-dsym",
+   "ENABLE_NS_ASSERTIONS": "NO",
+   "ENABLE_STRICT_OBJC_MSGSEND": "YES",
+   "GCC_C_LANGUAGE_STANDARD": "gnu99",
+   "GCC_WARN_ABOUT_RETURN_TYPE": "YES_ERROR",
+   "GCC_WARN_UNDECLARED_SELECTOR": "YES",
+   "GCC_WARN_UNINITIALIZED_AUTOS": "YES_AGGRESSIVE",
+   "GCC_WARN_UNUSED_FUNCTION": "YES",
+   "GCC_WARN_UNUSED_VARIABLE": "YES",
+   "HEADER_SEARCH_PATHS": [
+    "$(inherited)",
+    "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/include",
+    "$(SDKROOT)/System/Library/Frameworks/System.framework/PrivateHeaders"
+   ],
+   "MACOSX_DEPLOYMENT_TARGET": "10.10",
+   "MTL_ENABLE_DEBUG_INFO": "NO",
+   "PRODUCT_NAME": "$(TARGET_NAME)",
+   "SDKROOT": "macosx.internal"
+  },
+  "libs": [],
+  "deps": []
+ },
+ "mslutil": {
+  "type": "com.apple.product-type.tool",
+  "product": "mslutil",
+  "src": [
+   "mslutil/mslutil.c"
+  ],
+  "settings": {
+   "ALWAYS_SEARCH_USER_PATHS": "NO",
+   "CLANG_ANALYZER_NONNULL": "YES",
+   "CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION": "YES_AGGRESSIVE",
+   "CLANG_CXX_LANGUAGE_STANDARD": "gnu++0x",
+   "CLANG_CXX_LIBRARY": "libc++",
+   "CLANG_ENABLE_MODULES": "YES",
+   "CLANG_ENABLE_OBJC_ARC": "YES",
+   "CLANG_WARN_BOOL_CONVERSION": "YES",
+   "CLANG_WARN_CONSTANT_CONVERSION": "YES",
+   "CLANG_WARN_DIRECT_OBJC_ISA_USAGE": "YES_ERROR",
+   "CLANG_WARN_DOCUMENTATION_COMMENTS": "YES",
+   "CLANG_WARN_EMPTY_BODY": "YES",
+   "CLANG_WARN_ENUM_CONVERSION": "YES",
+   "CLANG_WARN_INFINITE_RECURSION": "YES",
+   "CLANG_WARN_INT_CONVERSION": "YES",
+   "CLANG_WARN_OBJC_ROOT_CLASS": "YES_ERROR",
+   "CLANG_WARN_SUSPICIOUS_MOVE": "YES",
+   "CLANG_WARN_UNREACHABLE_CODE": "YES",
+   "CLANG_WARN__DUPLICATE_METHOD_MATCH": "YES",
+   "CODE_SIGN_IDENTITY": "-",
+   "COPY_PHASE_STRIP": "NO",
+   "DEBUG_INFORMATION_FORMAT": "dwarf-with-dsym",
+   "ENABLE_NS_ASSERTIONS": "NO",
+   "ENABLE_STRICT_OBJC_MSGSEND": "YES",
+   "GCC_C_LANGUAGE_STANDARD": "gnu99",
+   "GCC_NO_COMMON_BLOCKS": "YES",
+   "GCC_WARN_ABOUT_RETURN_TYPE": "YES_ERROR",
+   "GCC_WARN_UNDECLARED_SELECTOR": "YES",
+   "GCC_WARN_UNINITIALIZED_AUTOS": "YES_AGGRESSIVE",
+   "GCC_WARN_UNUSED_FUNCTION": "YES",
+   "GCC_WARN_UNUSED_VARIABLE": "YES",
+   "MACOSX_DEPLOYMENT_TARGET": "10.13",
+   "MTL_ENABLE_DEBUG_INFO": "NO",
+   "PRODUCT_NAME": "$(TARGET_NAME)",
+   "SDKROOT": "macosx.internal"
+  },
+  "libs": [],
+  "deps": []
+ },
+ "ltop": {
+  "type": "com.apple.product-type.tool",
+  "product": "ac",
+  "src": [
+   "ltop/ltop.c"
+  ],
+  "settings": {
+   "CLANG_ENABLE_OBJC_WEAK": "YES",
+   "GCC_TREAT_WARNINGS_AS_ERRORS": "YES",
+   "HEADER_SEARCH_PATHS": [
+    "$(SDKROOT)/System/Library/Frameworks/System.framework/PrivateHeaders",
+    "$(SDKROOT)/System/Library/Frameworks/System.framework/PrivateHeaders/bsd"
+   ],
+   "INSTALL_PATH": "/usr/bin",
+   "INSTALL_PATH[sdk=macosx*]": "/usr/local/bin",
+   "PRODUCT_NAME": "ltop"
+  },
+  "libs": [
+   "/usr/lib/libutil.dylib"
+  ],
+  "deps": []
+ },
+ "getconf_arch_type": {
+  "type": "com.apple.product-type.tool",
+  "product": "arch_type",
+  "src": [
+   "getconf/tests/arch_type.c"
+  ],
+  "settings": {
+   "CLANG_ENABLE_OBJC_WEAK": "YES",
+   "GCC_PREPROCESSOR_DEFINITIONS": [
+    "$(inherited)",
+    "APPLE_GETCONF_UNDERSCORE"
+   ],
+   "INSTALL_PATH": "/AppleInternal/Tests/system_cmds/getconf",
+   "PRODUCT_NAME": "arch_type"
+  },
+  "libs": [],
+  "deps": []
+ },
+ "cpuctl": {
+  "type": "com.apple.product-type.tool",
+  "product": "cpuctl",
+  "src": [
+   "cpuctl/cpuctl.c"
+  ],
+  "settings": {
+   "CLANG_ENABLE_OBJC_WEAK": "YES",
+   "CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING": "YES",
+   "CLANG_WARN_BOOL_CONVERSION": "YES",
+   "CLANG_WARN_COMMA": "YES",
+   "CLANG_WARN_CONSTANT_CONVERSION": "YES",
+   "CLANG_WARN_DOCUMENTATION_COMMENTS": "YES",
+   "CLANG_WARN_EMPTY_BODY": "YES",
+   "CLANG_WARN_ENUM_CONVERSION": "YES",
+   "CLANG_WARN_INFINITE_RECURSION": "YES",
+   "CLANG_WARN_INT_CONVERSION": "YES",
+   "CLANG_WARN_NON_LITERAL_NULL_CONVERSION": "YES",
+   "CLANG_WARN_STRICT_PROTOTYPES": "YES",
+   "CLANG_WARN_UNGUARDED_AVAILABILITY": "YES_AGGRESSIVE",
+   "CLANG_WARN_UNREACHABLE_CODE": "YES",
+   "GCC_WARN_ABOUT_RETURN_TYPE": "YES_ERROR",
+   "GCC_WARN_UNINITIALIZED_AUTOS": "YES_AGGRESSIVE",
+   "GCC_WARN_UNUSED_FUNCTION": "YES",
+   "GCC_WARN_UNUSED_VARIABLE": "YES",
+   "INSTALL_PATH": "/usr/bin",
+   "PRODUCT_NAME": "cpuctl"
+  },
+  "libs": [],
+  "deps": []
+ },
+ "iosim": {
+  "type": "com.apple.product-type.tool",
+  "product": "ac",
+  "src": [
+   "iosim/iosim.c"
+  ],
+  "settings": {
+   "CLANG_ENABLE_OBJC_WEAK": "YES",
+   "GCC_TREAT_WARNINGS_AS_ERRORS": "YES",
+   "HEADER_SEARCH_PATHS": "",
+   "INSTALL_PATH": "/usr/local/bin",
+   "PRODUCT_NAME": "iosim"
+  },
+  "libs": [
+   "Libraries/System/Library/Frameworks/IOKit.framework",
+   "Frameworks/System/Library/Frameworks/CoreFoundation.framework",
+   "/usr/lib/libutil.dylib"
+  ],
+  "deps": []
+ },
+ "vm_purgeable_stat": {
+  "type": "com.apple.product-type.tool",
+  "product": "ac",
+  "src": [
+   "vm_purgeable_stat/vm_purgeable_stat.c"
+  ],
+  "settings": {
+   "CLANG_ENABLE_OBJC_WEAK": "YES",
+   "CODE_SIGN_ENTITLEMENTS[sdk=*]": "vm_purgeable_stat/entitlements.plist",
+   "GCC_TREAT_WARNINGS_AS_ERRORS": "YES",
+   "HEADER_SEARCH_PATHS": "",
+   "INSTALL_PATH": "/usr/local/bin",
+   "PRODUCT_NAME": "vm_purgeable_stat"
+  },
+  "libs": [
+   "/usr/lib/libutil.dylib"
+  ],
+  "deps": []
+ },
+ "wait4path": {
+  "type": "com.apple.product-type.tool",
+  "product": "wait4path",
+  "src": [
+   "wait4path/wait4path/wait4path.version",
+   "wait4path/wait4path/wait4path.c"
+  ],
+  "settings": {
+   "ALWAYS_SEARCH_USER_PATHS": "YES",
+   "CLANG_CXX_LANGUAGE_STANDARD": "gnu++0x",
+   "CLANG_CXX_LIBRARY": "libc++",
+   "CLANG_ENABLE_MODULES": "NO",
+   "CLANG_ENABLE_OBJC_ARC": "NO",
+   "CLANG_ENABLE_OBJC_WEAK": "YES",
+   "CLANG_WARN_BOOL_CONVERSION": "$(CLANG_WARN_SUSPICIOUS_IMPLICIT_CONVERSION)",
+   "CLANG_WARN_CONSTANT_CONVERSION": "YES",
+   "CLANG_WARN_DIRECT_OBJC_ISA_USAGE": "YES",
+   "CLANG_WARN_EMPTY_BODY": "YES",
+   "CLANG_WARN_ENUM_CONVERSION": "$(CLANG_WARN_SUSPICIOUS_IMPLICIT_CONVERSION)",
+   "CLANG_WARN_INT_CONVERSION": "$(CLANG_WARN_SUSPICIOUS_IMPLICIT_CONVERSION)",
+   "CLANG_WARN_OBJC_ROOT_CLASS": "YES",
+   "CLANG_WARN_UNREACHABLE_CODE": "YES",
+   "CLANG_WARN__DUPLICATE_METHOD_MATCH": "YES",
+   "COPY_PHASE_STRIP": "YES",
+   "DARWIN_BUNDLE_IDENTIFIER": "\"com.apple.system_cmds.wait4path\"",
+   "DARWIN_COPYRIGHT": "\"Copyright 2013 Apple Inc. All rights reserved.\"",
+   "DARWIN_DISPLAY_NAME": "\"Darwin Filesystem Path Waiter\"",
+   "DARWIN_DISPLAY_VERSION": "\"1.0.0\"",
+   "DARWIN_INCREMENTAL_VERSION": "\"$CURRENT_PROJECT_VERSION\"",
+   "DARWIN_VARIANT": "RELEASE",
+   "DARWIN_VARIANT_LOWER": "$(DARWIN_VARIANT_LOWER_$(DARWIN_VARIANT))",
+   "DARWIN_VARIANT_LOWER_DEBUG": "debug",
+   "DARWIN_VARIANT_LOWER_DEVELOPMENT": "development",
+   "DARWIN_VARIANT_LOWER_RELEASE": "release",
+   "DARWIN_VARIANT_SUFFIX": "$(DARWIN_VARIANT_SUFFIX_$(DARWIN_VARIANT))",
+   "DARWIN_VARIANT_SUFFIX_DEBUG": ".debug",
+   "DARWIN_VARIANT_SUFFIX_DEVELOPMENT": ".development",
+   "DARWIN_VARIANT_SUFFIX_RELEASE": "",
+   "DEBUG_INFORMATION_FORMAT": "dwarf-with-dsym",
+   "ENABLE_NS_ASSERTIONS": "YES",
+   "ENABLE_STRICT_OBJC_MSGSEND": "YES",
+   "GCC_C_LANGUAGE_STANDARD": "gnu99",
+   "GCC_NO_COMMON_BLOCKS": "YES",
+   "GCC_WARN_ABOUT_RETURN_TYPE": "YES_ERROR",
+   "GCC_WARN_UNDECLARED_SELECTOR": "YES",
+   "GCC_WARN_UNINITIALIZED_AUTOS": "YES_AGGRESSIVE",
+   "GCC_WARN_UNUSED_FUNCTION": "YES",
+   "GCC_WARN_UNUSED_VARIABLE": "YES",
+   "INSTALLED_PRODUCT_ASIDES": "YES",
+   "INSTALL_PATH": "/bin",
+   "MACOSX_DEPLOYMENT_TARGET": "10.11",
+   "MTL_ENABLE_DEBUG_INFO": "NO",
+   "New_Setting14GCC_ENABLE_OBJC_GC": "unsupported",
+   "PRODUCT_NAME": "wait4path",
+   "STRIP_INSTALLED_PRODUCT_debug": "NO",
+   "USE_HEADERMAP": "NO",
+   "WANTS_GET_TASK_ALLOW": "NO",
+   "XPC_ALL_THE_DEBUGS2": "",
+   "XPC_ALL_THE_DEBUGS2_yes": "-O0 -g -fno-inline -fno-limit-debug-info",
+   "XPC_BUILD_EXPORT_DEFAULTS": "-DXPC_PROJECT_EXPORT=XPC_EXPORT -DXPC_DEBUGEXPORT=XPC_NOEXPORT -DXPC_TESTEXPORT=XPC_NOEXPORT",
+   "XPC_BUILD_FILES_DIR": "$(PROJECT_DIR)/xcfiles",
+   "XPC_BUILD_HEADER_SEARCH_PATHS": "$(SDKROOT)/System/Library/Frameworks/System.framework/PrivateHeaders $(PROJECT_DIR)/src $(PROJECT_DIR)/interface $(PROJECT_DIR)/launch $(PROJECT_DIR)/support $(PROJECT_DIR)/development $(PROJECT_DIR)",
+   "XPC_BUILD_HOST": "currentmajor",
+   "XPC_BUILD_OTHER_CFLAGS": "$(XPC_ALL_THE_DEBUGS2_$(XPC_ALL_THE_DEBUGS)) $(XPC_COMPATIBILITY_DEFINES_$(XPC_BUILD_HOST)) -D__XPC_PROJECT_BUILD__=1",
+   "XPC_BUILD_XCCONFIG_DIR": "$(PROJECT_DIR)/xcconfig",
+   "XPC_BUILD_XCSCRIPTS_DIR": "$(PROJECT_DIR)/xcscripts",
+   "XPC_COMPATIBILITY_DEFINES_currentmajor": "-DHAVE_KDEBUG_TRACE=1 -DCONFIG_EMULATE_XNU_INITPROC_SELECTION=0 -DHAVE_GALARCH_AVAILABILITY=1",
+   "XPC_COMPATIBILITY_DEFINES_lastmajor": "-DHAVE_KDEBUG_TRACE=0 -DCONFIG_EMULATE_XNU_INITPROC_SELECTION=1 -DHAVE_GALARCH_AVAILABILITY=0",
+   "XPC_CRASHREPORTCLIENT_LDFLAGS": "-lCrashReporterClient",
+   "XPC_EXECUTABLE_OTHER_CFLAGS": "$(XPC_BUILD_OTHER_CFLAGS) $(XPC_BUILD_EXPORT_DEFAULTS) -DXPC_BUILD_TARGET_EXECUTABLE=1",
+   "XPC_EXECUTABLE_OTHER_LDFLAGS": "$(XPC_EXECUTABLE_WORKAROUND_14483011) $(XPC_CRASHREPORTCLIENT_LDFLAGS)",
+   "XPC_EXECUTABLE_WORKAROUND_14483011": "-lSystem -lobjc",
+   "XPC_NOSTRIP": "no",
+   "XPC_NOSTRIP2_no": "YES",
+   "XPC_NOSTRIP2_yes": "NO"
+  },
+  "libs": [],
+  "deps": []
+ },
+ "GCoreFrameworkTests": {
+  "type": "com.apple.product-type.bundle.unit-test",
+  "product": "GCoreFrameworkTests",
+  "src": [
+   "GCoreFrameworkTests/GCoreFrameworkTests.m"
+  ],
+  "settings": {
+   "COPY_PHASE_STRIP": "YES",
+   "DEBUG_INFORMATION_FORMAT": "dwarf-with-dsym",
+   "GCC_PREPROCESSOR_DEFINITIONS": "CONFIG_DEBUG",
+   "GENERATE_INFOPLIST_FILE": "YES",
+   "PRODUCT_NAME": "GCoreFrameworkTests"
+  },
+  "libs": [
+   "Products/GCoreFramework.framework"
+  ],
+  "deps": []
+ },
+ "GCoreFramework": {
+  "type": "com.apple.product-type.framework",
+  "product": "GCoreFramework",
+  "src": [
+   "gcore/gcore/gcore_framework.m"
+  ],
+  "settings": {
+   "COPY_PHASE_STRIP": "YES",
+   "DEBUG_INFORMATION_FORMAT": "dwarf-with-dsym",
+   "PRODUCT_NAME": "GCoreFramework",
+   "SUPPORTED_PLATFORMS": "bridgeos iphoneos iphonesimulator macosx watchos",
+   "SUPPORTS_MACCATALYST": "NO",
+   "TAPI_ENABLE_PROJECT_HEADERS": "YES",
+   "TARGETED_DEVICE_FAMILY": "1,2"
+  },
+  "xcconfig": "gcore/gcore/GCoreFramework.xcconfig",
+  "libs": [
+   "/usr/lib/libutil.dylib",
+   "/usr/lib/libcompression.dylib"
+  ],
+  "deps": []
+ },
+ "proc_uuid_policy": {
+  "type": "com.apple.product-type.tool",
+  "product": "ac",
+  "src": [
+   "proc_uuid_policy/proc_uuid_policy.c"
+  ],
+  "settings": {
+   "CLANG_ENABLE_OBJC_WEAK": "YES",
+   "GCC_TREAT_WARNINGS_AS_ERRORS": "YES",
+   "HEADER_SEARCH_PATHS": [
+    "$(SDKROOT)/System/Library/Frameworks/System.framework/PrivateHeaders",
+    "$(SDKROOT)/System/Library/Frameworks/System.framework/PrivateHeaders/bsd"
+   ],
+   "INSTALL_PATH": "/usr/local/bin",
+   "PRODUCT_NAME": "$(TARGET_NAME)"
+  },
+  "libs": [],
+  "deps": []
+ },
+ "lskq": {
+  "type": "com.apple.product-type.tool",
+  "product": "ac",
+  "src": [
+   "lskq/lskq/lskq.c"
+  ],
+  "settings": {
+   "CLANG_ENABLE_OBJC_WEAK": "YES",
+   "GCC_TREAT_WARNINGS_AS_ERRORS": "YES",
+   "HEADER_SEARCH_PATHS": "$(SDKROOT)/System/Library/Frameworks/System.framework/PrivateHeaders",
+   "INSTALL_PATH": "/usr/bin",
+   "PRODUCT_NAME": "lskq"
+  },
+  "libs": [],
+  "deps": []
+ },
+ "purge": {
+  "type": "com.apple.product-type.tool",
+  "product": "purge",
+  "src": [
+   "purge/purge.c"
+  ],
+  "settings": {
+   "CLANG_ENABLE_OBJC_WEAK": "YES",
+   "GCC_TREAT_WARNINGS_AS_ERRORS": "YES",
+   "HEADER_SEARCH_PATHS": "$(SDKROOT)/System/Library/Frameworks/System.framework/PrivateHeaders",
+   "INSTALL_PATH": "/usr/sbin",
+   "PRODUCT_NAME": "purge"
+  },
+  "libs": [],
+  "deps": []
+ },
+ "wordexp-helper": {
+  "type": "com.apple.product-type.tool",
+  "product": "wordexp-helper",
+  "src": [
+   "wordexp-helper/wordexp-helper.c"
+  ],
+  "settings": {
+   "CLANG_ENABLE_OBJC_WEAK": "YES",
+   "INSTALL_PATH": "/usr/lib/system",
+   "PRODUCT_NAME": "$(TARGET_NAME)"
+  },
+  "libs": [],
+  "deps": []
+ },
+ "memory_pressure": {
+  "type": "com.apple.product-type.tool",
+  "product": "ac",
+  "src": [
+   "memory_pressure/memory_pressure.c"
+  ],
+  "settings": {
+   "CLANG_ENABLE_OBJC_WEAK": "YES",
+   "GCC_TREAT_WARNINGS_AS_ERRORS": "YES",
+   "HEADER_SEARCH_PATHS": "",
+   "INSTALL_PATH": "/usr/bin",
+   "OTHER_CFLAGS": "-isystem$(SDKROOT)/System/Library/Frameworks/System.framework/PrivateHeaders",
+   "PRODUCT_NAME": "memory_pressure"
+  },
+  "libs": [
+   "/usr/lib/libutil.dylib"
+  ],
+  "deps": []
+ },
+ "zprint": {
+  "type": "com.apple.product-type.tool",
+  "product": "ac",
+  "src": [
+   "zprint/zprint.c"
+  ],
+  "settings": {
+   "CLANG_ENABLE_OBJC_WEAK": "YES",
+   "CODE_SIGN_ENTITLEMENTS": "zprint/entitlements.plist",
+   "FRAMEWORK_SEARCH_PATHS": [
+    "$(inherited)",
+    "$(SYSTEM_LIBRARY_DIR)/PrivateFrameworks",
+    "$(SDKROOT)$(SYSTEM_LIBRARY_DIR)/PrivateFrameworks"
+   ],
+   "HEADER_SEARCH_PATHS": [
+    "$(SDKROOT)/$(SYSTEM_LIBRARY_DIR)/Frameworks/Kernel.framework/PrivateHeaders/mach",
+    "$(SDKROOT)/System/Library/Frameworks/System.framework/PrivateHeaders",
+    "$(SDKROOT)/System/Library/Frameworks/System.framework/PrivateHeaders/bsd"
+   ],
+   "INSTALL_PATH": "/usr/bin",
+   "PRODUCT_NAME": "zprint"
+  },
+  "libs": [
+   "Libraries/System/Library/Frameworks/IOKit.framework",
+   "Libraries/System/Library/PrivateFrameworks/CoreSymbolication.framework",
+   "/System/Library/Frameworks/CoreFoundation.framework",
+   "/usr/lib/libutil.dylib"
+  ],
+  "deps": []
+ },
+ "login": {
+  "type": "com.apple.product-type.tool",
+  "product": "ac",
+  "src": [
+   "login/login.c",
+   "login/login_audit.c"
+  ],
+  "settings": {
+   "CLANG_ENABLE_OBJC_WEAK": "YES",
+   "CODE_SIGN_ENTITLEMENTS": "login/login.entitlements",
+   "GCC_PREPROCESSOR_DEFINITIONS[sdk=macosx*][arch=*]": [
+    "$(inherited)",
+    "USE_PAM",
+    "USE_BSM_AUDIT"
+   ],
+   "INSTALL_MODE_FLAG": "u+s,a+rx,a-w",
+   "INSTALL_PATH": "/usr/bin",
+   "OTHER_LDFLAGS[sdk=macosx*][arch=*]": [
+    "-lbsm",
+    "-lpam"
+   ],
+   "PRODUCT_NAME": "login"
+  },
+  "libs": [
+   "Frameworks/usr/lib/libEndpointSecuritySystem.tbd"
+  ],
+  "deps": []
+ },
+ "dmesg": {
+  "type": "com.apple.product-type.tool",
+  "product": "ac",
+  "src": [
+   "dmesg/dmesg.c"
+  ],
+  "settings": {
+   "CLANG_ENABLE_OBJC_WEAK": "YES",
+   "INSTALL_PATH": "/sbin",
+   "PRODUCT_NAME": "dmesg"
+  },
+  "libs": [],
+  "deps": []
+ },
+ "dynamic_pager": {
+  "type": "com.apple.product-type.tool",
+  "product": "ac",
+  "src": [
+   "dynamic_pager/dynamic_pager.c"
+  ],
+  "settings": {
+   "CLANG_ENABLE_OBJC_WEAK": "YES",
+   "CODE_SIGN_ENTITLEMENTS": "dynamic_pager/entitlements.plist",
+   "GCC_PREPROCESSOR_DEFINITIONS": [
+    "$(inherited)",
+    "NO_DIRECT_RPC"
+   ],
+   "INSTALL_PATH": "/sbin",
+   "OTHER_MIGFLAGS": "-R -untyped -DNO_DIRECT_RPC",
+   "PRODUCT_NAME": "dynamic_pager"
+  },
+  "libs": [
+   "/System/Library/Frameworks/SystemConfiguration.framework",
+   "/System/Library/Frameworks/CoreFoundation.framework"
+  ],
+  "deps": []
+ },
+ "fs_usage": {
+  "type": "com.apple.product-type.tool",
+  "product": "ac",
+  "src": [
+   "fs_usage/fs_usage.c"
+  ],
+  "settings": {
+   "CLANG_ENABLE_OBJC_WEAK": "YES",
+   "CODE_SIGN_ENTITLEMENTS": "fs_usage/entitlements.plist",
+   "FRAMEWORK_SEARCH_PATHS": [
+    "$(inherited)",
+    "$(SDKROOT)$(SYSTEM_LIBRARY_DIR)/PrivateFrameworks"
+   ],
+   "GCC_TREAT_WARNINGS_AS_ERRORS": "NO",
+   "GCC_WARN_UNUSED_FUNCTION": "YES",
+   "GCC_WARN_UNUSED_LABEL": "YES",
+   "GCC_WARN_UNUSED_PARAMETER": "YES",
+   "GCC_WARN_UNUSED_VARIABLE": "YES",
+   "HEADER_SEARCH_PATHS": [
+    "$(SDKROOT)/System/Library/Frameworks/System.framework/PrivateHeaders",
+    "$(SDKROOT)/System/Library/Frameworks/System.framework/PrivateHeaders/bsd"
+   ],
+   "INSTALL_PATH": "/usr/bin",
+   "PRODUCT_NAME": "fs_usage",
+   "VALID_ARCHS": "$(ARCHS_STANDARD)"
+  },
+  "libs": [
+   "Frameworks/System/Library/PrivateFrameworks/ktrace.framework",
+   "/usr/lib/libutil.dylib"
+  ],
+  "deps": []
+ },
+ "getconf": {
+  "type": "com.apple.product-type.tool",
+  "product": "ac",
+  "src": [
+   "getconf/getconf.c",
+   "getconf/Generated Source/unsigned_limits.c",
+   "getconf/Generated Source/confstr.c",
+   "getconf/Generated Source/limits.c",
+   "getconf/Generated Source/pathconf.c",
+   "getconf/Generated Source/progenv.c",
+   "getconf/Generated Source/sysconf.c"
+  ],
+  "settings": {
+   "CLANG_ENABLE_OBJC_WEAK": "YES",
+   "GCC_PREPROCESSOR_DEFINITIONS": [
+    "$(inherited)",
+    "APPLE_GETCONF_UNDERSCORE"
+   ],
+   "INSTALL_PATH": "/usr/bin",
+   "PRODUCT_NAME": "getconf"
+  },
+  "libs": [],
+  "deps": [
+   "getconf_arch_type"
+  ]
+ },
+ "getty": {
+  "type": "com.apple.product-type.tool",
+  "product": "ac",
+  "src": [
+   "getty/chat.c",
+   "getty/init.c",
+   "getty/main.c",
+   "getty/subr.c"
+  ],
+  "settings": {
+   "CLANG_ENABLE_OBJC_WEAK": "YES",
+   "GCC_WARN_64_TO_32_BIT_CONVERSION": "NO",
+   "INSTALL_PATH": "/usr/libexec",
+   "PRODUCT_NAME": "getty"
+  },
+  "libs": [],
+  "deps": []
+ },
+ "hostinfo": {
+  "type": "com.apple.product-type.tool",
+  "product": "ac",
+  "src": [
+   "hostinfo/hostinfo.c"
+  ],
+  "settings": {
+   "CLANG_ENABLE_OBJC_WEAK": "YES",
+   "INSTALL_PATH": "/usr/bin",
+   "PRODUCT_NAME": "hostinfo"
+  },
+  "libs": [],
+  "deps": []
+ },
+ "iostat": {
+  "type": "com.apple.product-type.tool",
+  "product": "ac",
+  "src": [
+   "iostat/iostat.c"
+  ],
+  "settings": {
+   "CLANG_ENABLE_OBJC_WEAK": "YES",
+   "INSTALL_PATH": "/usr/sbin",
+   "PRODUCT_NAME": "iostat"
+  },
+  "libs": [
+   "/System/Library/Frameworks/IOKit.framework",
+   "/System/Library/Frameworks/CoreFoundation.framework"
+  ],
+  "deps": []
+ },
+ "latency": {
+  "type": "com.apple.product-type.tool",
+  "product": "ac",
+  "src": [
+   "latency/latency.c"
+  ],
+  "settings": {
+   "CLANG_ENABLE_OBJC_WEAK": "YES",
+   "HEADER_SEARCH_PATHS": [
+    "$(SDKROOT)/System/Library/Frameworks/System.framework/PrivateHeaders",
+    "$(SDKROOT)/System/Library/Frameworks/System.framework/PrivateHeaders/bsd"
+   ],
+   "INSTALL_PATH": "/usr/bin",
+   "PRODUCT_NAME": "latency"
+  },
+  "libs": [
+   "/usr/lib/libncurses.dylib",
+   "/usr/lib/libutil.dylib"
+  ],
+  "deps": []
+ },
+ "ac": {
+  "type": "com.apple.product-type.tool",
+  "product": "ac",
+  "src": [
+   "ac/ac.c"
+  ],
+  "settings": {
+   "CLANG_ENABLE_OBJC_WEAK": "YES",
+   "INSTALL_PATH": "/usr/sbin",
+   "PRODUCT_NAME": "$(TARGET_NAME)"
+  },
+  "libs": [],
+  "deps": []
+ },
+ "accton": {
+  "type": "com.apple.product-type.tool",
+  "product": "ac",
+  "src": [
+   "accton/accton.c"
+  ],
+  "settings": {
+   "CLANG_ENABLE_OBJC_WEAK": "YES",
+   "INSTALL_PATH": "/usr/sbin",
+   "PRODUCT_NAME": "accton"
+  },
+  "libs": [],
+  "deps": []
+ },
+ "arch": {
+  "type": "com.apple.product-type.tool",
+  "product": "ac",
+  "src": [
+   "arch/arch.c"
+  ],
+  "settings": {
+   "CLANG_ENABLE_OBJC_WEAK": "YES",
+   "INSTALL_PATH": "/usr/bin",
+   "PRODUCT_NAME": "arch"
+  },
+  "libs": [
+   "/System/Library/Frameworks/CoreFoundation.framework"
+  ],
+  "deps": []
+ },
+ "at": {
+  "type": "com.apple.product-type.tool",
+  "product": "ac",
+  "src": [
+   "at/at.c",
+   "at/panic.c",
+   "at/parsetime.c",
+   "at/perm.c"
+  ],
+  "settings": {
+   "CLANG_ENABLE_OBJC_WEAK": "YES",
+   "GCC_PREPROCESSOR_DEFINITIONS": [
+    "$(inherited)",
+    "DAEMON_UID=1",
+    "DAEMON_GID=1",
+    "DEFAULT_AT_QUEUE=\\'a\\'",
+    "DEFAULT_BATCH_QUEUE=\\'b\\'",
+    "PERM_PATH=\\\"/usr/lib/cron/\\\""
+   ],
+   "HEADER_SEARCH_PATHS": "$(SDKROOT)/System/Library/Frameworks/System.framework/PrivateHeaders",
+   "INSTALL_MODE_FLAG": "u+s,a+rx,a-w",
+   "INSTALL_PATH": "/usr/bin",
+   "PRODUCT_NAME": "at",
+   "SUPPORTED_PLATFORMS": "macosx"
+  },
+  "libs": [],
+  "deps": []
+ },
+ "shutdown": {
+  "type": "com.apple.product-type.tool",
+  "product": "ac",
+  "src": [
+   "shutdown/kextmanager.defs",
+   "shutdown/shutdown.c"
+  ],
+  "settings": {
+   "CLANG_ENABLE_OBJC_WEAK": "YES",
+   "INSTALL_PATH": "/sbin",
+   "PRODUCT_NAME": "shutdown"
+  },
+  "libs": [
+   "/usr/lib/libbsm.dylib",
+   "/System/Library/Frameworks/IOKit.framework"
+  ],
+  "deps": []
+ },
+ "atrun": {
+  "type": "com.apple.product-type.tool",
+  "product": "ac",
+  "src": [
+   "atrun/gloadavg.c",
+   "atrun/atrun.c"
+  ],
+  "settings": {
+   "CLANG_ENABLE_OBJC_WEAK": "YES",
+   "CODE_SIGN_ENTITLEMENTS": "atrun/atrun.entitlements",
+   "GCC_PREPROCESSOR_DEFINITIONS": [
+    "$(inherited)",
+    "DAEMON_UID=1",
+    "DAEMON_GID=1"
+   ],
+   "INSTALL_PATH": "/usr/libexec",
+   "PRODUCT_NAME": "atrun",
+   "SYSTEM_FRAMEWORK_SEARCH_PATHS": [
+    "$(inherited)",
+    "$(SDKROOT)$(SYSTEM_LIBRARY_DIR)/PrivateFrameworks"
+   ]
+  },
+  "libs": [
+   "Frameworks/System/Library/PrivateFrameworks/BackgroundTaskManagement.framework"
+  ],
+  "deps": []
+ },
+ "chkpasswd": {
+  "type": "com.apple.product-type.tool",
+  "product": "ac",
+  "src": [
+   "chkpasswd/file_passwd.c",
+   "chkpasswd/nis_passwd.c",
+   "chkpasswd/od_passwd.c",
+   "chkpasswd/pam_passwd.c",
+   "chkpasswd/passwd.c",
+   "chkpasswd/stringops.c"
+  ],
+  "settings": {
+   "CLANG_ENABLE_OBJC_WEAK": "YES",
+   "INSTALL_PATH": "/usr/libexec",
+   "PRODUCT_NAME": "chkpasswd"
+  },
+  "libs": [
+   "/usr/lib/libpam.dylib",
+   "/System/Library/Frameworks/CoreFoundation.framework",
+   "/System/Library/Frameworks/OpenDirectory.framework"
+  ],
+  "deps": []
+ },
+ "chpass": {
+  "type": "com.apple.product-type.tool",
+  "product": "ac",
+  "src": [
+   "chpass/chpass.c",
+   "chpass/edit.c",
+   "chpass/field.c",
+   "chpass/open_directory.c",
+   "chpass/table.c",
+   "chpass/util.c"
+  ],
+  "settings": {
+   "CLANG_ENABLE_OBJC_WEAK": "YES",
+   "INSTALL_PATH": "/usr/bin",
+   "PRODUCT_NAME": "chpass"
+  },
+  "libs": [
+   "/System/Library/Frameworks/CoreFoundation.framework",
+   "/System/Library/Frameworks/OpenDirectory.framework"
+  ],
+  "deps": []
+ },
+ "sync": {
+  "type": "com.apple.product-type.tool",
+  "product": "ac",
+  "src": [
+   "sync/sync.c"
+  ],
+  "settings": {
+   "CLANG_ENABLE_OBJC_WEAK": "YES",
+   "INSTALL_PATH": "/bin",
+   "PRODUCT_NAME": "sync"
+  },
+  "libs": [],
+  "deps": []
+ },
+ "sysctl": {
+  "type": "com.apple.product-type.tool",
+  "product": "ac",
+  "src": [
+   "sysctl/sysctl.c"
+  ],
+  "settings": {
+   "CLANG_ENABLE_OBJC_WEAK": "YES",
+   "GCC_TREAT_WARNINGS_AS_ERRORS": "NO",
+   "INSTALL_PATH": "/usr/sbin",
+   "PRODUCT_NAME": "sysctl"
+  },
+  "libs": [],
+  "deps": []
+ },
+ "vifs": {
+  "type": "com.apple.product-type.tool",
+  "product": "ac",
+  "src": [
+   "vifs/vifs.c"
+  ],
+  "settings": {
+   "CLANG_ENABLE_OBJC_WEAK": "YES",
+   "INSTALL_PATH": "/usr/sbin",
+   "PRODUCT_NAME": "vifs"
+  },
+  "libs": [],
+  "deps": []
+ },
+ "vipw": {
+  "type": "com.apple.product-type.tool",
+  "product": "ac",
+  "src": [
+   "vipw/vipw.c",
+   "vipw/pw_util.c"
+  ],
+  "settings": {
+   "CLANG_ENABLE_OBJC_WEAK": "YES",
+   "INSTALL_PATH": "/usr/sbin",
+   "PRODUCT_NAME": "vipw"
+  },
+  "libs": [],
+  "deps": []
+ },
+ "vm_stat": {
+  "type": "com.apple.product-type.tool",
+  "product": "ac",
+  "src": [
+   "vm_stat/vm_stat.c"
+  ],
+  "settings": {
+   "CLANG_ENABLE_OBJC_WEAK": "YES",
+   "INSTALL_PATH": "/usr/bin",
+   "PRODUCT_NAME": "vm_stat"
+  },
+  "libs": [],
+  "deps": []
+ },
+ "zdump": {
+  "type": "com.apple.product-type.tool",
+  "product": "ac",
+  "src": [
+   "zdump/zdump.c"
+  ],
+  "settings": {
+   "CLANG_ENABLE_OBJC_WEAK": "YES",
+   "HEADER_SEARCH_PATHS": "${SRCROOT}/zic",
+   "INSTALL_PATH": "/usr/sbin",
+   "OTHER_CFLAGS": [
+    "-include",
+    "tzconfig.h"
+   ],
+   "PRODUCT_NAME": "zdump"
+  },
+  "libs": [],
+  "deps": []
+ },
+ "zic": {
+  "type": "com.apple.product-type.tool",
+  "product": "ac",
+  "src": [
+   "zic/zic.c"
+  ],
+  "settings": {
+   "CLANG_ENABLE_OBJC_WEAK": "YES",
+   "HEADER_SEARCH_PATHS": "${SRCROOT}/zic",
+   "INSTALL_PATH": "/usr/sbin",
+   "OTHER_CFLAGS": [
+    "-include",
+    "tzconfig.h"
+   ],
+   "PRODUCT_NAME": "zic"
+  },
+  "libs": [],
+  "deps": []
+ },
+ "mean": {
+  "type": "com.apple.product-type.tool",
+  "product": "ac",
+  "src": [
+   "mean/mean.c"
+  ],
+  "settings": {
+   "CLANG_ENABLE_OBJC_WEAK": "YES",
+   "INSTALL_PATH": "/usr/local/bin",
+   "PRODUCT_NAME": "mean"
+  },
+  "libs": [],
+  "deps": []
+ },
+ "mkfile": {
+  "type": "com.apple.product-type.tool",
+  "product": "ac",
+  "src": [
+   "mkfile/mkfile.c"
+  ],
+  "settings": {
+   "CLANG_ENABLE_OBJC_WEAK": "YES",
+   "INSTALL_PATH": "/usr/sbin",
+   "PRODUCT_NAME": "mkfile"
+  },
+  "libs": [],
+  "deps": []
+ },
+ "newgrp": {
+  "type": "com.apple.product-type.tool",
+  "product": "ac",
+  "src": [
+   "newgrp/newgrp.c"
+  ],
+  "settings": {
+   "CLANG_ENABLE_OBJC_WEAK": "YES",
+   "INSTALL_MODE_FLAG": "u+s,a+rx,a-w",
+   "INSTALL_PATH": "/usr/bin",
+   "PRODUCT_NAME": "newgrp"
+  },
+  "libs": [],
+  "deps": []
+ },
+ "nologin": {
+  "type": "com.apple.product-type.tool",
+  "product": "ac",
+  "src": [
+   "nologin/nologin.c"
+  ],
+  "settings": {
+   "CLANG_ENABLE_OBJC_WEAK": "YES",
+   "INSTALL_PATH": "/sbin",
+   "PRODUCT_NAME": "nologin"
+  },
+  "libs": [],
+  "deps": []
+ },
+ "nvram": {
+  "type": "com.apple.product-type.tool",
+  "product": "ac",
+  "src": [
+   "nvram/nvram.c"
+  ],
+  "settings": {
+   "CLANG_ENABLE_OBJC_WEAK": "YES",
+   "CODE_SIGN_ENTITLEMENTS": "nvram/entitlements.plist",
+   "HEADER_SEARCH_PATHS": "$(SDKROOT)/usr/local/include",
+   "INSTALL_PATH": "/usr/sbin",
+   "PRODUCT_NAME": "nvram"
+  },
+  "libs": [
+   "/System/Library/Frameworks/IOKit.framework",
+   "/System/Library/Frameworks/CoreFoundation.framework"
+  ],
+  "deps": []
+ },
+ "passwd": {
+  "type": "com.apple.product-type.tool",
+  "product": "ac",
+  "src": [
+   "passwd/passwd.c",
+   "passwd/file_passwd.c",
+   "passwd/nis_passwd.c",
+   "passwd/od_passwd.c",
+   "passwd/pam_passwd.c"
+  ],
+  "settings": {
+   "CLANG_ENABLE_OBJC_WEAK": "YES",
+   "CODE_SIGN_ENTITLEMENTS": "passwd/passwd.entitlements",
+   "INSTALL_PATH": "/usr/bin",
+   "OTHER_LDFLAGS[sdk=macosx*][arch=*]": [
+    "-framework",
+    "CoreFoundation",
+    "-framework",
+    "OpenDirectory",
+    "-lpam"
+   ],
+   "PRODUCT_NAME": "passwd"
+  },
+  "libs": [],
+  "deps": []
+ },
+ "pwd_mkdb": {
+  "type": "com.apple.product-type.tool",
+  "product": "ac",
+  "src": [
+   "pwd_mkdb/pw_scan.c",
+   "pwd_mkdb/pwd_mkdb.c"
+  ],
+  "settings": {
+   "CLANG_ENABLE_OBJC_WEAK": "YES",
+   "GCC_PREPROCESSOR_DEFINITIONS": [
+    "$(inherited)",
+    "_PW_NAME_LEN=MAXLOGNAME",
+    "_PW_YPTOKEN=\\\"__YP!\\\""
+   ],
+   "INSTALL_PATH": "/usr/sbin",
+   "PRODUCT_NAME": "pwd_mkdb"
+  },
+  "libs": [],
+  "deps": []
+ },
+ "reboot": {
+  "type": "com.apple.product-type.tool",
+  "product": "ac",
+  "src": [
+   "reboot/reboot.c",
+   "reboot/kextmanager.defs"
+  ],
+  "settings": {
+   "CLANG_ENABLE_OBJC_WEAK": "YES",
+   "INSTALL_PATH": "/sbin",
+   "PRODUCT_NAME": "reboot"
+  },
+  "libs": [
+   "Frameworks/Platforms/BridgeOS.platform/Developer/SDKs/BridgeOS8.4.Internal.sdk/System/Library/Frameworks/CoreFoundation.framework",
+   "Frameworks/Platforms/BridgeOS.platform/Developer/SDKs/BridgeOS8.4.Internal.sdk/System/Library/Frameworks/IOKit.framework"
+  ],
+  "deps": []
+ },
+ "sa": {
+  "type": "com.apple.product-type.tool",
+  "product": "ac",
+  "src": [
+   "sa/db.c",
+   "sa/main.c",
+   "sa/pdb.c",
+   "sa/usrdb.c"
+  ],
+  "settings": {
+   "CLANG_ENABLE_OBJC_WEAK": "YES",
+   "GCC_PREPROCESSOR_DEFINITIONS": [
+    "$(inherited)",
+    "AHZV1=64"
+   ],
+   "INSTALL_PATH": "/usr/sbin",
+   "PRODUCT_NAME": "sa"
+  },
+  "libs": [],
+  "deps": []
+ },
+ "sc_usage": {
+  "type": "com.apple.product-type.tool",
+  "product": "ac",
+  "src": [
+   "sc_usage/sc_usage.c"
+  ],
+  "settings": {
+   "CLANG_ENABLE_OBJC_WEAK": "YES",
+   "GCC_TREAT_WARNINGS_AS_ERRORS": "NO",
+   "HEADER_SEARCH_PATHS": [
+    "$(SDKROOT)/System/Library/Frameworks/System.framework/PrivateHeaders",
+    "$(SDKROOT)/System/Library/Frameworks/System.framework/PrivateHeaders/bsd"
+   ],
+   "INSTALL_PATH": "/usr/bin",
+   "PRODUCT_NAME": "sc_usage"
+  },
+  "libs": [
+   "/usr/lib/libutil.dylib",
+   "/usr/lib/libncurses.dylib"
+  ],
+  "deps": []
+ },
+ "gcore": {
+  "type": "com.apple.product-type.tool",
+  "product": "gcore",
+  "src": [
+   "gcore/gcore/notes.c",
+   "gcore/gcore/vanilla.c",
+   "gcore/gcore/utils.c",
+   "gcore/gcore/corefile.c",
+   "gcore/gcore/vm.c",
+   "gcore/gcore/main.c",
+   "gcore/gcore/sparse.c",
+   "gcore/gcore/threads.c"
+  ],
+  "settings": {
+   "CLANG_ANALYZER_SECURITY_FLOATLOOPCOUNTER": "YES",
+   "CLANG_ANALYZER_SECURITY_INSECUREAPI_RAND": "YES",
+   "CLANG_ANALYZER_SECURITY_INSECUREAPI_STRCPY": "YES",
+   "CLANG_ENABLE_OBJC_WEAK": "YES",
+   "CLANG_WARN_ASSIGN_ENUM": "YES",
+   "CLANG_WARN_BOOL_CONVERSION": "YES",
+   "CLANG_WARN_CONSTANT_CONVERSION": "YES",
+   "CLANG_WARN_EMPTY_BODY": "YES",
+   "CLANG_WARN_INT_CONVERSION": "YES",
+   "CLANG_WARN_SUSPICIOUS_IMPLICIT_CONVERSION": "YES",
+   "CLANG_WARN_UNREACHABLE_CODE": "YES_AGGRESSIVE",
+   "CODE_SIGN_ENTITLEMENTS": "gcore/gcore-entitlements.plist",
+   "FRAMEWORK_SEARCH_PATHS": "$(SDKROOT)/$(SYSTEM_LIBRARY_DIR)/Frameworks/Kernel.framework/PrivateHeaders",
+   "GCC_TREAT_IMPLICIT_FUNCTION_DECLARATIONS_AS_ERRORS": "YES",
+   "GCC_TREAT_INCOMPATIBLE_POINTER_TYPE_WARNINGS_AS_ERRORS": "YES",
+   "GCC_TREAT_WARNINGS_AS_ERRORS": "YES",
+   "GCC_WARN_ABOUT_MISSING_FIELD_INITIALIZERS": "YES",
+   "GCC_WARN_INITIALIZER_NOT_FULLY_BRACKETED": "YES",
+   "GCC_WARN_SHADOW": "YES",
+   "GCC_WARN_SIGN_COMPARE": "YES",
+   "GCC_WARN_UNINITIALIZED_AUTOS": "YES_AGGRESSIVE",
+   "GCC_WARN_UNKNOWN_PRAGMAS": "YES",
+   "GCC_WARN_UNUSED_FUNCTION": "YES",
+   "GCC_WARN_UNUSED_LABEL": "YES",
+   "GCC_WARN_UNUSED_PARAMETER": "YES",
+   "GCC_WARN_UNUSED_VARIABLE": "YES",
+   "INSTALL_PATH": "/usr/bin",
+   "PRODUCT_NAME": "$(TARGET_NAME)",
+   "SYSTEM_HEADER_SEARCH_PATHS": "$(SDKROOT)/System/Library/Frameworks/System.framework/PrivateHeaders"
+  },
+  "libs": [
+   "/usr/lib/libutil.dylib"
+  ],
+  "deps": []
+ },
+ "taskpolicy": {
+  "type": "com.apple.product-type.tool",
+  "product": "taskpolicy",
+  "src": [
+   "taskpolicy/taskpolicy.c"
+  ],
+  "settings": {
+   "CLANG_ENABLE_OBJC_WEAK": "YES",
+   "CODE_SIGN_ENTITLEMENTS": "taskpolicy/taskpolicy-entitlements.plist",
+   "GCC_TREAT_WARNINGS_AS_ERRORS": "YES",
+   "HEADER_SEARCH_PATHS": "$(SDKROOT)/System/Library/Frameworks/System.framework/PrivateHeaders",
+   "INSTALL_PATH": "/usr/sbin",
+   "PRODUCT_NAME": "$(TARGET_NAME)"
+  },
+  "libs": [],
+  "deps": []
+ },
+ "lsmp": {
+  "type": "com.apple.product-type.tool",
+  "product": "ac",
+  "src": [
+   "lsmp/lsmp.c",
+   "lsmp/port_details.c",
+   "lsmp/task_details.c"
+  ],
+  "settings": {
+   "CLANG_ENABLE_OBJC_WEAK": "YES",
+   "CODE_SIGN_ENTITLEMENTS[sdk=*]": "lsmp/entitlements.plist",
+   "GCC_TREAT_WARNINGS_AS_ERRORS": "YES",
+   "HEADER_SEARCH_PATHS": "",
+   "INSTALL_PATH": "/usr/bin",
+   "PRODUCT_NAME": "lsmp"
+  },
+  "libs": [
+   "/usr/lib/libutil.dylib"
+  ],
+  "deps": []
+ },
+ "zlog": {
+  "type": "com.apple.product-type.tool",
+  "product": "ac",
+  "src": [
+   "zlog/zlog.c",
+   "zlog/SymbolicationHelper.c"
+  ],
+  "settings": {
+   "CLANG_ENABLE_OBJC_WEAK": "YES",
+   "CODE_SIGN_ENTITLEMENTS": "zlog/entitlements.plist",
+   "FRAMEWORK_SEARCH_PATHS": [
+    "$(inherited)",
+    "$(SYSTEM_LIBRARY_DIR)/PrivateFrameworks",
+    "$(SDKROOT)$(SYSTEM_LIBRARY_DIR)/PrivateFrameworks"
+   ],
+   "HEADER_SEARCH_PATHS": [
+    "$(SDKROOT)/$(SYSTEM_LIBRARY_DIR)/Frameworks/Kernel.framework/PrivateHeaders/mach",
+    "$(SDKROOT)/System/Library/Frameworks/System.framework/PrivateHeaders",
+    "$(SDKROOT)/System/Library/Frameworks/System.framework/PrivateHeaders/bsd"
+   ],
+   "INSTALL_PATH": "/usr/local/bin",
+   "PRODUCT_NAME": "$(TARGET_NAME)"
+  },
+  "libs": [
+   "Frameworks/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS12.0.Internal.sdk/System/Library/Frameworks/CoreFoundation.framework",
+   "Libraries/System/Library/PrivateFrameworks/CoreSymbolication.framework"
+  ],
+  "deps": []
+ },
+ "__project__": {
+  "settings": {
+   "ALWAYS_SEARCH_USER_PATHS": "NO",
+   "APPLY_RULES_IN_COPY_FILES": "YES",
+   "CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING": "YES",
+   "CLANG_WARN_BOOL_CONVERSION": "YES",
+   "CLANG_WARN_COMMA": "YES",
+   "CLANG_WARN_CONSTANT_CONVERSION": "YES",
+   "CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS": "YES",
+   "CLANG_WARN_EMPTY_BODY": "YES",
+   "CLANG_WARN_ENUM_CONVERSION": "YES",
+   "CLANG_WARN_INFINITE_RECURSION": "YES",
+   "CLANG_WARN_INT_CONVERSION": "YES",
+   "CLANG_WARN_NON_LITERAL_NULL_CONVERSION": "YES",
+   "CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF": "YES",
+   "CLANG_WARN_OBJC_LITERAL_CONVERSION": "YES",
+   "CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER": "YES",
+   "CLANG_WARN_RANGE_LOOP_ANALYSIS": "YES",
+   "CLANG_WARN_STRICT_PROTOTYPES": "YES",
+   "CLANG_WARN_SUSPICIOUS_MOVE": "YES",
+   "CLANG_WARN_UNREACHABLE_CODE": "YES",
+   "CLANG_WARN__DUPLICATE_METHOD_MATCH": "YES",
+   "ENABLE_STRICT_OBJC_MSGSEND": "YES",
+   "GCC_DYNAMIC_NO_PIC": "NO",
+   "GCC_NO_COMMON_BLOCKS": "YES",
+   "GCC_TREAT_WARNINGS_AS_ERRORS": "NO",
+   "GCC_WARN_64_TO_32_BIT_CONVERSION": "YES",
+   "GCC_WARN_ABOUT_MISSING_NEWLINE": "YES",
+   "GCC_WARN_ABOUT_MISSING_PROTOTYPES": "YES",
+   "GCC_WARN_ABOUT_RETURN_TYPE": "YES",
+   "GCC_WARN_UNDECLARED_SELECTOR": "YES",
+   "GCC_WARN_UNINITIALIZED_AUTOS": "YES",
+   "GCC_WARN_UNUSED_FUNCTION": "YES",
+   "GCC_WARN_UNUSED_VARIABLE": "YES",
+   "PLIST_FILE_OUTPUT_FORMAT": "binary",
+   "SUPPORTED_PLATFORMS": "macosx bridgeos iphoneos watchos",
+   "WARNING_CFLAGS": [
+    "-Wall",
+    "-Wcast-align",
+    "-Werror=strict-prototypes"
+   ]
+  }
+ }
+}

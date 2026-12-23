@@ -1,0 +1,288 @@
+ls
+ls -l
+ls -la
+ls -lh
+ls -lR a
+ls -R
+ls -1 a
+ls -F
+ls -Fa
+ls -lt
+ls -ltr
+ls -lS
+ls -lu
+ls -lT
+ls -ld a b sp\ ace
+ls -lA
+ls -d */
+ls -m
+ls -x
+ls -C
+ls -q
+ls -s
+ls -ls a
+ls -n
+ls -lO
+ls -l@
+ls -le
+ls -lG
+ls -Gp
+ls -l -D '%Y-%m-%d %H:%M' a
+ls -l b
+ls -i a | sed 's/^ *[0-9]* //'
+ls nonexistent
+ls -z
+ls -lk
+ls -w a
+ls -b 'sp ace'
+ls -lL link
+ls -H link
+ls -l link dangling
+ls -f a | sort
+cp words.txt copy.txt; ls -l copy.txt
+cp -p words.txt copy.txt; ls -l copy.txt
+cp -R a acopy; ls -R acopy
+cp -r a acopy; ls -R acopy
+cp -RL link lcopy; ls -l lcopy
+cp -RP link lcopy; ls -l lcopy
+cp -n words.txt nums.txt; cat nums.txt
+cp -f words.txt b/priv; cat b/priv
+cp -i words.txt nums.txt < /dev/null
+cp -v words.txt copy.txt
+cp -a a acopy; ls -R acopy
+cp -c words.txt clone.txt; ls -l clone.txt
+cp nonexistent x
+cp words.txt nums.txt a
+cp words.txt
+cp words.txt empty
+cp a a2
+cp -X words.txt c2.txt; ls -l c2.txt
+mv words.txt moved.txt; ls
+mv -n words.txt nums.txt; ls
+mv -v words.txt moved.txt
+mv -f words.txt b/priv; ls b
+mv a b; ls -R b
+mv nonexistent x
+mv words.txt nums.txt csv.txt a; ls a
+mv words.txt
+mv a a/sub
+rm words.txt; ls
+rm -f nonexistent; echo $?
+rm nonexistent
+rm -r a; ls
+rm -rf a b; ls
+rm -d empty; ls
+rm empty
+rm -v words.txt nums.txt
+rm -i words.txt < /dev/null; ls
+rm -P words.txt; ls
+rm -x -r a; ls
+rm -r .
+rm -r ..
+rm
+rmdir empty; ls
+rmdir a
+rmdir -p a/sub/more; echo $?
+rmdir nonexistent
+mkdir newd; ls -ld newd
+mkdir -p x/y/z; ls -R x
+mkdir -m 700 secure; ls -ld secure
+mkdir -pv p/q
+mkdir a
+mkdir
+mkfifo ff; ls -l ff
+mkfifo -m 600 ff2; ls -l ff2
+ln words.txt hl; ls -l hl
+ln -s words.txt sl; ls -l sl
+ln -sf nums.txt link; ls -l link
+ln -s words.txt a; ls -l a
+ln -n -s a sym2; ls -l sym2
+ln -v words.txt hl
+ln -s x/y z/q
+ln nonexistent hl
+ln a/ ahard
+ln words.txt hl2 hl3
+ln -i words.txt nums.txt < /dev/null
+ln -h -s a link; ls -l link
+chmod 600 words.txt; ls -l words.txt
+chmod u+x,g-r words.txt; ls -l words.txt
+chmod -R go-w a; ls -lR a
+chmod a=rx words.txt; ls -l words.txt
+chmod 4755 b/x.sh; ls -l b/x.sh
+chmod +t a; ls -ld a
+chmod -v 644 words.txt
+chmod -h 700 link; ls -l link
+chmod 999 words.txt
+chmod u+q words.txt
+chmod -R 755 a; ls -lR a
+chmod -f 600 nonexistent; echo $?
+chmod -N words.txt
+chmod 600 nonexistent
+chmod
+chown -h $(id -un) link; echo $?
+chown $(id -un):$(id -gn) words.txt; ls -l words.txt
+chown -R $(id -un) a; echo $?
+chown -v $(id -un) words.txt
+chown nosuchuser_xyz words.txt
+chown :nosuchgroup_xyz words.txt
+chown
+chgrp $(id -gn) words.txt; ls -l words.txt
+chgrp nosuchgroup_xyz words.txt
+chflags nodump words.txt; ls -lO words.txt
+chflags hidden words.txt; ls -lO words.txt
+chflags nonesuch words.txt
+chflags -R nohidden a; ls -lOR a
+touch newfile; ls -l newfile | cut -c1-30
+touch -t 202001020304.05 words.txt; ls -lT words.txt
+touch -t 202001020304 words.txt; ls -lT words.txt
+touch -r nums.txt words.txt; ls -lT words.txt
+touch -a -t 202001020304 words.txt; ls -luT words.txt
+touch -m -t 202001020304 words.txt; ls -lT words.txt
+touch -c nonexistent; ls
+touch -d 2020-01-02T03:04:05 words.txt; ls -lT words.txt
+touch -h -t 202001020304 link; ls -lT link
+touch -t 99999999 words.txt
+touch
+touch -A 0100 words.txt; ls -lT words.txt
+stat words.txt | sed 's/^[^"]*//' | cut -c1-5
+stat -f '%N %z %p %u %g %l' words.txt a link
+stat -f '%Sp %Su %Sg %Y' words.txt link
+stat -f '%Sm %Sa' -t '%Y-%m-%d %H:%M:%S' words.txt
+stat -f '%m' words.txt
+stat -x words.txt | grep -v -E 'Device|Inode|Access|Change'
+stat -s words.txt | sed 's/st_dev=[0-9]* st_ino=[0-9]* //;s/st_atime=[0-9]* //;s/st_ctime=[0-9]* //;s/st_birthtime=[0-9]* //;s/st_blksize=[0-9]* //'
+stat -l words.txt | cut -c1-12
+stat -L link | cut -c1-5
+stat -r words.txt | wc -w
+stat nonexistent
+stat -f '%z %Sf' words.txt
+stat -q nonexistent; echo $?
+stat -f '%d' .
+df -k / | head -1
+df -P / | head -1
+df -h / | head -1
+df -i / | head -1
+df -T nofs / | cut -c1-14
+df nonexistent
+df -t | cut -c1-14
+du -k a
+du -sk a
+du -sh a
+du -ak a
+du -d 1 -k a
+du -c -k a b
+du -x -k .
+du -L -k link
+du -H -k link
+du -P -k a
+du -A -k a
+du -I '*.c' -k a
+du -g a
+du -m a
+du -ks nonexistent
+du -s
+dd if=words.txt of=dd.out; cat dd.out
+dd if=bin.dat bs=100 count=3 of=dd.out; ls -l dd.out
+dd if=bin.dat bs=1k skip=0 count=1 | wc -c
+dd if=words.txt conv=ucase 2>/dev/null
+dd if=words.txt conv=ucase,lcase of=dd.out
+dd if=words.txt conv=swab 2>/dev/null
+dd if=words.txt ibs=4 obs=8 2>&1 >/dev/null
+dd if=nonexistent
+dd if=words.txt bs=0
+dd if=words.txt conv=sync,noerror bs=1000 2>/dev/null | wc -c
+dd if=/dev/zero bs=1k count=4 2>/dev/null | wc -c
+dd if=words.txt count=1 bs=5 status=none
+dd if=bin.dat bs=1 count=4 skip=2 2>/dev/null | od -c
+dd oops
+dd if=words.txt of=dd.out seek=2 bs=3 conv=notrunc; od -c dd.out | head -3
+cksum words.txt nums.txt
+cksum -o 1 words.txt
+cksum -o 2 words.txt
+cksum -a md5 words.txt
+cksum -a sha256 words.txt
+cksum -a sha1 words.txt
+cksum < words.txt
+cksum nonexistent
+compress -c words.txt | wc -c
+compress -c words.txt | uncompress -c
+compress words.txt; ls
+compress -f nums.txt; ls
+compress -v big.txt; ls
+compress -b 12 -c big.txt | wc -c
+compress -d nonexistent.Z
+gzip -c words.txt | gunzip -c
+gzip -c -9 big.txt | wc -c
+gzip -c -1 big.txt | wc -c
+gzip -k words.txt; ls
+gzip -v words.txt; ls
+gzip -l words.txt.gz
+gzip words.txt; gzip -t words.txt.gz; echo $?
+gzip words.txt; gunzip words.txt.gz; ls
+gzip words.txt; zcat words.txt.gz
+gzip -cd nonexistent.gz
+gzip -c nonexistent
+gzip -c < words.txt | od -c | sed -n 1p | cut -c1-12
+gzip -nc words.txt | od -An -tx1 | head -1
+gzip -N -c words.txt | wc -c
+gzip -r a; ls -R a
+gzip -d notgz.txt
+install -m 755 words.txt inst.out; ls -l inst.out
+install -d newdir/sub; ls -ld newdir newdir/sub
+install -c -m 644 words.txt inst.out; ls -l inst.out
+install -C -m 644 words.txt inst.out; ls -l inst.out
+install -b -m 644 words.txt nums.txt; ls
+install -S -m 644 words.txt inst.out; ls
+install -s words.txt inst.out
+install -v words.txt inst.out
+install -o $(id -un) -g $(id -gn) words.txt inst.out; ls -l inst.out
+install -p words.txt inst.out; ls -lT inst.out
+install words.txt
+install -m 99999 words.txt inst.out
+install -B .bak words.txt nums.txt; ls
+install -D words.txt deep/er/inst.out
+install -l h words.txt hl; ls -l hl
+install -l s words.txt sl; ls -l sl
+truncate -s 100 words.txt; ls -l words.txt
+truncate -s +10 words.txt; ls -l words.txt
+truncate -s -5 words.txt; ls -l words.txt
+truncate -s 1k newt; ls -l newt
+truncate -c -s 10 nonexistent; ls
+truncate -r nums.txt words.txt; ls -l words.txt
+truncate words.txt
+truncate -s 1M words.txt; ls -l words.txt
+truncate -s abc words.txt
+pathchk a/b/c
+pathchk -p 'a b'
+pathchk -P -- -x
+pathchk $(printf 'x%.0s' $(seq 300))
+pathchk ''
+mknod nn p; ls -l nn
+mknod nn c 1 3; echo $?
+mtree -c -k type,mode,size < /dev/null | sed -n 's/^#.*//;/^$/d;p'
+mtree -c -k type,size,sha256digest -p a | grep -v '^#'
+mtree -c -k type,size -p a | grep -v '^#' > spec.out; mtree -f spec.out -p a; echo $?
+mtree -c -k type,size -p a | grep -v '^#' > spec.out; echo x >> a/new; mtree -f spec.out -p a; echo $?
+mtree -c -k type,mode,size,link -p . -X /dev/null | grep -v '^#' | head -20
+mtree -k bogus
+mtree -f nonexistent
+xattr words.txt
+xattr -w com.test.key val words.txt; xattr -l words.txt
+xattr -w com.test.key val words.txt; xattr -p com.test.key words.txt
+xattr -w com.test.key val words.txt; xattr -d com.test.key words.txt; xattr words.txt
+xattr -w com.test.key abc words.txt; xattr -px com.test.key words.txt
+xattr -p nokey words.txt
+xattr nonexistent
+xattr -c words.txt
+ipcs -a | head -1
+ipcs -M | head -2
+ipcrm -q 999999
+ipcrm
+pax -w words.txt | pax -v
+pax -w -x ustar a | pax
+pax -w -x cpio a | pax -v 2>&1 | sed 's/ [A-Z][a-z][a-z] [ 0-9]* [0-9:]* / DATE /'
+pax -r < /dev/null
+pax -w -f arch.pax a; pax -f arch.pax
+pax -rw a acopy; ls -R acopy
+pax -w -x tar words.txt | od -c | head -3
+shar words.txt | head -12

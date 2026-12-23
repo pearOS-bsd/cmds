@@ -1,0 +1,14 @@
+{
+ "nohup": {
+  "private": true
+ },
+ "su": {
+  "private": true
+ },
+ "w": {
+  "private": true,
+  "libs": [
+   "-lresolv"
+  ]
+ }
+}

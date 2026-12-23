@@ -1,0 +1,4 @@
+# cases that differ for a reason outside the command (a PATH the harness itself changes, a clock)
+which sh
+which -a sh
+ipcs -a | head -1

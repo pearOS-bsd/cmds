@@ -1,0 +1,524 @@
+{
+ "netstat": {
+  "type": "com.apple.product-type.tool",
+  "product": "netstat",
+  "src": [
+   "netstat.tproj/bpf.c",
+   "netstat.tproj/data.c",
+   "netstat.tproj/if.c",
+   "netstat.tproj/inet.c",
+   "netstat.tproj/inet6.c",
+   "netstat.tproj/ipsec.c",
+   "netstat.tproj/main.c",
+   "netstat.tproj/vsock.c",
+   "netstat.tproj/mbuf.c",
+   "netstat.tproj/mcast.c",
+   "netstat.tproj/systm.c",
+   "netstat.tproj/route.c",
+   "netstat.tproj/tp_astring.c",
+   "netstat.tproj/mptcp.c",
+   "netstat.tproj/unix.c",
+   "netstat.tproj/misc.c"
+  ],
+  "settings": {
+   "GCC_PREPROCESSOR_DEFINITIONS": [
+    "$inherited",
+    "INET6",
+    "IPSEC"
+   ],
+   "HEADER_SEARCH_PATHS": [
+    "$(inherited)",
+    "/System/Library/Frameworks/System.framework/PrivateHeaders"
+   ],
+   "INSTALL_MODE_FLAG": "555",
+   "INSTALL_PATH": "/usr/sbin",
+   "PRODUCT_NAME": "netstat"
+  },
+  "libs": [
+   "Products/libnetwork_cmds_lib.a"
+  ],
+  "deps": [
+   "network_cmds_lib"
+  ]
+ },
+ "ping": {
+  "type": "com.apple.product-type.tool",
+  "product": "ping",
+  "src": [
+   "ping.tproj/ping.c"
+  ],
+  "settings": {
+   "CODE_SIGN_ENTITLEMENTS": "$(SRCROOT)/network-management-entitlements.plist",
+   "CODE_SIGN_IDENTITY": "-",
+   "HEADER_SEARCH_PATHS": [
+    "$(inherited)",
+    "/System/Library/Frameworks/System.framework/PrivateHeaders"
+   ],
+   "INSTALL_MODE_FLAG": "555",
+   "INSTALL_PATH": "/sbin",
+   "PRODUCT_NAME": "ping"
+  },
+  "libs": [
+   "Products/libnetwork_cmds_lib.a"
+  ],
+  "deps": [
+   "network_cmds_lib"
+  ]
+ },
+ "ping6": {
+  "type": "com.apple.product-type.tool",
+  "product": "ping6",
+  "src": [
+   "ping6.tproj/md5.c",
+   "ping6.tproj/ping6.c"
+  ],
+  "settings": {
+   "CODE_SIGN_ENTITLEMENTS": "$(SRCROOT)/network-management-entitlements.plist",
+   "CODE_SIGN_IDENTITY": "-",
+   "HEADER_SEARCH_PATHS": [
+    "$(inherited)",
+    "/System/Library/Frameworks/System.framework/PrivateHeaders"
+   ],
+   "INSTALL_MODE_FLAG": "555",
+   "INSTALL_PATH": "/sbin",
+   "PRODUCT_NAME": "ping6"
+  },
+  "libs": [
+   "Products/libnetwork_cmds_lib.a",
+   "/usr/lib/libipsec.dylib"
+  ],
+  "deps": [
+   "network_cmds_lib"
+  ]
+ },
+ "rarpd": {
+  "type": "com.apple.product-type.tool",
+  "product": "rarpd",
+  "src": [
+   "rarpd.tproj/rarpd.c"
+  ],
+  "settings": {
+   "CODE_SIGN_ENTITLEMENTS": "$(SRCROOT)/network-client-server-entitlements.plist",
+   "CODE_SIGN_IDENTITY": "-",
+   "GCC_PREPROCESSOR_DEFINITIONS": [
+    "$(inherited)",
+    "TFTP_DIR=\\\"/tftpboot\\\""
+   ],
+   "INSTALL_MODE_FLAG": "555",
+   "INSTALL_PATH": "/usr/sbin",
+   "PRODUCT_NAME": "rarpd"
+  },
+  "libs": [],
+  "deps": []
+ },
+ "route": {
+  "type": "com.apple.product-type.tool",
+  "product": "route",
+  "src": [
+   "route.tproj/route.c"
+  ],
+  "settings": {
+   "GCC_PREPROCESSOR_DEFINITIONS": [
+    "$(inherited)",
+    "INET6",
+    "IPSEC"
+   ],
+   "HEADER_SEARCH_PATHS": [
+    "$(inherited)",
+    "/System/Library/Frameworks/System.framework/PrivateHeaders"
+   ],
+   "INSTALL_MODE_FLAG": "555",
+   "INSTALL_PATH": "/sbin",
+   "PRODUCT_NAME": "route"
+  },
+  "libs": [
+   "Products/libnetwork_cmds_lib.a"
+  ],
+  "deps": [
+   "network_cmds_lib"
+  ]
+ },
+ "rtsol": {
+  "type": "com.apple.product-type.tool",
+  "product": "rtsol",
+  "src": [
+   "rtsol.tproj/dump.c",
+   "rtsol.tproj/if.c",
+   "rtsol.tproj/probe.c",
+   "rtsol.tproj/rtsock.c",
+   "rtsol.tproj/rtsol.c",
+   "rtsol.tproj/rtsold.c"
+  ],
+  "settings": {
+   "CLANG_WARN_DOCUMENTATION_COMMENTS": "YES",
+   "CODE_SIGN_ENTITLEMENTS": "$(SRCROOT)/network-client-server-entitlements.plist",
+   "CODE_SIGN_IDENTITY": "-",
+   "GCC_PREPROCESSOR_DEFINITIONS": [
+    "$(inherited)",
+    "INET6",
+    "HAVE_GETIFADDRS"
+   ],
+   "HEADER_SEARCH_PATHS": [
+    "$(inherited)",
+    "/System/Library/Frameworks/System.framework/PrivateHeaders"
+   ],
+   "INSTALL_MODE_FLAG": "555",
+   "INSTALL_PATH": "/sbin",
+   "PRODUCT_NAME": "rtsol",
+   "WARNING_CFLAGS": [
+    "$(inherited)",
+    "-Wno-deprecated-declarations"
+   ]
+  },
+  "libs": [],
+  "deps": []
+ },
+ "spray": {
+  "type": "com.apple.product-type.tool",
+  "product": "spray",
+  "src": [
+   "spray.tproj/spray.c",
+   "spray.tproj/spray_xdr.c"
+  ],
+  "settings": {
+   "INSTALL_MODE_FLAG": "555",
+   "INSTALL_PATH": "/usr/sbin",
+   "PRODUCT_NAME": "spray"
+  },
+  "libs": [],
+  "deps": []
+ },
+ "dnctl": {
+  "type": "com.apple.product-type.tool",
+  "product": "dnctl",
+  "src": [
+   "dnctl/dnctl.c"
+  ],
+  "settings": {
+   "GCC_WARN_64_TO_32_BIT_CONVERSION": "YES",
+   "GCC_WARN_ABOUT_MISSING_PROTOTYPES": "YES",
+   "GCC_WARN_ABOUT_RETURN_TYPE": "YES",
+   "GCC_WARN_UNUSED_VARIABLE": "YES",
+   "HEADER_SEARCH_PATHS": [
+    "$(inherited)",
+    "/System/Library/Frameworks/System.framework/PrivateHeaders"
+   ],
+   "INSTALL_MODE_FLAG": "555",
+   "INSTALL_PATH": "/usr/sbin",
+   "PRODUCT_NAME": "$(TARGET_NAME)"
+  },
+  "libs": [],
+  "deps": []
+ },
+ "kdumpd": {
+  "type": "com.apple.product-type.tool",
+  "product": "kdumpd",
+  "src": [
+   "kdumpd.tproj/kdumpd.c",
+   "kdumpd.tproj/kdumpsubs.c"
+  ],
+  "settings": {
+   "CODE_SIGN_ENTITLEMENTS": "$(SRCROOT)/network-client-server-entitlements.plist",
+   "CODE_SIGN_IDENTITY": "-",
+   "INSTALL_MODE_FLAG": "555",
+   "INSTALL_PATH": "/usr/libexec",
+   "PRODUCT_NAME": "kdumpd"
+  },
+  "libs": [
+   "Products/libnetwork_cmds_lib.a"
+  ],
+  "deps": [
+   "network_cmds_lib"
+  ]
+ },
+ "ndp": {
+  "type": "com.apple.product-type.tool",
+  "product": "ndp",
+  "src": [
+   "ndp.tproj/ndp.c"
+  ],
+  "settings": {
+   "GCC_PREPROCESSOR_DEFINITIONS": [
+    "$(inherited)",
+    "INET6",
+    "IPSEC_DEBUG",
+    "KAME_SCOPEID"
+   ],
+   "HEADER_SEARCH_PATHS": [
+    "$(inherited)",
+    "/System/Library/Frameworks/System.framework/PrivateHeaders"
+   ],
+   "INSTALL_MODE_FLAG": "555",
+   "INSTALL_PATH": "/usr/sbin",
+   "PRODUCT_NAME": "ndp"
+  },
+  "libs": [],
+  "deps": []
+ },
+ "arp": {
+  "type": "com.apple.product-type.tool",
+  "product": "arp",
+  "src": [
+   "arp.tproj/arp.c"
+  ],
+  "settings": {
+   "HEADER_SEARCH_PATHS": [
+    "$(inherited)",
+    "/System/Library/Frameworks/System.framework/PrivateHeaders"
+   ],
+   "INSTALL_MODE_FLAG": "555",
+   "INSTALL_PATH": "/usr/sbin",
+   "PRODUCT_NAME": "arp"
+  },
+  "libs": [
+   "Products/libnetwork_cmds_lib.a"
+  ],
+  "deps": [
+   "network_cmds_lib"
+  ]
+ },
+ "ifconfig": {
+  "type": "com.apple.product-type.tool",
+  "product": "ifconfig",
+  "src": [
+   "ifconfig.tproj/ifbond.c",
+   "ifconfig.tproj/ifconfig.c",
+   "ifconfig.tproj/ifmedia.c",
+   "ifconfig.tproj/ifvlan.c",
+   "ifconfig.tproj/af_inet.c",
+   "ifconfig.tproj/af_inet6.c",
+   "ifconfig.tproj/af_link.c",
+   "ifconfig.tproj/ifbridge.c",
+   "ifconfig.tproj/ifclone.c",
+   "ifconfig.tproj/iffake.c",
+   "ifconfig.tproj/nexus.c"
+  ],
+  "settings": {
+   "GCC_PREPROCESSOR_DEFINITIONS": [
+    "$(inherited)",
+    "USE_IF_MEDIA",
+    "NO_IPX",
+    "INET6"
+   ],
+   "GCC_PREPROCESSOR_DEFINITIONS[sdk=macosx*][arch=*]": [
+    "$(inherited)",
+    "USE_VLANS",
+    "USE_BONDS"
+   ],
+   "HEADER_SEARCH_PATHS": [
+    "$(inherited)",
+    "/System/Library/Frameworks/System.framework/PrivateHeaders"
+   ],
+   "INSTALL_MODE_FLAG": "555",
+   "INSTALL_PATH": "/sbin",
+   "PRODUCT_NAME": "ifconfig",
+   "ZERO_LINK": "NO"
+  },
+  "libs": [],
+  "deps": []
+ },
+ "traceroute": {
+  "type": "com.apple.product-type.tool",
+  "product": "traceroute",
+  "src": [
+   "traceroute.tproj/as.c",
+   "traceroute.tproj/findsaddr-socket.c",
+   "traceroute.tproj/ifaddrlist.c",
+   "traceroute.tproj/traceroute.c",
+   "traceroute.tproj/version.c"
+  ],
+  "settings": {
+   "ALTERNATE_MODE": "4555",
+   "CODE_SIGN_ENTITLEMENTS": "$(SRCROOT)/network-management-entitlements.plist",
+   "CODE_SIGN_IDENTITY": "-",
+   "GCC_PREPROCESSOR_DEFINITIONS": [
+    "$(inherited)",
+    "HAVE_SOCKADDR_SA_LEN"
+   ],
+   "HEADER_SEARCH_PATHS": [
+    "$(inherited)",
+    "/System/Library/Frameworks/System.framework/PrivateHeaders"
+   ],
+   "INSTALL_MODE_FLAG": "4555",
+   "INSTALL_PATH": "/usr/sbin",
+   "PRODUCT_NAME": "traceroute"
+  },
+  "libs": [
+   "Frameworks/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS17.4.Internal.sdk/usr/lib/libpcap.tbd",
+   "Products/libnetwork_cmds_lib.a"
+  ],
+  "deps": [
+   "network_cmds_lib"
+  ]
+ },
+ "traceroute6": {
+  "type": "com.apple.product-type.tool",
+  "product": "traceroute6",
+  "src": [
+   "traceroute.tproj/as.c",
+   "traceroute.tproj/findsaddr-socket.c",
+   "traceroute.tproj/ifaddrlist.c",
+   "traceroute.tproj/version.c",
+   "traceroute6.tproj/traceroute6.c"
+  ],
+  "settings": {
+   "CODE_SIGN_ENTITLEMENTS": "$(SRCROOT)/network-management-entitlements.plist",
+   "CODE_SIGN_IDENTITY": "-",
+   "GCC_PREPROCESSOR_DEFINITIONS": [
+    "$(inherited)",
+    "INET6",
+    "IPSEC"
+   ],
+   "HEADER_SEARCH_PATHS": [
+    "$(inherited)",
+    "/System/Library/Frameworks/System.framework/PrivateHeaders"
+   ],
+   "INSTALL_MODE_FLAG": "4555",
+   "INSTALL_PATH": "/usr/sbin",
+   "PRODUCT_NAME": "traceroute6"
+  },
+  "libs": [
+   "Products/libnetwork_cmds_lib.a",
+   "Frameworks/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.Internal.sdk/usr/lib/libpcap.tbd",
+   "/usr/lib/libipsec.dylib"
+  ],
+  "deps": []
+ },
+ "network_cmds_lib": {
+  "type": "com.apple.product-type.library.static",
+  "product": "network_cmds_lib",
+  "src": [
+   "network_cmds_lib/network_cmds_lib.c",
+   "network_cmds_lib/gmt2local.c"
+  ],
+  "settings": {
+   "CLANG_ANALYZER_NONNULL": "YES",
+   "CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION": "YES_AGGRESSIVE",
+   "CLANG_ENABLE_OBJC_ARC": "YES",
+   "CLANG_ENABLE_OBJC_WEAK": "YES",
+   "CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING": "YES",
+   "CLANG_WARN_BOOL_CONVERSION": "YES",
+   "CLANG_WARN_COMMA": "YES",
+   "CLANG_WARN_CONSTANT_CONVERSION": "YES",
+   "CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS": "YES",
+   "CLANG_WARN_DIRECT_OBJC_ISA_USAGE": "YES_ERROR",
+   "CLANG_WARN_DOCUMENTATION_COMMENTS": "YES",
+   "CLANG_WARN_EMPTY_BODY": "YES",
+   "CLANG_WARN_ENUM_CONVERSION": "YES",
+   "CLANG_WARN_INFINITE_RECURSION": "YES",
+   "CLANG_WARN_INT_CONVERSION": "YES",
+   "CLANG_WARN_NON_LITERAL_NULL_CONVERSION": "YES",
+   "CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF": "YES",
+   "CLANG_WARN_OBJC_LITERAL_CONVERSION": "YES",
+   "CLANG_WARN_OBJC_ROOT_CLASS": "YES_ERROR",
+   "CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER": "YES",
+   "CLANG_WARN_RANGE_LOOP_ANALYSIS": "YES",
+   "CLANG_WARN_STRICT_PROTOTYPES": "YES",
+   "CLANG_WARN_SUSPICIOUS_MOVE": "YES",
+   "CLANG_WARN_UNGUARDED_AVAILABILITY": "YES_AGGRESSIVE",
+   "CLANG_WARN_UNREACHABLE_CODE": "YES",
+   "CLANG_WARN__DUPLICATE_METHOD_MATCH": "YES",
+   "CODE_SIGN_STYLE": "Automatic",
+   "COPY_PHASE_STRIP": "NO",
+   "ENABLE_NS_ASSERTIONS": "NO",
+   "ENABLE_STRICT_OBJC_MSGSEND": "YES",
+   "EXECUTABLE_PREFIX": "lib",
+   "GCC_WARN_64_TO_32_BIT_CONVERSION": "YES",
+   "GCC_WARN_ABOUT_RETURN_TYPE": "YES_ERROR",
+   "GCC_WARN_UNDECLARED_SELECTOR": "YES",
+   "GCC_WARN_UNINITIALIZED_AUTOS": "YES_AGGRESSIVE",
+   "GCC_WARN_UNUSED_FUNCTION": "YES",
+   "GCC_WARN_UNUSED_VARIABLE": "YES",
+   "MTL_ENABLE_DEBUG_INFO": "NO",
+   "MTL_FAST_MATH": "YES",
+   "PRODUCT_NAME": "$(TARGET_NAME)",
+   "SKIP_INSTALL": "YES"
+  },
+  "libs": [],
+  "deps": []
+ },
+ "network_cmds_lib_test": {
+  "type": "com.apple.product-type.tool",
+  "product": "network_cmds_lib_test",
+  "src": [
+   "network_cmds_lib/network_cmds_lib_test.c"
+  ],
+  "settings": {
+   "CLANG_ANALYZER_NONNULL": "YES",
+   "CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION": "YES_AGGRESSIVE",
+   "CLANG_ENABLE_OBJC_ARC": "YES",
+   "CLANG_ENABLE_OBJC_WEAK": "YES",
+   "CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING": "YES",
+   "CLANG_WARN_BOOL_CONVERSION": "YES",
+   "CLANG_WARN_COMMA": "YES",
+   "CLANG_WARN_CONSTANT_CONVERSION": "YES",
+   "CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS": "YES",
+   "CLANG_WARN_DIRECT_OBJC_ISA_USAGE": "YES_ERROR",
+   "CLANG_WARN_DOCUMENTATION_COMMENTS": "YES",
+   "CLANG_WARN_EMPTY_BODY": "YES",
+   "CLANG_WARN_ENUM_CONVERSION": "YES",
+   "CLANG_WARN_INFINITE_RECURSION": "YES",
+   "CLANG_WARN_INT_CONVERSION": "YES",
+   "CLANG_WARN_NON_LITERAL_NULL_CONVERSION": "YES",
+   "CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF": "YES",
+   "CLANG_WARN_OBJC_LITERAL_CONVERSION": "YES",
+   "CLANG_WARN_OBJC_ROOT_CLASS": "YES_ERROR",
+   "CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER": "YES",
+   "CLANG_WARN_RANGE_LOOP_ANALYSIS": "YES",
+   "CLANG_WARN_STRICT_PROTOTYPES": "YES",
+   "CLANG_WARN_SUSPICIOUS_MOVE": "YES",
+   "CLANG_WARN_UNGUARDED_AVAILABILITY": "YES_AGGRESSIVE",
+   "CLANG_WARN_UNREACHABLE_CODE": "YES",
+   "CLANG_WARN__DUPLICATE_METHOD_MATCH": "YES",
+   "CODE_SIGN_STYLE": "Automatic",
+   "COPY_PHASE_STRIP": "NO",
+   "ENABLE_NS_ASSERTIONS": "NO",
+   "ENABLE_STRICT_OBJC_MSGSEND": "YES",
+   "GCC_WARN_64_TO_32_BIT_CONVERSION": "YES",
+   "GCC_WARN_ABOUT_RETURN_TYPE": "YES_ERROR",
+   "GCC_WARN_UNDECLARED_SELECTOR": "YES",
+   "GCC_WARN_UNINITIALIZED_AUTOS": "YES_AGGRESSIVE",
+   "GCC_WARN_UNUSED_FUNCTION": "YES",
+   "GCC_WARN_UNUSED_VARIABLE": "YES",
+   "MTL_ENABLE_DEBUG_INFO": "NO",
+   "MTL_FAST_MATH": "YES",
+   "PRODUCT_NAME": "$(TARGET_NAME)"
+  },
+  "libs": [
+   "Products/libnetwork_cmds_lib.a"
+  ],
+  "deps": [
+   "network_cmds_lib"
+  ]
+ },
+ "__project__": {
+  "settings": {
+   "ALWAYS_SEARCH_USER_PATHS": "NO",
+   "ASSETCATALOG_COMPRESSION": "respect-asset-catalog",
+   "CODE_SIGN_IDENTITY": "-",
+   "COPY_PHASE_STRIP": "YES",
+   "DEAD_CODE_STRIPPING": "YES",
+   "DEBUG_INFORMATION_FORMAT": "dwarf-with-dsym",
+   "DEBUG_INFORMATION_FORMAT[sdk=iphoneos*][arch=*]": "dwarf",
+   "GCC_DYNAMIC_NO_PIC": "NO",
+   "GCC_MODEL_TUNING": "G5",
+   "GCC_PREPROCESSOR_DEFINITIONS": [
+    "USE_RFC2292BIS=1",
+    "__APPLE_USE_RFC_3542=1",
+    "__APPLE_API_OBSOLETE=1"
+   ],
+   "GCC_TREAT_WARNINGS_AS_ERRORS": "NO",
+   "GCC_WARN_64_TO_32_BIT_CONVERSION": "NO",
+   "HEADER_SEARCH_PATHS": "network_cmds_lib",
+   "PREBINDING": "NO",
+   "SDKROOT": "macosx.internal",
+   "STRIPFLAGS[sdk=iphoneos*]": "-S",
+   "SUPPORTED_PLATFORMS": "macosx iphoneos",
+   "WARNING_CFLAGS": [
+    "-Wall",
+    "-Wformat-nonliteral"
+   ],
+   "ZERO_LINK": "NO"
+  }
+ }
+}

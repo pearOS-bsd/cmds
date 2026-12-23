@@ -1,0 +1,20 @@
+{
+ "pkill": {
+  "private": true
+ },
+ "ps": {
+  "private": true
+ },
+ "ps_lowpriv": {
+  "private": true
+ },
+ "genwrap": {
+  "skip": "host tool that generates the xargs-style shims, not installed by macOS"
+ },
+ "genwrap_static": {
+  "skip": "host tool that generates the xargs-style shims, not installed by macOS"
+ },
+ "localedef_host": {
+  "skip": "build host copy of localedef"
+ }
+}

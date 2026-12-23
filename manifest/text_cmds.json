@@ -1,0 +1,817 @@
+{
+ "bintrans": {
+  "type": "com.apple.product-type.tool",
+  "product": "text_cmds",
+  "src": [
+   "bintrans/bintrans/apple_base64.c",
+   "bintrans/bintrans/bintrans.c",
+   "bintrans/bintrans/qp.c",
+   "bintrans/bintrans/uudecode.c",
+   "bintrans/bintrans/uuencode.c"
+  ],
+  "settings": {
+   "CLANG_ENABLE_OBJC_WEAK": "YES",
+   "CODE_SIGN_IDENTITY": "-",
+   "DEAD_CODE_STRIPPING": "YES",
+   "PRODUCT_NAME": "$(TARGET_NAME)"
+  },
+  "libs": [],
+  "deps": []
+ },
+ "test_base64": {
+  "type": "com.apple.product-type.tool",
+  "product": "text_cmds",
+  "src": [
+   "bintrans/bintrans/apple_base64.c",
+   "bintrans/tests/bintrans/tests/test_base64.c"
+  ],
+  "settings": {
+   "CLANG_ENABLE_OBJC_WEAK": "YES",
+   "CODE_SIGN_IDENTITY": "-",
+   "DEAD_CODE_STRIPPING": "YES",
+   "INSTALL_PATH": "/AppleInternal/Tests/text_cmds/bintrans",
+   "PRODUCT_NAME": "$(TARGET_NAME)"
+  },
+  "libs": [
+   "Frameworks/usr/local/lib/libdarwintest.a"
+  ],
+  "deps": []
+ },
+ "jq": {
+  "type": "com.apple.product-type.tool",
+  "product": "jq",
+  "src": [
+   "jq/src/decNumber/decDouble.c",
+   "jq/src/decNumber/decPacked.c",
+   "jq/src/decNumber/decSingle.c",
+   "jq/src/decNumber/decContext.c",
+   "jq/src/decNumber/decimal128.c",
+   "jq/src/decNumber/decimal64.c",
+   "jq/src/decNumber/decimal32.c",
+   "jq/src/decNumber/decQuad.c",
+   "jq/src/decNumber/decNumber.c",
+   "jq/src/jv_print.c",
+   "jq/src/inject_errors.c",
+   "jq/src/main.c",
+   "jq/src/parser.c",
+   "jq/src/jv_alloc.c",
+   "jq/src/jv_unicode.c",
+   "jq/src/jq_test.c",
+   "jq/src/locfile.c",
+   "jq/src/jv_dtoa.c",
+   "jq/src/jv.c",
+   "jq/src/lexer.c",
+   "jq/src/execute.c",
+   "jq/src/util.c",
+   "jq/src/jv_parse.c",
+   "jq/src/builtin.c",
+   "jq/src/bytecode.c",
+   "jq/src/jv_file.c",
+   "jq/src/jv_aux.c",
+   "jq/src/linker.c",
+   "jq/src/jv_dtoa_tsd.c",
+   "jq/src/compile.c"
+  ],
+  "settings": {
+   "CLANG_ANALYZER_NONNULL": "YES",
+   "CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION": "YES_AGGRESSIVE",
+   "CLANG_CXX_LANGUAGE_STANDARD": "gnu++17",
+   "CLANG_ENABLE_MODULES": "YES",
+   "CLANG_ENABLE_OBJC_ARC": "YES",
+   "CLANG_ENABLE_OBJC_WEAK": "YES",
+   "CLANG_WARN_DIRECT_OBJC_ISA_USAGE": "YES_ERROR",
+   "CLANG_WARN_DOCUMENTATION_COMMENTS": "YES",
+   "CLANG_WARN_OBJC_ROOT_CLASS": "YES_ERROR",
+   "CLANG_WARN_UNGUARDED_AVAILABILITY": "YES_AGGRESSIVE",
+   "CODE_SIGN_STYLE": "Automatic",
+   "COPY_PHASE_STRIP": "NO",
+   "ENABLE_NS_ASSERTIONS": "NO",
+   "GCC_C_LANGUAGE_STANDARD": "gnu11",
+   "GCC_PREPROCESSOR_DEFINITIONS": [
+    "__FBSDID=__RCSID",
+    "_REENTRANT"
+   ],
+   "GCC_WARN_ABOUT_RETURN_TYPE": "YES_ERROR",
+   "GCC_WARN_UNINITIALIZED_AUTOS": "YES_AGGRESSIVE",
+   "HEADER_SEARCH_PATHS": [
+    "$SRCROOT/jq",
+    "$SRCROOT/jq/modules/oniguruma/src"
+   ],
+   "MACOSX_DEPLOYMENT_TARGET": "13.0",
+   "MTL_ENABLE_DEBUG_INFO": "NO",
+   "MTL_FAST_MATH": "YES",
+   "OTHER_CFLAGS": [
+    "--include",
+    "src/config_apple.h"
+   ],
+   "PRODUCT_NAME": "$(TARGET_NAME)",
+   "SDKROOT": "macosx",
+   "WARNING_CFLAGS": "-Werror=format"
+  },
+  "libs": [
+   "Products/libonigurama.a"
+  ],
+  "deps": [
+   "onigurama"
+  ]
+ },
+ "onigurama": {
+  "type": "com.apple.product-type.library.static",
+  "product": "onigurama",
+  "src": [
+   "jq/modules/oniguruma/src/iso8859_16.c",
+   "jq/modules/oniguruma/src/regexec.c",
+   "jq/modules/oniguruma/src/euc_tw.c",
+   "jq/modules/oniguruma/src/iso8859_14.c",
+   "jq/modules/oniguruma/src/iso8859_9.c",
+   "jq/modules/oniguruma/src/gb18030.c",
+   "jq/modules/oniguruma/src/regtrav.c",
+   "jq/modules/oniguruma/src/euc_jp.c",
+   "jq/modules/oniguruma/src/euc_jp_prop.c",
+   "jq/modules/oniguruma/src/reggnu.c",
+   "jq/modules/oniguruma/src/iso8859_13.c",
+   "jq/modules/oniguruma/src/unicode_unfold_key.c",
+   "jq/modules/oniguruma/src/unicode_fold1_key.c",
+   "jq/modules/oniguruma/src/sjis_prop.c",
+   "jq/modules/oniguruma/src/iso8859_5.c",
+   "jq/modules/oniguruma/src/utf32_be.c",
+   "jq/modules/oniguruma/src/onig_init.c",
+   "jq/modules/oniguruma/src/iso8859_11.c",
+   "jq/modules/oniguruma/src/iso8859_10.c",
+   "jq/modules/oniguruma/src/iso8859_6.c",
+   "jq/modules/oniguruma/src/big5.c",
+   "jq/modules/oniguruma/src/koi8.c",
+   "jq/modules/oniguruma/src/regversion.c",
+   "jq/modules/oniguruma/src/regcomp.c",
+   "jq/modules/oniguruma/src/regsyntax.c",
+   "jq/modules/oniguruma/src/regparse.c",
+   "jq/modules/oniguruma/src/regerror.c",
+   "jq/modules/oniguruma/src/cp1251.c",
+   "jq/modules/oniguruma/src/mktable.c",
+   "jq/modules/oniguruma/src/ascii.c",
+   "jq/modules/oniguruma/src/unicode_fold2_key.c",
+   "jq/modules/oniguruma/src/utf8.c",
+   "jq/modules/oniguruma/src/regenc.c",
+   "jq/modules/oniguruma/src/koi8_r.c",
+   "jq/modules/oniguruma/src/utf32_le.c",
+   "jq/modules/oniguruma/src/iso8859_1.c",
+   "jq/modules/oniguruma/src/euc_kr.c",
+   "jq/modules/oniguruma/src/unicode_fold3_key.c",
+   "jq/modules/oniguruma/src/iso8859_2.c",
+   "jq/modules/oniguruma/src/sjis.c",
+   "jq/modules/oniguruma/src/unicode.c",
+   "jq/modules/oniguruma/src/iso8859_15.c",
+   "jq/modules/oniguruma/src/st.c",
+   "jq/modules/oniguruma/src/regext.c",
+   "jq/modules/oniguruma/src/utf16_be.c",
+   "jq/modules/oniguruma/src/iso8859_4.c",
+   "jq/modules/oniguruma/src/iso8859_8.c",
+   "jq/modules/oniguruma/src/regposerr.c",
+   "jq/modules/oniguruma/src/iso8859_7.c",
+   "jq/modules/oniguruma/src/unicode_fold_data.c",
+   "jq/modules/oniguruma/src/utf16_le.c",
+   "jq/modules/oniguruma/src/iso8859_3.c"
+  ],
+  "settings": {
+   "CLANG_ANALYZER_NONNULL": "YES",
+   "CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION": "YES_AGGRESSIVE",
+   "CLANG_CXX_LANGUAGE_STANDARD": "gnu++17",
+   "CLANG_ENABLE_MODULES": "YES",
+   "CLANG_ENABLE_OBJC_ARC": "YES",
+   "CLANG_ENABLE_OBJC_WEAK": "YES",
+   "CLANG_WARN_DIRECT_OBJC_ISA_USAGE": "YES_ERROR",
+   "CLANG_WARN_DOCUMENTATION_COMMENTS": "YES",
+   "CLANG_WARN_OBJC_ROOT_CLASS": "YES_ERROR",
+   "CLANG_WARN_UNGUARDED_AVAILABILITY": "YES_AGGRESSIVE",
+   "CODE_SIGN_STYLE": "Automatic",
+   "COPY_PHASE_STRIP": "NO",
+   "ENABLE_NS_ASSERTIONS": "NO",
+   "EXECUTABLE_PREFIX": "lib",
+   "GCC_C_LANGUAGE_STANDARD": "gnu11",
+   "GCC_WARN_ABOUT_RETURN_TYPE": "YES_ERROR",
+   "GCC_WARN_UNINITIALIZED_AUTOS": "YES_AGGRESSIVE",
+   "MACOSX_DEPLOYMENT_TARGET": "13.0",
+   "MTL_ENABLE_DEBUG_INFO": "NO",
+   "MTL_FAST_MATH": "YES",
+   "PRODUCT_NAME": "$(TARGET_NAME)",
+   "SDKROOT": "macosx",
+   "SKIP_INSTALL": "YES"
+  },
+  "libs": [],
+  "deps": []
+ },
+ "banner": {
+  "type": "com.apple.product-type.tool",
+  "product": "text_cmds",
+  "src": [
+   "banner/banner.c"
+  ],
+  "settings": {
+   "CLANG_ENABLE_OBJC_WEAK": "YES",
+   "CODE_SIGN_IDENTITY": "-",
+   "DEAD_CODE_STRIPPING": "YES",
+   "PRODUCT_NAME": "$(TARGET_NAME)"
+  },
+  "libs": [],
+  "deps": []
+ },
+ "cat": {
+  "type": "com.apple.product-type.tool",
+  "product": "text_cmds",
+  "src": [
+   "cat/cat.c"
+  ],
+  "settings": {
+   "CLANG_ENABLE_OBJC_WEAK": "YES",
+   "CODE_SIGN_IDENTITY": "-",
+   "DEAD_CODE_STRIPPING": "YES",
+   "INSTALL_PATH": "/bin",
+   "PRODUCT_NAME": "$(TARGET_NAME)"
+  },
+  "libs": [],
+  "deps": []
+ },
+ "col": {
+  "type": "com.apple.product-type.tool",
+  "product": "text_cmds",
+  "src": [
+   "col/col.c"
+  ],
+  "settings": {
+   "CLANG_ENABLE_OBJC_WEAK": "YES",
+   "CODE_SIGN_IDENTITY": "-",
+   "DEAD_CODE_STRIPPING": "YES",
+   "PRODUCT_NAME": "$(TARGET_NAME)"
+  },
+  "libs": [],
+  "deps": []
+ },
+ "colrm": {
+  "type": "com.apple.product-type.tool",
+  "product": "text_cmds",
+  "src": [
+   "colrm/colrm.c"
+  ],
+  "settings": {
+   "CLANG_ENABLE_OBJC_WEAK": "YES",
+   "CODE_SIGN_IDENTITY": "-",
+   "DEAD_CODE_STRIPPING": "YES",
+   "PRODUCT_NAME": "$(TARGET_NAME)"
+  },
+  "libs": [],
+  "deps": []
+ },
+ "column": {
+  "type": "com.apple.product-type.tool",
+  "product": "text_cmds",
+  "src": [
+   "column/column.c"
+  ],
+  "settings": {
+   "CLANG_ENABLE_OBJC_WEAK": "YES",
+   "CODE_SIGN_IDENTITY": "-",
+   "DEAD_CODE_STRIPPING": "YES",
+   "PRODUCT_NAME": "$(TARGET_NAME)"
+  },
+  "libs": [],
+  "deps": []
+ },
+ "comm": {
+  "type": "com.apple.product-type.tool",
+  "product": "text_cmds",
+  "src": [
+   "comm/comm.c"
+  ],
+  "settings": {
+   "CLANG_ENABLE_OBJC_WEAK": "YES",
+   "CODE_SIGN_IDENTITY": "-",
+   "DEAD_CODE_STRIPPING": "YES",
+   "PRODUCT_NAME": "$(TARGET_NAME)"
+  },
+  "libs": [],
+  "deps": []
+ },
+ "csplit": {
+  "type": "com.apple.product-type.tool",
+  "product": "text_cmds",
+  "src": [
+   "csplit/csplit.c"
+  ],
+  "settings": {
+   "CLANG_ENABLE_OBJC_WEAK": "YES",
+   "CODE_SIGN_IDENTITY": "-",
+   "DEAD_CODE_STRIPPING": "YES",
+   "PRODUCT_NAME": "$(TARGET_NAME)"
+  },
+  "libs": [],
+  "deps": []
+ },
+ "cut": {
+  "type": "com.apple.product-type.tool",
+  "product": "text_cmds",
+  "src": [
+   "cut/cut.c"
+  ],
+  "settings": {
+   "CLANG_ENABLE_OBJC_WEAK": "YES",
+   "CODE_SIGN_IDENTITY": "-",
+   "DEAD_CODE_STRIPPING": "YES",
+   "PRODUCT_NAME": "$(TARGET_NAME)"
+  },
+  "libs": [],
+  "deps": []
+ },
+ "ed": {
+  "type": "com.apple.product-type.tool",
+  "product": "text_cmds",
+  "src": [
+   "ed/buf.c",
+   "ed/glbl.c",
+   "ed/io.c",
+   "ed/main.c",
+   "ed/re.c",
+   "ed/sub.c",
+   "ed/undo.c"
+  ],
+  "settings": {
+   "CLANG_ENABLE_OBJC_WEAK": "YES",
+   "CODE_SIGN_IDENTITY": "-",
+   "DEAD_CODE_STRIPPING": "YES",
+   "GCC_WARN_64_TO_32_BIT_CONVERSION": "NO",
+   "INSTALL_PATH": "/bin",
+   "PRODUCT_NAME": "$(TARGET_NAME)"
+  },
+  "libs": [],
+  "deps": []
+ },
+ "expand": {
+  "type": "com.apple.product-type.tool",
+  "product": "text_cmds",
+  "src": [
+   "expand/expand.c"
+  ],
+  "settings": {
+   "CLANG_ENABLE_OBJC_WEAK": "YES",
+   "CODE_SIGN_IDENTITY": "-",
+   "DEAD_CODE_STRIPPING": "YES",
+   "PRODUCT_NAME": "$(TARGET_NAME)"
+  },
+  "libs": [],
+  "deps": []
+ },
+ "fmt": {
+  "type": "com.apple.product-type.tool",
+  "product": "text_cmds",
+  "src": [
+   "fmt/fmt.c"
+  ],
+  "settings": {
+   "CLANG_ENABLE_OBJC_WEAK": "YES",
+   "CODE_SIGN_IDENTITY": "-",
+   "DEAD_CODE_STRIPPING": "YES",
+   "PRODUCT_NAME": "$(TARGET_NAME)"
+  },
+  "libs": [],
+  "deps": []
+ },
+ "fold": {
+  "type": "com.apple.product-type.tool",
+  "product": "text_cmds",
+  "src": [
+   "fold/fold.c"
+  ],
+  "settings": {
+   "CLANG_ENABLE_OBJC_WEAK": "YES",
+   "CODE_SIGN_IDENTITY": "-",
+   "DEAD_CODE_STRIPPING": "YES",
+   "PRODUCT_NAME": "$(TARGET_NAME)"
+  },
+  "libs": [],
+  "deps": []
+ },
+ "head": {
+  "type": "com.apple.product-type.tool",
+  "product": "text_cmds",
+  "src": [
+   "head/head.c"
+  ],
+  "settings": {
+   "CLANG_ENABLE_OBJC_WEAK": "YES",
+   "CODE_SIGN_IDENTITY": "-",
+   "DEAD_CODE_STRIPPING": "YES",
+   "GCC_WARN_64_TO_32_BIT_CONVERSION": "NO",
+   "PRODUCT_NAME": "$(TARGET_NAME)"
+  },
+  "libs": [],
+  "deps": []
+ },
+ "join": {
+  "type": "com.apple.product-type.tool",
+  "product": "text_cmds",
+  "src": [
+   "join/join.c"
+  ],
+  "settings": {
+   "CLANG_ENABLE_OBJC_WEAK": "YES",
+   "CODE_SIGN_IDENTITY": "-",
+   "DEAD_CODE_STRIPPING": "YES",
+   "PRODUCT_NAME": "$(TARGET_NAME)"
+  },
+  "libs": [],
+  "deps": []
+ },
+ "lam": {
+  "type": "com.apple.product-type.tool",
+  "product": "text_cmds",
+  "src": [
+   "lam/lam.c"
+  ],
+  "settings": {
+   "CLANG_ENABLE_OBJC_WEAK": "YES",
+   "CODE_SIGN_IDENTITY": "-",
+   "DEAD_CODE_STRIPPING": "YES",
+   "PRODUCT_NAME": "$(TARGET_NAME)"
+  },
+  "libs": [],
+  "deps": []
+ },
+ "look": {
+  "type": "com.apple.product-type.tool",
+  "product": "text_cmds",
+  "src": [
+   "look/look.c"
+  ],
+  "settings": {
+   "CLANG_ENABLE_OBJC_WEAK": "YES",
+   "CODE_SIGN_IDENTITY": "-",
+   "DEAD_CODE_STRIPPING": "YES",
+   "GCC_WARN_ABOUT_POINTER_SIGNEDNESS": "NO",
+   "PRODUCT_NAME": "$(TARGET_NAME)"
+  },
+  "libs": [],
+  "deps": []
+ },
+ "md5": {
+  "type": "com.apple.product-type.tool",
+  "product": "text_cmds",
+  "src": [
+   "md5/md5.c"
+  ],
+  "settings": {
+   "CLANG_ENABLE_OBJC_WEAK": "YES",
+   "CODE_SIGN_IDENTITY": "-",
+   "DEAD_CODE_STRIPPING": "YES",
+   "INSTALL_PATH": "/sbin",
+   "OTHER_LDFLAGS": "-lmd",
+   "OTHER_LDFLAGS[sdk=macosx*]": [
+    "-lCrashReporterClient",
+    "-lmd"
+   ],
+   "PRODUCT_NAME": "$(TARGET_NAME)",
+   "SDKROOT": "macosx.internal"
+  },
+  "libs": [],
+  "deps": []
+ },
+ "nl": {
+  "type": "com.apple.product-type.tool",
+  "product": "text_cmds",
+  "src": [
+   "nl/nl.c"
+  ],
+  "settings": {
+   "CLANG_ENABLE_OBJC_WEAK": "YES",
+   "CODE_SIGN_IDENTITY": "-",
+   "DEAD_CODE_STRIPPING": "YES",
+   "PRODUCT_NAME": "$(TARGET_NAME)"
+  },
+  "libs": [],
+  "deps": []
+ },
+ "paste": {
+  "type": "com.apple.product-type.tool",
+  "product": "text_cmds",
+  "src": [
+   "paste/paste.c"
+  ],
+  "settings": {
+   "CLANG_ENABLE_OBJC_WEAK": "YES",
+   "CODE_SIGN_IDENTITY": "-",
+   "DEAD_CODE_STRIPPING": "YES",
+   "PRODUCT_NAME": "$(TARGET_NAME)"
+  },
+  "libs": [],
+  "deps": []
+ },
+ "pr": {
+  "type": "com.apple.product-type.tool",
+  "product": "text_cmds",
+  "src": [
+   "pr/egetopt.c",
+   "pr/pr.c"
+  ],
+  "settings": {
+   "CLANG_ENABLE_OBJC_WEAK": "YES",
+   "CODE_SIGN_IDENTITY": "-",
+   "DEAD_CODE_STRIPPING": "YES",
+   "GCC_WARN_ABOUT_MISSING_PROTOTYPES": "NO",
+   "PRODUCT_NAME": "$(TARGET_NAME)"
+  },
+  "libs": [],
+  "deps": []
+ },
+ "rev": {
+  "type": "com.apple.product-type.tool",
+  "product": "text_cmds",
+  "src": [
+   "rev/rev.c"
+  ],
+  "settings": {
+   "CLANG_ENABLE_OBJC_WEAK": "YES",
+   "CODE_SIGN_IDENTITY": "-",
+   "DEAD_CODE_STRIPPING": "YES",
+   "PRODUCT_NAME": "$(TARGET_NAME)"
+  },
+  "libs": [],
+  "deps": []
+ },
+ "rs": {
+  "type": "com.apple.product-type.tool",
+  "product": "text_cmds",
+  "src": [
+   "rs/rs.c"
+  ],
+  "settings": {
+   "CLANG_ENABLE_OBJC_WEAK": "YES",
+   "CODE_SIGN_IDENTITY": "-",
+   "DEAD_CODE_STRIPPING": "YES",
+   "GCC_WARN_64_TO_32_BIT_CONVERSION": "NO",
+   "PRODUCT_NAME": "$(TARGET_NAME)"
+  },
+  "libs": [],
+  "deps": []
+ },
+ "sed": {
+  "type": "com.apple.product-type.tool",
+  "product": "text_cmds",
+  "src": [
+   "sed/compile.c",
+   "sed/main.c",
+   "sed/misc.c",
+   "sed/process.c"
+  ],
+  "settings": {
+   "CLANG_ENABLE_OBJC_WEAK": "YES",
+   "CODE_SIGN_IDENTITY": "-",
+   "DEAD_CODE_STRIPPING": "YES",
+   "GCC_WARN_64_TO_32_BIT_CONVERSION": "NO",
+   "PRODUCT_NAME": "$(TARGET_NAME)"
+  },
+  "libs": [],
+  "deps": []
+ },
+ "sort": {
+  "type": "com.apple.product-type.tool",
+  "product": "text_cmds",
+  "src": [
+   "sort/bwstring.c",
+   "sort/coll.c",
+   "sort/file.c",
+   "sort/mem.c",
+   "sort/radixsort.c",
+   "sort/sort.c",
+   "sort/vsort.c"
+  ],
+  "settings": {
+   "CLANG_ENABLE_OBJC_WEAK": "YES",
+   "DEAD_CODE_STRIPPING": "YES"
+  },
+  "xcconfig": "xcconfigs/sort.xcconfig",
+  "libs": [],
+  "deps": []
+ },
+ "split": {
+  "type": "com.apple.product-type.tool",
+  "product": "text_cmds",
+  "src": [
+   "split/split.c"
+  ],
+  "settings": {
+   "CLANG_ENABLE_OBJC_WEAK": "YES",
+   "CODE_SIGN_IDENTITY": "-",
+   "DEAD_CODE_STRIPPING": "YES",
+   "GCC_WARN_64_TO_32_BIT_CONVERSION": "NO",
+   "PRODUCT_NAME": "$(TARGET_NAME)",
+   "SDKROOT": "macosx.internal"
+  },
+  "libs": [
+   "Frameworks/Platforms/MacOSX.platform/Developer/SDKs/MacOSX11.3.Internal.sdk/usr/lib/libutil.tbd"
+  ],
+  "deps": []
+ },
+ "tail": {
+  "type": "com.apple.product-type.tool",
+  "product": "text_cmds",
+  "src": [
+   "tail/forward.c",
+   "tail/misc.c",
+   "tail/read.c",
+   "tail/reverse.c",
+   "tail/tail.c"
+  ],
+  "settings": {
+   "CLANG_ENABLE_OBJC_WEAK": "YES",
+   "CODE_SIGN_IDENTITY": "-",
+   "DEAD_CODE_STRIPPING": "YES",
+   "GCC_WARN_64_TO_32_BIT_CONVERSION": "NO",
+   "PRODUCT_NAME": "$(TARGET_NAME)"
+  },
+  "libs": [
+   "Frameworks/Platforms/MacOSX.platform/Developer/SDKs/MacOSX11.3.Internal.sdk/usr/lib/libutil.tbd"
+  ],
+  "deps": []
+ },
+ "tr": {
+  "type": "com.apple.product-type.tool",
+  "product": "text_cmds",
+  "src": [
+   "tr/cmap.c",
+   "tr/cset.c",
+   "tr/str.c",
+   "tr/tr.c"
+  ],
+  "settings": {
+   "CLANG_ENABLE_OBJC_WEAK": "YES",
+   "CODE_SIGN_IDENTITY": "-",
+   "DEAD_CODE_STRIPPING": "YES",
+   "PRODUCT_NAME": "$(TARGET_NAME)"
+  },
+  "libs": [],
+  "deps": []
+ },
+ "ul": {
+  "type": "com.apple.product-type.tool",
+  "product": "text_cmds",
+  "src": [
+   "ul/ul.c"
+  ],
+  "settings": {
+   "CLANG_ENABLE_OBJC_WEAK": "YES",
+   "CODE_SIGN_IDENTITY": "-",
+   "DEAD_CODE_STRIPPING": "YES",
+   "PRODUCT_NAME": "$(TARGET_NAME)"
+  },
+  "libs": [
+   "/usr/lib/libcurses.dylib"
+  ],
+  "deps": []
+ },
+ "unexpand": {
+  "type": "com.apple.product-type.tool",
+  "product": "text_cmds",
+  "src": [
+   "unexpand/unexpand.c"
+  ],
+  "settings": {
+   "CLANG_ENABLE_OBJC_WEAK": "YES",
+   "CODE_SIGN_IDENTITY": "-",
+   "DEAD_CODE_STRIPPING": "YES",
+   "PRODUCT_NAME": "$(TARGET_NAME)"
+  },
+  "libs": [],
+  "deps": []
+ },
+ "uniq": {
+  "type": "com.apple.product-type.tool",
+  "product": "text_cmds",
+  "src": [
+   "uniq/uniq.c"
+  ],
+  "settings": {
+   "CLANG_ENABLE_OBJC_WEAK": "YES",
+   "CODE_SIGN_IDENTITY": "-",
+   "DEAD_CODE_STRIPPING": "YES",
+   "PRODUCT_NAME": "$(TARGET_NAME)"
+  },
+  "libs": [],
+  "deps": []
+ },
+ "unvis": {
+  "type": "com.apple.product-type.tool",
+  "product": "text_cmds",
+  "src": [
+   "unvis/unvis.c"
+  ],
+  "settings": {
+   "CLANG_ENABLE_OBJC_WEAK": "YES",
+   "CODE_SIGN_IDENTITY": "-",
+   "DEAD_CODE_STRIPPING": "YES",
+   "PRODUCT_NAME": "$(TARGET_NAME)"
+  },
+  "libs": [
+   "Frameworks/usr/lib/libxo.tbd"
+  ],
+  "deps": []
+ },
+ "vis": {
+  "type": "com.apple.product-type.tool",
+  "product": "text_cmds",
+  "src": [
+   "vis/foldit.c",
+   "vis/vis.c"
+  ],
+  "settings": {
+   "CLANG_ENABLE_OBJC_WEAK": "YES",
+   "CODE_SIGN_IDENTITY": "-",
+   "DEAD_CODE_STRIPPING": "YES",
+   "PRODUCT_NAME": "$(TARGET_NAME)"
+  },
+  "libs": [],
+  "deps": []
+ },
+ "wc": {
+  "type": "com.apple.product-type.tool",
+  "product": "text_cmds",
+  "src": [
+   "wc/wc.c"
+  ],
+  "settings": {
+   "CLANG_ENABLE_OBJC_WEAK": "YES",
+   "CODE_SIGN_IDENTITY": "-",
+   "DEAD_CODE_STRIPPING": "YES",
+   "GCC_WARN_64_TO_32_BIT_CONVERSION": "NO",
+   "PRODUCT_NAME": "$(TARGET_NAME)"
+  },
+  "libs": [
+   "Frameworks/usr/lib/libxo.tbd"
+  ],
+  "deps": []
+ },
+ "grep": {
+  "type": "com.apple.product-type.tool",
+  "product": "grep",
+  "src": [
+   "grep/file.c",
+   "grep/grep.c",
+   "grep/queue.c",
+   "grep/util.c"
+  ],
+  "settings": {
+   "CLANG_ENABLE_OBJC_WEAK": "YES",
+   "DEAD_CODE_STRIPPING": "YES"
+  },
+  "xcconfig": "xcconfigs/grep.xcconfig",
+  "libs": [],
+  "deps": []
+ },
+ "__project__": {
+  "settings": {
+   "ALWAYS_SEARCH_USER_PATHS": "NO",
+   "CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED": "YES",
+   "CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING": "YES",
+   "CLANG_WARN_BOOL_CONVERSION": "YES",
+   "CLANG_WARN_COMMA": "YES",
+   "CLANG_WARN_CONSTANT_CONVERSION": "YES",
+   "CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS": "YES",
+   "CLANG_WARN_EMPTY_BODY": "YES",
+   "CLANG_WARN_ENUM_CONVERSION": "YES",
+   "CLANG_WARN_INFINITE_RECURSION": "YES",
+   "CLANG_WARN_INT_CONVERSION": "YES",
+   "CLANG_WARN_NON_LITERAL_NULL_CONVERSION": "YES",
+   "CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF": "YES",
+   "CLANG_WARN_OBJC_LITERAL_CONVERSION": "YES",
+   "CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER": "YES",
+   "CLANG_WARN_RANGE_LOOP_ANALYSIS": "YES",
+   "CLANG_WARN_STRICT_PROTOTYPES": "YES",
+   "CLANG_WARN_SUSPICIOUS_MOVE": "YES",
+   "CLANG_WARN_UNREACHABLE_CODE": "YES",
+   "CLANG_WARN__DUPLICATE_METHOD_MATCH": "YES",
+   "CODE_SIGN_IDENTITY": "-",
+   "COPY_PHASE_STRIP": "YES",
+   "CURRENT_PROJECT_VERSION": "$(RC_ProjectSourceVersion)",
+   "DEAD_CODE_STRIPPING": "YES",
+   "DEBUG_INFORMATION_FORMAT": "dwarf-with-dsym",
+   "ENABLE_STRICT_OBJC_MSGSEND": "YES",
+   "GCC_C_LANGUAGE_STANDARD": "gnu99",
+   "GCC_ENABLE_OBJC_EXCEPTIONS": "YES",
+   "GCC_NO_COMMON_BLOCKS": "YES",
+   "GCC_PREPROCESSOR_DEFINITIONS": "__FBSDID=__RCSID",
+   "GCC_WARN_64_TO_32_BIT_CONVERSION": "YES",
+   "GCC_WARN_ABOUT_MISSING_PROTOTYPES": "YES",
+   "GCC_WARN_ABOUT_RETURN_TYPE": "YES",
+   "GCC_WARN_UNDECLARED_SELECTOR": "YES",
+   "GCC_WARN_UNINITIALIZED_AUTOS": "YES",
+   "GCC_WARN_UNUSED_FUNCTION": "YES",
+   "GCC_WARN_UNUSED_VARIABLE": "YES",
+   "INSTALL_PATH": "/usr/bin",
+   "SDKROOT": "macosx.internal",
+   "SUPPORTED_PLATFORMS": "macosx iphoneos iphonesimulator",
+   "VERSIONING_SYSTEM": "apple-generic",
+   "VERSION_INFO_PREFIX": "__",
+   "WARNING_CFLAGS": [
+    "-Werror=format-nonliteral",
+    "-Werror=format"
+   ]
+  }
+ }
+}

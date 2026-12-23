@@ -1,0 +1,100 @@
+{
+ "asa": {
+  "type": "com.apple.product-type.tool",
+  "product": "asa",
+  "src": [
+   "Source/asa/asa.c"
+  ],
+  "settings": {
+   "INSTALL_PATH": "$(DT_TOOLCHAIN_DIR)/usr/bin",
+   "PRODUCT_NAME": "asa"
+  },
+  "libs": [],
+  "deps": []
+ },
+ "ctags": {
+  "type": "com.apple.product-type.tool",
+  "product": "ctags",
+  "src": [
+   "Source/ctags/C.c",
+   "Source/ctags/ctags.c",
+   "Source/ctags/fortran.c",
+   "Source/ctags/lisp.c",
+   "Source/ctags/print.c",
+   "Source/ctags/tree.c",
+   "Source/ctags/yacc.c"
+  ],
+  "settings": {
+   "INSTALL_PATH": "$(DT_TOOLCHAIN_DIR)/usr/bin",
+   "PRODUCT_NAME": "ctags"
+  },
+  "libs": [],
+  "deps": []
+ },
+ "indent": {
+  "type": "com.apple.product-type.tool",
+  "product": "indent",
+  "src": [
+   "Source/indent/args.c",
+   "Source/indent/indent.c",
+   "Source/indent/io.c",
+   "Source/indent/lexi.c",
+   "Source/indent/parse.c",
+   "Source/indent/pr_comment.c"
+  ],
+  "settings": {
+   "INSTALL_PATH": "$(DT_TOOLCHAIN_DIR)/usr/bin",
+   "PRODUCT_NAME": "indent"
+  },
+  "libs": [],
+  "deps": []
+ },
+ "rpcgen": {
+  "type": "com.apple.product-type.tool",
+  "product": "rpcgen",
+  "src": [
+   "Source/rpcgen/rpc_clntout.c",
+   "Source/rpcgen/rpc_cout.c",
+   "Source/rpcgen/rpc_hout.c",
+   "Source/rpcgen/rpc_main.c",
+   "Source/rpcgen/rpc_parse.c",
+   "Source/rpcgen/rpc_sample.c",
+   "Source/rpcgen/rpc_scan.c",
+   "Source/rpcgen/rpc_svcout.c",
+   "Source/rpcgen/rpc_tblout.c",
+   "Source/rpcgen/rpc_util.c"
+  ],
+  "settings": {
+   "INSTALL_PATH": "$(DT_TOOLCHAIN_DIR)/usr/bin",
+   "PRODUCT_NAME": "rpcgen"
+  },
+  "libs": [],
+  "deps": []
+ },
+ "unifdef": {
+  "type": "com.apple.product-type.tool",
+  "product": "unifdef",
+  "src": [
+   "Source/unifdef/unifdef.c"
+  ],
+  "settings": {
+   "INSTALL_PATH": "$(DT_TOOLCHAIN_DIR)/usr/bin",
+   "PRODUCT_NAME": "unifdef"
+  },
+  "libs": [],
+  "deps": []
+ },
+ "__project__": {
+  "settings": {
+   "COPY_PHASE_STRIP": "YES",
+   "CURRENT_PROJECT_VERSION": "$(RC_ProjectSourceVersion)",
+   "DEBUG_INFORMATION_FORMAT": "dwarf-with-dsym",
+   "GCC_ENABLE_FIX_AND_CONTINUE": "NO",
+   "INSTALL_MODE_FLAG": "ugo-w,a+rX",
+   "PREBINDING": "NO",
+   "USE_HEADERMAP": "NO",
+   "VERSIONING_SYSTEM": "apple-generic",
+   "ZERO_LINK": "NO"
+  }
+ }
+}

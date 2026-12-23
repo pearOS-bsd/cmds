@@ -1,0 +1,19 @@
+{
+ "ipcs": {
+  "private": true
+ },
+ "mtree": {
+  "private": true
+ },
+ "gzip": {
+  "cflags": [
+   "-U__FBSDID",
+   "-D__FBSDID(x)="
+  ]
+ },
+ "install": {
+  "libs": [
+   "-lmd"
+  ]
+ }
+}

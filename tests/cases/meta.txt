@@ -1,0 +1,51 @@
+# extended attributes, ACLs and BSD file flags
+xattr -w user.pear green words.txt; xattr -l words.txt; xattr -p user.pear words.txt
+xattr -w user.pear green words.txt; xattr words.txt; xattr -d user.pear words.txt; xattr words.txt
+xattr -px user.none words.txt
+xattr -wx com.apple.FinderInfo 0000000000000000000400000000000000000000000000000000000000000000 words.txt; xattr -lx words.txt
+xattr -w user.pear green words.txt; ls -l words.txt | cut -c1-11; ls -l@ words.txt
+xattr -w user.pear green words.txt; cp -p words.txt copy.txt; xattr -l copy.txt
+xattr -w user.pear green words.txt; cp -X words.txt copy.txt; xattr -l copy.txt
+xattr -w user.pear green words.txt; mv words.txt moved.txt; xattr -l moved.txt
+chflags hidden words.txt; ls -lO words.txt
+chflags uchg words.txt; rm -f words.txt; ls -lO words.txt; chflags nouchg words.txt; rm words.txt
+chflags uappnd nums.txt; ls -lO nums.txt; chflags nouappnd nums.txt
+chflags nodump a; ls -ldO a
+chflags -R hidden a; ls -lOR a
+chflags bogus words.txt
+chmod +a "everyone deny write" words.txt; ls -le words.txt
+chmod +a "everyone deny delete" words.txt; chmod -a# 0 words.txt; ls -le words.txt
+chmod +a "root allow read,write" words.txt; chmod +a "everyone deny execute" words.txt; ls -le words.txt; chmod -N words.txt; ls -le words.txt
+chmod +a "everyone allow read" words.txt; cp -p words.txt acl.txt; ls -le acl.txt
+chmod -h 700 link; ls -l link
+chmod u+x,g-r words.txt; ls -l words.txt
+chmod -R a+rX a; ls -lR a
+stat -f "%Sp %z %N %Sf %Xf" words.txt
+stat -f "%HT %N%SY" link dangling
+stat -s words.txt | tr ' ' '\n' | grep -v time | grep -v ino | grep -v dev
+ls -laF
+ls -lan a b
+ls -l link dangling
+ls -1RtS a
+ls -lh big.txt bin.dat
+ls -i hard.txt | wc -w
+du -s a | cut -f2
+du -A a
+touch -t 202001020304.05 new.txt; ls -lT new.txt
+ln -s words.txt l2; ls -l l2; readlink l2
+mkdir -p x/y/z; mkdir -m 700 p; ls -ld x/y/z p
+cp -R a c; ls -lR c
+cp -c words.txt clone.txt; cmp words.txt clone.txt
+rm -rf a; ls
+mkfifo f; ls -l f
+pax -w -f arc.pax a; pax -f arc.pax
+mkdir out; pax -rw -pe a out; ls -lR out
+dd if=nums.txt bs=4 count=2 2>/dev/null
+df -P . | head -1
+compress -c big.txt | uncompress -c | cksum
+cksum words.txt nums.txt
+find . -name '*.txt' -newer empty.txt
+find . -type l -ls | cut -c 30-
+find . -flags hidden
+chflags hidden words.txt; find . -flags +hidden
+xattr -w user.pear v words.txt; find . -xattr

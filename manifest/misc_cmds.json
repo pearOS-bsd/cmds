@@ -1,0 +1,173 @@
+{
+ "cal": {
+  "type": "com.apple.product-type.tool",
+  "product": "ncal",
+  "src": [
+   "Source/ncal/calendar.c",
+   "Source/ncal/easter.c",
+   "Source/ncal/ncal.c"
+  ],
+  "settings": {
+   "ALWAYS_SEARCH_USER_PATHS": "NO",
+   "COPY_PHASE_STRIP": "YES",
+   "DEBUG_INFORMATION_FORMAT": "dwarf-with-dsym",
+   "GCC_ENABLE_FIX_AND_CONTINUE": "NO",
+   "GCC_MODEL_TUNING": "G5",
+   "INSTALL_PATH": "/usr/bin",
+   "OTHER_CFLAGS": "-D__FBSDID=__RCSID",
+   "PREBINDING": "NO",
+   "PRODUCT_NAME": "cal",
+   "STRIP_INSTALLED_PRODUCT": "YES",
+   "ZERO_LINK": "NO"
+  },
+  "libs": [
+   "Frameworks/usr/lib/libncurses.dylib"
+  ],
+  "deps": []
+ },
+ "leave": {
+  "type": "com.apple.product-type.tool",
+  "product": "leave",
+  "src": [
+   "Source/leave/leave.c"
+  ],
+  "settings": {
+   "ALWAYS_SEARCH_USER_PATHS": "NO",
+   "COPY_PHASE_STRIP": "YES",
+   "DEAD_CODE_STRIPPING": "YES",
+   "DEBUG_INFORMATION_FORMAT": "dwarf-with-dsym",
+   "GCC_ENABLE_FIX_AND_CONTINUE": "NO",
+   "GCC_MODEL_TUNING": "G5",
+   "INSTALL_PATH": "/usr/bin",
+   "PREBINDING": "NO",
+   "PRODUCT_NAME": "leave",
+   "VERSIONING_SYSTEM": "apple-generic",
+   "VERSION_INFO_PREFIX": "__",
+   "ZERO_LINK": "NO"
+  },
+  "libs": [],
+  "deps": []
+ },
+ "tsort": {
+  "type": "com.apple.product-type.tool",
+  "product": "tsort",
+  "src": [
+   "Source/tsort/tsort.c"
+  ],
+  "settings": {
+   "ALWAYS_SEARCH_USER_PATHS": "NO",
+   "COPY_PHASE_STRIP": "YES",
+   "DEBUG_INFORMATION_FORMAT": "dwarf-with-dsym",
+   "GCC_ENABLE_FIX_AND_CONTINUE": "NO",
+   "GCC_MODEL_TUNING": "G5",
+   "INSTALL_PATH": "/usr/bin",
+   "PREBINDING": "NO",
+   "PRODUCT_NAME": "tsort",
+   "ZERO_LINK": "NO"
+  },
+  "libs": [],
+  "deps": []
+ },
+ "units": {
+  "type": "com.apple.product-type.tool",
+  "product": "units",
+  "src": [
+   "Source/units/units.c"
+  ],
+  "settings": {
+   "ALWAYS_SEARCH_USER_PATHS": "NO",
+   "COPY_PHASE_STRIP": "YES",
+   "DEBUG_INFORMATION_FORMAT": "dwarf-with-dsym",
+   "GCC_ENABLE_FIX_AND_CONTINUE": "NO",
+   "GCC_MODEL_TUNING": "G5",
+   "INSTALL_PATH": "/usr/bin",
+   "OTHER_CFLAGS": "",
+   "PREBINDING": "NO",
+   "PRODUCT_NAME": "units",
+   "ZERO_LINK": "NO"
+  },
+  "libs": [
+   "Frameworks/usr/lib/libedit.tbd"
+  ],
+  "deps": []
+ },
+ "ncal": {
+  "type": "com.apple.product-type.tool",
+  "product": "ncal",
+  "src": [
+   "Source/ncal/calendar.c",
+   "Source/ncal/easter.c",
+   "Source/ncal/ncal.c"
+  ],
+  "settings": {
+   "ALWAYS_SEARCH_USER_PATHS": "NO",
+   "COPY_PHASE_STRIP": "YES",
+   "DEBUG_INFORMATION_FORMAT": "dwarf-with-dsym",
+   "GCC_ENABLE_FIX_AND_CONTINUE": "NO",
+   "GCC_MODEL_TUNING": "G5",
+   "INSTALL_PATH": "/usr/bin",
+   "OTHER_CFLAGS": "-D__FBSDID=__RCSID",
+   "PREBINDING": "NO",
+   "PRODUCT_NAME": "ncal",
+   "STRIP_INSTALLED_PRODUCT": "YES",
+   "ZERO_LINK": "NO"
+  },
+  "libs": [
+   "Frameworks/usr/lib/libncurses.dylib"
+  ],
+  "deps": []
+ },
+ "calendar": {
+  "type": "com.apple.product-type.tool",
+  "product": "calendar",
+  "src": [
+   "Source/calendar/calendar.c",
+   "Source/calendar/locale.c",
+   "Source/calendar/parsedata.c",
+   "Source/calendar/day.c",
+   "Source/calendar/io.c",
+   "Source/calendar/sunpos.c",
+   "Source/calendar/events.c",
+   "Source/calendar/pom.c",
+   "Source/calendar/dates.c",
+   "Source/calendar/ostern.c",
+   "Source/calendar/paskha.c"
+  ],
+  "settings": {
+   "ALWAYS_SEARCH_USER_PATHS": "NO",
+   "COPY_PHASE_STRIP": "YES",
+   "DEBUG_INFORMATION_FORMAT": "dwarf-with-dsym",
+   "GCC_ENABLE_FIX_AND_CONTINUE": "NO",
+   "GCC_MODEL_TUNING": "G5",
+   "GCC_PREPROCESSOR_DEFINITIONS": "__FBSDID=__RCSID",
+   "INSTALL_PATH": "/usr/bin",
+   "PREBINDING": "NO",
+   "PRODUCT_NAME": "calendar",
+   "SDKROOT": "macosx.internal",
+   "STRIP_INSTALLED_PRODUCT": "YES",
+   "ZERO_LINK": "NO"
+  },
+  "libs": [],
+  "deps": []
+ },
+ "__project__": {
+  "settings": {
+   "ALWAYS_SEARCH_USER_PATHS": "NO",
+   "COPY_PHASE_STRIP": "YES",
+   "CURRENT_PROJECT_VERSION": "$(RC_ProjectSourceVersion)",
+   "DEAD_CODE_STRIPPING": "YES",
+   "DEBUG_INFORMATION_FORMAT": "dwarf-with-dsym",
+   "GCC_TREAT_IMPLICIT_FUNCTION_DECLARATIONS_AS_ERRORS": "YES",
+   "GENERATE_MASTER_OBJECT_FILE": "NO",
+   "INSTALL_MODE_FLAG": "gou-w,a+rX",
+   "INSTALL_PATH": "/usr/bin",
+   "PREBINDING": "NO",
+   "USE_HEADERMAP": "NO",
+   "VERSIONING_SYSTEM": "apple-generic",
+   "VERSION_INFO_BUILDER": "$(USER)",
+   "VERSION_INFO_FILE": "$(PRODUCT_NAME)_vers.c",
+   "VERSION_INFO_PREFIX": "__",
+   "ZERO_LINK": "NO"
+  }
+ }
+}
