@@ -1,0 +1,79 @@
+#!/usr/bin/env python3
+"""Lay the built tools out at the Mac's paths.
+
+  stage.py --out out --root out/root [--layout manifest/layout.tsv]
+
+Every OUT/<repo>/<product> goes where macOS has a command of that name (mode,
+hard links and symbolic links as the Mac has them).  Writes ROOT.list (path,
+repository, mode, owner, group): the installer of the image reads it.
+A built tool macOS does not install is left out and reported. BSD-2-Clause."""
+import argparse, glob, os, shutil
+ap = argparse.ArgumentParser()
+ap.add_argument('--out', default='out'); ap.add_argument('--root', default='out/root')
+ap.add_argument('--layout', default=os.path.join(os.path.dirname(__file__), '..', 'manifest', 'layout.tsv'))
+a = ap.parse_args()
+# file name our build gives -> name on the Mac, where they differ
+ALIAS = {'locate.bigram': 'bigram', 'locate.code': 'code'}
+built = {}
+for f in sorted(glob.glob(os.path.join(a.out, '*', 'status.tsv'))):
+    repo = os.path.basename(os.path.dirname(f))
+    for ln in open(f):
+        t = ln.rstrip('\n').split('\t')
+        if len(t) > 2 and t[1] == 'OK':
+            built.setdefault(t[2], (repo, os.path.join(a.out, repo, t[2]), t[0]))
+# commands that are shell scripts in the sources (shar, lorder, pagesize, zgrep ...)
+up = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'upstream')
+SKIP_SCRIPTS = {'dirs_cleaner', 'fuser'}	# a unit test; a Perl script (no Perl of Apple's here)
+for f in glob.glob(os.path.join(up, '*', '*', '*.sh')):
+    b = os.path.basename(f)[:-3]
+    if b not in SKIP_SCRIPTS and b not in built: built[b] = (os.path.relpath(f, up).split(os.sep)[0], f, b)
+rows = [ln.rstrip('\n').split('\t') for ln in open(a.layout)]
+byname = {}
+for r in rows: byname.setdefault(os.path.basename(r[0]), []).append(r)
+# the file that each path ends up being: follow hard links and links inside the layout
+bypath = {r[0]: r for r in rows}
+def real(r, n=0):
+    k = r[3]
+    if k == 'file' or n > 5: return r
+    t = k.split(':', 1)[1]
+    t = os.path.normpath(os.path.join(os.path.dirname(r[0]), t))
+    return real(bypath[t], n + 1) if t in bypath else r
+shutil.rmtree(a.root, ignore_errors=True)
+placed = {}; used = set(); listing = []
+# the names that are one file on the Mac (egrep, fgrep and grep; base64 and bintrans; [ and test): one built name serves them all
+group = {}
+for r in rows: group.setdefault(real(r)[0], []).append(os.path.basename(r[0]))
+for r in rows:
+    path, mode, own, kind = r
+    main = real(r)
+    name = None
+    for cand in [os.path.basename(path), os.path.basename(main[0])] + group[main[0]]:
+        for p in built:
+            if p == cand or ALIAS.get(p) == cand: name = name or p
+    if not name: continue
+    repo, src, target = built[name]
+    dst = a.root + path
+    os.makedirs(os.path.dirname(dst), exist_ok=True)
+    used.add(name)
+    if kind.startswith('link:'):
+        os.symlink(kind[5:], dst)
+    elif name in placed:
+        os.link(placed[name], dst)
+    else:
+        shutil.copyfile(src, dst); os.chmod(dst, 0o755); placed[name] = dst
+    u, g = own.split(':')
+    listing.append('%s\t%s\t%s\t%s\t%s\t%s' % (path, repo, mode, u, g, kind if kind.startswith('link:') else 'file'))
+# zsh is a tree (modules, functions), built by build-zsh.sh
+z = os.path.join(a.out, 'zsh', 'root')
+if os.path.isdir(z):
+    for dp, dn, fn in os.walk(z):
+        for f in sorted(fn):
+            src = os.path.join(dp, f); path = src[len(z):]; dst = a.root + path
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
+            if os.path.islink(src): os.symlink(os.readlink(src), dst); kind = 'link:' + os.readlink(src)
+            else: shutil.copyfile(src, dst); os.chmod(dst, os.stat(src).st_mode & 0o777); kind = 'file'
+            listing.append('%s\t%s\t%o\t%s\t%s\t%s' % (path, 'zsh', os.lstat(src).st_mode & 0o777, 'root', 'wheel', kind))
+    used.add('zsh')
+open(a.root + '.list', 'w').write('\n'.join(listing) + '\n')
+left = sorted(set(built) - used)
+print('staged %d paths of %d tools; not installed by macOS: %s' % (len(listing), len(used), ' '.join(left)))
