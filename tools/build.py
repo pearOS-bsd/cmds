@@ -67,16 +67,18 @@ _hdirs = None
 def header_dirs():
     # every directory of the project that holds a header (Apple's Xcode projects use per-target search paths)
     global _hdirs
+    # built completely before it is published: the targets are built by several threads
     if _hdirs is None:
-        _hdirs = []
+        h = []
         for dp, dn, fn in os.walk(src):
             dn[:] = [d for d in dn if d not in ('tests', 'test', '.git')]
-            if any(f.endswith('.h') for f in fn): _hdirs.append(dp)
-        _hdirs.sort()
+            if any(f.endswith('.h') for f in fn): h.append(dp)
+        _hdirs = sorted(h)
     return _hdirs
 
 VERSIONS = {'shell_cmds': '329', 'file_cmds': '479', 'system_cmds': '1042.120.1', 'text_cmds': '199',
-            'network_cmds': '741.100.2', 'adv_cmds': '237', 'diskdev_cmds': '757'}
+            'network_cmds': '741.100.2', 'adv_cmds': '237', 'diskdev_cmds': '757',
+            'basic_cmds': '70', 'misc_cmds': '45', 'developer_cmds': '89', 'bash': '144'}
 def xcconfig(path, seen=None):
     """Read an .xcconfig (with #include) into a dict of key -> string."""
     d = {}
@@ -103,7 +105,7 @@ def gen_sh(out):
     return g
 
 def build(name):
-    t = man[name]; ov = overrides.get(name, {})
+    t = man[name]; ov = dict(overrides.get('__all__', {})); ov.update(overrides.get(name, {}))
     st = {}
     st.update(proj); st.update(t.get('settings', {}))
     xc = xcconfig(os.path.join(src, t['xcconfig'])) if t.get('xcconfig') else {}
@@ -117,7 +119,20 @@ def build(name):
     inc = [x for x in clean(lst(st.get('HEADER_SEARCH_PATHS'))) if x]
     std = st.get('GCC_C_LANGUAGE_STANDARD', 'gnu99')
     if std == 'compiler-default': std = 'gnu11'
-    srcs = list(dict.fromkeys(t['src'])); srcs = ov.get('src', srcs)
+    srcs = list(t['src'])
+    # a static library of the same project (a dependency): its sources are compiled into the tool
+    deplibs = set()
+    for l in t.get('libs', []):
+        m = re.match(r'lib(.+)\.a$', os.path.basename(l))
+        if not m: continue
+        for k, v in man.items():
+            if k != '__project__' and v.get('type', '').endswith('library.static') and (m.group(1) in (k, v.get('product'), v.get('settings', {}).get('PRODUCT_NAME')) or 'lib' + m.group(1) == k):
+                srcs += v['src']; deplibs.add(l); break
+    ys = dict((os.path.basename(x)[:-2], x) for v in man.values() if isinstance(v, dict) for x in v.get('src', []) if x.endswith('.y'))
+    if not ys:
+        ys = dict((f[:-2], os.path.join(dp, f)) for dp, dn, fn in os.walk(src) for f in fn if f.endswith('.y'))
+    srcs = [ys.get(os.path.basename(x)[:-2], x) if x.startswith('Derived Files') and x.endswith('.c') else x for x in srcs]
+    srcs = list(dict.fromkeys(srcs)); srcs = ov.get('src', srcs)
     gen = None
     if any('/BUILT/' in x for x in srcs) and name == 'sh':
         try: gen = gen_sh(out)
@@ -130,22 +145,33 @@ def build(name):
     tmp = os.path.join(out, '.obj', name); os.makedirs(tmp, exist_ok=True)
     base = ['clang', '-arch', arch, '-isysroot', sdk, '-mmacosx-version-min=' + str(st.get('MACOSX_DEPLOYMENT_TARGET', '14.0')),
             '-O2', '-g0', '-w', '-std=' + std, '-I' + src, '-I' + os.path.join(src, name)]
+    # "private": xnu's own headers (upstream/xnu-headers) in front of the SDK's, which hide the PRIVATE parts
+    if ov.get('private'): base += ['-I' + os.path.join(root, 'upstream', 'xnu-headers'), '-DPRIVATE']
+    # the directories of the tool's own sources come first (calendar.h of ncal, not of calendar)
+    own = [os.path.dirname(p) for p in (resolve(x) for x in srcs) if p]
+    base += ['-I' + d for d in dict.fromkeys(own)]
     base += ['-I' + os.path.join(root, 'include')] + ['-I' + d for d in header_dirs() if d.startswith(os.path.join(src, name) + '/')]
     base += ['-I' + d for d in header_dirs() if not d.startswith(os.path.join(src, name) + '/')]
-    base += ['-D' + d for d in defs] + ['-D' + d for d in ov.get('defs', [])]
+    base += ['-D' + d.replace('\\"', '"').replace("\\'", "'") for d in defs] + ['-D' + d for d in ov.get('defs', [])]
+    base += ['-Wno-implicit-function-declaration']
     base += ['-I' + i for i in inc] + cf + ov.get('cflags', [])
     if gen: base += ['-I' + gen]
     objs = []; log = ''; usecxx = [False]
-    for s in srcs:
+    for s in sorted(srcs, key=lambda x: not x.endswith('.y')):
         p = s if os.path.isabs(s) else resolve(s)
         if not p: return name, 'FAIL', 'missing source ' + s
         if p.endswith('.y'):
             # parsers are generated once with byacc (public domain) into generated/<repo>/; no yacc/bison needed here
             b = os.path.basename(p)[:-2]
             g = os.path.join(root, 'generated', a.repo)
-            if not os.path.exists(os.path.join(g, b + '.c')): return name, 'FAIL', 'no generated parser for ' + b
-            shutil.copy(os.path.join(g, b + '.c'), tmp); shutil.copy(os.path.join(g, b + '.h'), os.path.join(tmp, 'y.tab.h'))
-            shutil.copy(os.path.join(g, b + '.h'), tmp)
+            if not os.path.exists(os.path.join(g, b + '.c')):
+                g = tmp
+                r = subprocess.run(['yacc', '-d', '-o', os.path.join(tmp, b + '.c'), p], cwd=tmp, capture_output=True, text=True)
+                if r.returncode: return name, 'FAIL', r.stderr[-800:]
+                if os.path.exists(os.path.join(tmp, b + '.h')): shutil.copy(os.path.join(tmp, b + '.h'), os.path.join(tmp, 'y.tab.h'))
+            else:
+                shutil.copy(os.path.join(g, b + '.c'), tmp); shutil.copy(os.path.join(g, b + '.h'), tmp)
+                shutil.copy(os.path.join(g, b + '.h'), os.path.join(tmp, 'y.tab.h'))
             p = os.path.join(tmp, b + '.c')
         if p.endswith('.l'):
             c = os.path.join(tmp, os.path.basename(p)[:-2] + '.c')
@@ -170,6 +196,7 @@ def build(name):
     if a.probe: return name, 'PROBE', log or 'ok'
     libs = []
     for l in t.get('libs', []):
+        if l in deplibs or os.path.basename(l).split('.')[0] in ov.get('droplibs', []): continue
         b = os.path.basename(l)
         m = re.match(r'lib(.+)\.(tbd|dylib|a)$', b)
         if m: libs.append('-l' + m.group(1))
@@ -189,5 +216,5 @@ with ThreadPoolExecutor(a.j) as ex:
     for n, s, m in ex.map(build, sorted(names)):
         print('%-5s %-18s %s' % (s, n, m.replace('\n', ' | ')[:300]), flush=True); res.append((n, s, m))
 with open(os.path.join(out, 'status.tsv'), 'w') as f:
-    for n, s, m in res: f.write('%s\t%s\t%s\n' % (n, s, m.replace('\n', ' ')[:500]))
+    for n, s, m in res: f.write('%s\t%s\t%s\n' % (n, s, m.replace('\n', ' ')[:3000]))
 ok = sum(1 for r in res if r[1] == 'OK'); print('built %d of %d' % (ok, len(res)))

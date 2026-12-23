@@ -1,0 +1,10 @@
+{
+ "jq": {
+  "skip": "left out: GPL build files (see PROVENANCE.md)"
+ },
+ "md5": {
+  "libs": [
+   "-lmd"
+  ]
+ }
+}

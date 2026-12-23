@@ -1,0 +1,38 @@
+{
+ "arp": {
+  "private": true
+ },
+ "dnctl": {
+  "private": true
+ },
+ "ifconfig": {
+  "private": true
+ },
+ "kdumpd": {
+  "private": true
+ },
+ "ndp": {
+  "private": true
+ },
+ "netstat": {
+  "private": true
+ },
+ "ping": {
+  "private": true
+ },
+ "ping6": {
+  "private": true
+ },
+ "rarpd": {
+  "private": true
+ },
+ "route": {
+  "private": true
+ },
+ "traceroute": {
+  "private": true
+ },
+ "traceroute6": {
+  "private": true
+ }
+}
