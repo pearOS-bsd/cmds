@@ -13,3 +13,13 @@ char *SHA1File(const char *, char *);
 char *SHA1Data(const void *, unsigned int, char *);
 __END_DECLS
 #endif
+/* the names libmd exports for SHA-1 */
+typedef CC_SHA1_CTX SHA_CTX;
+__BEGIN_DECLS
+void SHA1_Init(SHA1_CTX *);
+void SHA1_Update(SHA1_CTX *, const void *, size_t);
+void SHA1_Final(unsigned char *, SHA1_CTX *);
+char *SHA1_End(SHA1_CTX *, char *);
+char *SHA1_Data(const void *, unsigned int, char *);
+char *SHA1_File(const char *, char *);
+__END_DECLS
