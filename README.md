@@ -1,35 +1,28 @@
 # cmds
 
-Apple's open-source terminal tools, built as Mach-O for pearOS from the real
-Apple sources, with a harness that runs the same command line against Apple's
-tool and against ours and diffs exit status, stdout, stderr and the file tree
-afterwards.
+Apple's open source terminal tools, built as Mach-O for pearOS from Apple's own sources, laid out at the paths macOS has them, and compared with the
+Mac's tools: the same command line runs against Apple's and against ours and exit status, stdout, stderr and the file tree afterwards are diffed.
 
-Projects (all in `upstream/`, pristine, see `PROVENANCE.md`): `shell_cmds`,
-`file_cmds`, `system_cmds`, `text_cmds`, `network_cmds`, `adv_cmds`, `diskdev_cmds`.
+Projects in `upstream/` (unmodified, see `PROVENANCE.md`): `shell_cmds`, `file_cmds`, `text_cmds`, `system_cmds`, `adv_cmds`, `network_cmds`,
+`diskdev_cmds`, `basic_cmds`, `misc_cmds`, `developer_cmds`, `bash` (3.2, GPL), `zsh` (5.9), and `xnu-headers` (private headers the tools include).
 
-## Layout
-- `manifest/<repo>.json`: targets, sources, defines, libs, read from Apple's Xcode projects (`tools/gen-manifest.py`, needs `pip install pbxproj`).
-- `tools/build.py <repo>`: builds every tool with clang, no Xcode (reads xcconfig, resolves sources, header directories of the project).
-- `include/`: headers Apple's SDK does not ship (private/xnu/libutil/libxo/xz/libinfo, with provenance below), and four tiny own declaration headers (`md5.h`, `sha.h`: the libmd API that libSystem exports).
-- `generated/`: yacc output made once with byacc (public domain) from Apple's grammars (`tools/gen-parsers.sh`).
-- `tests/difftest.py` + `tests/cases/*.txt`: the diff harness and its cases.
+## Build (on macOS with the Command Line Tools; no Xcode)
+    for r in shell_cmds file_cmds text_cmds system_cmds adv_cmds network_cmds diskdev_cmds basic_cmds misc_cmds developer_cmds bash; do
+        python3 tools/build.py $r --out out
+    done
+    sh tools/build-zsh.sh out
+    python3 tools/stage.py                 # out/root (the Mac's paths) and out/root.list
+    cp upstream/bash/bash-3.2/COPYING out/COPYING.bash
 
-## Use
-    python3 tools/build.py file_cmds --out out
-    python3 tests/difftest.py --ours out/file_cmds tests/cases/file_cmds.txt
+The image takes that tree: `APPLE_CMDS=/path/to/out sh build.sh` in `pearOS-bsd/iso`. CI publishes it as the `apple-cmds` artifact.
 
-The harness puts our directory first in `PATH` (nothing under `/System` or `/bin` is touched), so
-the same unmodified command line resolves to ours; the report lists, per tool, which file it resolved to.
-`/bin/sh` on macOS is bash, whose builtins (`echo printf test [ pwd kill true false`) hide `/bin/*`;
-both sides run these through `env`.
+## Compare
+    sudo python3 tests/difftest.py --ours out/root/bin,out/root/usr/bin,out/root/sbin,out/root/usr/sbin tests/cases/*.txt      # on macOS
+    sudo python3 tests/difftest.py --ours ... --record golden.json tests/cases/*.txt                                          # on macOS
+    sh tests/pearos-replay.sh DIR          # on pearOS, DIR with out/root, golden.json and tests/
+`tests/show.py report.json` prints the differences. `tests/known-diffs.txt` lists the cases CI accepts, `tests/built.txt` the tools that must build.
 
-## Status (macOS 26.7.2 x86_64 VM, Apple clang 21)
-Built from Apple source: shell_cmds 48/52 targets, file_cmds 24/31, system_cmds 31/53, text_cmds 34/36, adv_cmds 10/27 (17 of the failing ones are test helpers or need generated sources), diskdev_cmds 14/22, network_cmds 2/14.
-Diffed against Apple's: 772 cases over about 80 tools, 0 differences (shell 139, file 288, text 345).
-Not built yet and why (each is a missing private header or private library, not a source problem):
-`sh` (needs the mksyntax/mknodes generator step), `su`/`nohup`/`shutdown`/`reboot` (rootless.h, vproc_priv.h, kextmanager.h), `gzip`/`install`/`mtree`/`ipcs`, most of network_cmds (private xnu socket options), ps/pkill (persona and os/assumes dependencies), several system_cmds that use kernel-private headers.
-Nothing of this has run on pearOS itself yet: the binaries link against Apple's `libSystem` on the Mac; running them on FreeBSD+darwinator depends on libsystem/dyld.
+## Status
+Per command: `development/APPLE-CMDS.md` in `pearOS-bsd/docs`.
 
-## Include provenance
-`include/libutil.h`, `mntopts.h`: apple-oss-distributions/libutil (APSL 2.0). `include/membershipPriv.h`: apple-oss-distributions/Libinfo (APSL 2.0). `include/System/sys/*`, `include/sys/*`, `include/net*`, `include/System/i386/*`, `include/vm_statistics.h`: apple-oss-distributions/xnu (APSL 2.0). `include/os/assumes.h`, `stack_logging.h`, `libproc_private.h`, `msgcat.h`: from Libc, libmalloc and xnu-libsyscall copies in pearOS-bsd/libsystem (APSL 2.0). `include/libxo/xo.h`: Juniper/libxo (BSD-2-Clause). `include/lzma.h`, `include/lzma/`: tukaani-project/xz (0BSD). Pristine files; none edited.
+Own files are BSD-2-Clause; `upstream/` keeps its licences (APSL 2.0, BSD, zsh, and GPL for bash).
