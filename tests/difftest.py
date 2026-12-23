@@ -99,6 +99,21 @@ def run(line, root, path, work, stdin_file, timeout, shell='/bin/sh'):
            'state': state(fx).replace(fx, '@FIX@')}
     return res
 
+def canon(res, prefix):
+    """What depends on the file system or the machine, not on the command: directory sizes and block totals (APFS against UFS), times
+    of day of the run, the shell's own path, the directory our tools were staged in."""
+    out = dict(res)
+    for k in ('out', 'err'):
+        t = out[k]
+        if prefix: t = t.replace(prefix, '')
+        t = re.sub(r'(?m)^(\s*)\d+ (d[rwxsStT-]{9})', r'\1B \2', t)
+        t = re.sub(r'(?m)^((?:B )?\s*d[rwxsStT@+-]{9,10}\s+)\d+(\s+\S+\s+\S+(?:\s+-)?\s+)[0-9.]+[BKMG]?\b', r'\1N\2S', t)
+        t = re.sub(r'(?m)^total \d+$', 'total N', t)
+        t = re.sub(r'\b[A-Z][a-z]{2} [ 0-3]\d \d\d:\d\d(:\d\d \d{4})?(?= )', 'NOW', t)
+        t = re.sub(r'(?m)^(?:/bin/|/\S*/bin/)?(?:ba)?sh: ', 'sh: ', t)
+        out[k] = t
+    return out
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('cases', nargs='*'); ap.add_argument('--ours', required=True)
@@ -138,7 +153,8 @@ def main():
         else:
             if line not in gold: print('NOGOLD %s' % line); fails += 1; continue
             ro = run(line, root, ':'.join(ours), work, sf, a.timeout, a.shell)
-            rs = gold[line]
+            prefix = ours[0].rsplit('/bin', 1)[0]
+            rs = canon(gold[line], ''); ro = canon(ro, prefix)
         diffs = [k for k in ('rc', 'out', 'err', 'state') if rs[k] != ro[k]]
         status = 'PASS' if not diffs else 'FAIL'
         if diffs: fails += 1

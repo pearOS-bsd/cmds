@@ -14,6 +14,10 @@ ap.add_argument('--layout', default=os.path.join(os.path.dirname(__file__), '..'
 a = ap.parse_args()
 # file name our build gives -> name on the Mac, where they differ
 ALIAS = {'locate.bigram': 'bigram', 'locate.code': 'code'}
+# one program under several names (Apple's xcodescripts and Makefiles link or copy them; macOS has some as separate copies)
+VARIANTS = {'grep': 'egrep fgrep zegrep zfgrep bzgrep bzegrep bzfgrep', 'md5': 'md5sum sha1 sha1sum sha224 sha224sum sha256 sha256sum sha384 sha384sum sha512 sha512sum rmd160',
+            'gzip': 'gunzip zcat gzcat', 'compress': 'uncompress', 'chown': 'chgrp', 'test': '[', 'stat': 'readlink', 'rm': 'unlink', 'ln': 'link',
+            'cksum': 'sum', 'bintrans': 'base64 b64encode b64decode uuencode uudecode', 'id': 'groups whoami', 'pkill': 'pgrep', 'who': '', 'hexdump': 'od'}
 built = {}
 for f in sorted(glob.glob(os.path.join(a.out, '*', 'status.tsv'))):
     repo = os.path.basename(os.path.dirname(f))
@@ -26,7 +30,7 @@ up = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'upstream')
 SKIP_SCRIPTS = {'dirs_cleaner', 'fuser'}	# a unit test; a Perl script (no Perl of Apple's here)
 for f in glob.glob(os.path.join(up, '*', '*', '*.sh')):
     b = os.path.basename(f)[:-3]
-    if b not in SKIP_SCRIPTS and b not in built: built[b] = (os.path.relpath(f, up).split(os.sep)[0], f, b)
+    if b not in SKIP_SCRIPTS and b not in built and '/xcodescripts/' not in f and '/tests/' not in f: built[b] = (os.path.relpath(f, up).split(os.sep)[0], f, b)
 rows = [ln.rstrip('\n').split('\t') for ln in open(a.layout)]
 byname = {}
 for r in rows: byname.setdefault(os.path.basename(r[0]), []).append(r)
@@ -47,9 +51,14 @@ for r in rows:
     path, mode, own, kind = r
     main = real(r)
     name = None
-    for cand in [os.path.basename(path), os.path.basename(main[0])] + group[main[0]]:
+    # (the xcrun shims of /usr/bin are one inode too: a large group says nothing about what a name is)
+    shim = len(group[main[0]]) > 20
+    for cand in [os.path.basename(path)] + ([] if shim else [os.path.basename(main[0])] + group[main[0]]):
         for p in built:
             if p == cand or ALIAS.get(p) == cand: name = name or p
+    if not name:
+        for p, v in VARIANTS.items():
+            if p in built and os.path.basename(path) in v.split(): name = p
     if not name: continue
     repo, src, target = built[name]
     dst = a.root + path

@@ -1,0 +1,12 @@
+{
+ "bash": {
+  "cflags": [
+   "-I$ROOT/generated/bash",
+   "-I$ROOT/upstream/bash",
+   "-I$ROOT/upstream/bash/bash-3.2",
+   "-I$ROOT/upstream/bash/bash-3.2/lib",
+   "-I$ROOT/upstream/bash/bash-3.2/include"
+  ]
+ },
+ "__all__": {}
+}

@@ -1,0 +1,9 @@
+{
+ "leave": {
+  "cflags": [
+   "-include",
+   "sys/types.h",
+   "-D_DARWIN_C_SOURCE"
+  ]
+ }
+}

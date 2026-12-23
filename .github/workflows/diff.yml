@@ -1,21 +1,38 @@
 name: build and diff against Apple's tools
 on:
   push:
-    branches: [shell-tools]
-    paths: ['tools/**', 'tests/**', 'manifest/**', 'include/**', 'generated/**', 'upstream/**', '.github/workflows/diff.yml']
+  pull_request:
   workflow_dispatch:
 jobs:
   macos:
-    runs-on: macos-15-intel
+    runs-on: macos-26-intel
     steps:
       - uses: actions/checkout@v4
       - name: build
-        run: for r in shell_cmds file_cmds text_cmds; do python3 tools/build.py $r --out out -j 3 | tail -n 15; done
+        run: |
+          for r in shell_cmds file_cmds text_cmds system_cmds diskdev_cmds adv_cmds network_cmds basic_cmds misc_cmds developer_cmds bash; do
+            python3 tools/build.py $r --out out -j 3
+          done
+          sh tools/build-zsh.sh out
+      - name: everything that built before still builds
+        run: python3 tools/check-built.py out tests/built.txt
+      - name: lay out at the Mac's paths
+        run: |
+          python3 tools/stage.py
+          cp upstream/bash/bash-3.2/COPYING out/COPYING.bash
+          tar -czf apple-cmds.tar.gz -C out root root.list COPYING.bash
       - name: diff against the system tools
         run: |
-          for r in shell_cmds file_cmds text_cmds; do
-            python3 tests/difftest.py --ours out/$r --work "$RUNNER_TEMP/w" --report out/r_$r.json tests/cases/$r.txt | grep -v '^PASS' || true
-          done
+          R=$PWD/out/root
+          sudo python3 tests/difftest.py --ours $R/bin,$R/usr/bin,$R/sbin,$R/usr/sbin --work /private/tmp/dt --report report.json \
+            tests/cases/shell_cmds.txt tests/cases/file_cmds.txt tests/cases/text_cmds.txt tests/cases/meta.txt > run.log 2>&1 || true
+          grep -v '^PASS' run.log || true
+          python3 tools/check-diffs.py report.json tests/known-diffs.txt
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: reports, path: out/r_*.json }
+        with:
+          name: apple-cmds
+          path: |
+            apple-cmds.tar.gz
+            report.json
+            run.log

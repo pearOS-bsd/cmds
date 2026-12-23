@@ -121,13 +121,13 @@ def build(name):
     if std == 'compiler-default': std = 'gnu11'
     srcs = list(t['src'])
     # a static library of the same project (a dependency): its sources are compiled into the tool
-    deplibs = set()
+    deplibs = set(); inlib = {}
     for l in t.get('libs', []):
         m = re.match(r'lib(.+)\.a$', os.path.basename(l))
         if not m: continue
         for k, v in man.items():
             if k != '__project__' and v.get('type', '').endswith('library.static') and (m.group(1) in (k, v.get('product'), v.get('settings', {}).get('PRODUCT_NAME')) or 'lib' + m.group(1) == k):
-                srcs += v['src']; deplibs.add(l); break
+                srcs += v['src']; deplibs.add(l); inlib.update((x, k) for x in v['src']); break
     ys = dict((os.path.basename(x)[:-2], x) for v in man.values() if isinstance(v, dict) for x in v.get('src', []) if x.endswith('.y'))
     if not ys:
         ys = dict((f[:-2], os.path.join(dp, f)) for dp, dn, fn in os.walk(src) for f in fn if f.endswith('.y'))
@@ -149,14 +149,15 @@ def build(name):
     if ov.get('private'): base += ['-I' + os.path.join(root, 'upstream', 'xnu-headers'), '-DPRIVATE']
     # the directories of the tool's own sources come first (calendar.h of ncal, not of calendar)
     own = [os.path.dirname(p) for p in (resolve(x) for x in srcs) if p]
+    base += [c.replace('$ROOT', root) for c in ov.get('cflags', []) if c.startswith('-I')]	# search order: before the sources' own directories
     base += ['-I' + d for d in dict.fromkeys(own)]
     base += ['-I' + os.path.join(root, 'include')] + ['-I' + d for d in header_dirs() if d.startswith(os.path.join(src, name) + '/')]
     base += ['-I' + d for d in header_dirs() if not d.startswith(os.path.join(src, name) + '/')]
-    base += ['-D' + d.replace('\\"', '"').replace("\\'", "'") for d in defs] + ['-D' + d for d in ov.get('defs', [])]
+    base += ['-D' + re.sub(r"=\\?'(\".*\")\\?'$", r'=\1', d).replace('\\"', '"').replace("\\'", "'") for d in defs] + ['-D' + d for d in ov.get('defs', [])]
     base += ['-Wno-implicit-function-declaration']
-    base += ['-I' + i for i in inc] + cf + ov.get('cflags', [])
+    base += ['-I' + i for i in inc] + cf + [c.replace('$ROOT', root) for c in ov.get('cflags', [])]
     if gen: base += ['-I' + gen]
-    objs = []; log = ''; usecxx = [False]
+    libobjs = {}; objs = []; log = ''; usecxx = [False]
     for s in sorted(srcs, key=lambda x: not x.endswith('.y')):
         p = s if os.path.isabs(s) else resolve(s)
         if not p: return name, 'FAIL', 'missing source ' + s
@@ -192,7 +193,7 @@ def build(name):
             continue
         r = subprocess.run(cmd + ['-I' + tmp, '-c', p, '-o', o], capture_output=True, text=True)
         if r.returncode: return name, 'FAIL', (r.stderr or r.stdout)[-1500:]
-        objs.append(o)
+        (libobjs.setdefault(inlib[s], []) if s in inlib else objs).append(o)
     if a.probe: return name, 'PROBE', log or 'ok'
     libs = []
     for l in t.get('libs', []):
@@ -203,6 +204,12 @@ def build(name):
         elif b.endswith('.framework'): libs += ['-framework', b[:-10]]
     libs += ov.get('libs', [])
     exe = os.path.join(out, prod)
+    # a static library stays an archive: a symbol the tool defines itself (xmalloc of bash) wins over the library's
+    for k, oo in libobjs.items():
+        ar = os.path.join(tmp, 'lib%s.a' % re.sub(r'^lib', '', k))
+        if os.path.exists(ar): os.unlink(ar)
+        subprocess.run(['ar', 'rcs', ar] + oo, check=True, capture_output=True)
+        objs.append(ar)
     r = subprocess.run(['clang++' if usecxx[0] else 'clang', '-arch', arch, '-isysroot', sdk, '-mmacosx-version-min=' + str(st.get('MACOSX_DEPLOYMENT_TARGET', '14.0'))] + objs + lf + libs + ['-o', exe],
                        capture_output=True, text=True)
     if r.returncode: return name, 'FAIL', (r.stderr or r.stdout)[-1500:]
