@@ -70,7 +70,7 @@ def state(root):
             elif os.path.isfile(p):
                 try: h = hashlib.sha1(open(p, 'rb').read()).hexdigest()[:12]
                 except OSError: h = '?'
-            out.append('%s %o %d %s %s %s' % (rel, st.st_mode, st.st_size if os.path.isfile(p) else 0, h, (int(st.st_mtime) if st.st_mtime < 1.7e9 else 'NOW') if not os.path.isdir(p) else 0, st.st_nlink))
+            out.append('%s %o %d %s %s %s' % (rel, st.st_mode, st.st_size if os.path.isfile(p) else 0, h, (int(st.st_mtime) if st.st_mtime < 1.7e9 else 'NOW') if not os.path.isdir(p) else 0, st.st_nlink if not os.path.isdir(p) else 0))  # directory link counts are the file system's (APFS counts entries, UFS subdirectories)
     return '\n'.join(out)
 
 # /bin/sh on macOS is bash: echo printf test [ pwd kill true false are builtins there, so

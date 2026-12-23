@@ -210,7 +210,7 @@ def build(name):
 
 only = [x for x in a.only.split(',') if x]
 names = [n for n, t in man.items() if n != '__project__' and t.get('type') == 'com.apple.product-type.tool'
-         and not re.search(r'(^|_)tests?($|_)|_test', n) and (not only or n in only)]
+         and not (n != 'test' and re.search(r'(^|_)tests?($|_)|_test', n)) and (not only or n in only)]
 res = []
 with ThreadPoolExecutor(a.j) as ex:
     for n, s, m in ex.map(build, sorted(names)):

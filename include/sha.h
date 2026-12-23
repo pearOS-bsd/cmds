@@ -23,3 +23,7 @@ char *SHA1_End(SHA1_CTX *, char *);
 char *SHA1_Data(const void *, unsigned int, char *);
 char *SHA1_File(const char *, char *);
 __END_DECLS
+/* libSystem has no SHA1_Init on x86_64: CommonCrypto's functions are the ones */
+#define SHA1_Init CC_SHA1_Init
+#define SHA1_Update CC_SHA1_Update
+#define SHA1_Final CC_SHA1_Final

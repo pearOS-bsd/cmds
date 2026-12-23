@@ -15,3 +15,6 @@ char *MD5FileChunk(const char *, char *, off_t, off_t);
 char *MD5Data(const void *, unsigned int, char *);
 __END_DECLS
 #endif
+#define MD5Init CC_MD5_Init
+#define MD5Update CC_MD5_Update
+#define MD5Final CC_MD5_Final

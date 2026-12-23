@@ -14,3 +14,7 @@ char *SHA512_File(const char *, char *);
 char *SHA512_FileChunk(const char *, char *, off_t, off_t);
 __END_DECLS
 #endif
+/* x86_64 libSystem has no SHA512_Init: CommonCrypto's functions are the ones */
+#define SHA512_Init CC_SHA512_Init
+#define SHA512_Update CC_SHA512_Update
+#define SHA512_Final CC_SHA512_Final

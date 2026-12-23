@@ -14,3 +14,7 @@ char *SHA256_File(const char *, char *);
 char *SHA256_FileChunk(const char *, char *, off_t, off_t);
 __END_DECLS
 #endif
+/* x86_64 libSystem has no SHA256_Init: CommonCrypto's functions are the ones */
+#define SHA256_Init CC_SHA256_Init
+#define SHA256_Update CC_SHA256_Update
+#define SHA256_Final CC_SHA256_Final

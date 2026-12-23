@@ -14,3 +14,7 @@ char *SHA224_File(const char *, char *);
 char *SHA224_FileChunk(const char *, char *, off_t, off_t);
 __END_DECLS
 #endif
+/* x86_64 libSystem has no SHA224_Init: CommonCrypto's functions are the ones */
+#define SHA224_Init CC_SHA224_Init
+#define SHA224_Update CC_SHA224_Update
+#define SHA224_Final CC_SHA224_Final

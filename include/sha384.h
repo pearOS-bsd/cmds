@@ -14,3 +14,7 @@ char *SHA384_File(const char *, char *);
 char *SHA384_FileChunk(const char *, char *, off_t, off_t);
 __END_DECLS
 #endif
+/* x86_64 libSystem has no SHA384_Init: CommonCrypto's functions are the ones */
+#define SHA384_Init CC_SHA384_Init
+#define SHA384_Update CC_SHA384_Update
+#define SHA384_Final CC_SHA384_Final
