@@ -9,6 +9,11 @@ exit status, stdout, stderr and the state of the fixture tree afterwards.
   difftest.py --ours out/shell_cmds[,out/file_cmds] cases/shell_cmds.txt ...
   difftest.py --ours out/file_cmds --usage ls,cp,mv       (bad-option probe)
 
+Where Apple's tools do not exist (pearOS) the comparison goes through a file:
+  difftest.py --ours DIRS --record golden.json CASES...   on macOS, as root
+  difftest.py --ours DIRS --golden golden.json --shell DIR/sh CASES...
+--golden puts ONLY our directories in PATH, so nothing native can answer.
+
 Case file: one line per case; '#' comment; 'stdin:FILE | line' feeds a fixture
 file on stdin.  Runs on macOS (the reference).  BSD-2-Clause.
 """
@@ -74,7 +79,7 @@ BUILTIN = re.compile(r'(^|[;&|(]\s*|&&\s*|\|\|\s*)(echo|printf|test|\[|pwd|kill|
 def externalize(line):
     return BUILTIN.sub(lambda m: m.group(1) + 'env ' + m.group(2), line)
 
-def run(line, root, path, work, stdin_file, timeout):
+def run(line, root, path, work, stdin_file, timeout, shell='/bin/sh'):
     line = externalize(line)
     fx = os.path.join(work, 'fx')
     if os.path.exists(fx): subprocess.run(['/bin/rm', '-rf', fx])
@@ -82,7 +87,7 @@ def run(line, root, path, work, stdin_file, timeout):
     env = {'PATH': path, 'TZ': 'UTC', 'LC_ALL': 'C', 'HOME': fx, 'TERM': 'dumb', 'USER': os.environ.get('USER', 'u')}
     sin = open(os.path.join(fx, stdin_file), 'rb') if stdin_file else subprocess.DEVNULL
     try:
-        r = subprocess.run(['/bin/sh', '-c', line], cwd=fx, env=env, stdin=sin, capture_output=True, timeout=timeout)
+        r = subprocess.run([shell, '-c', line], cwd=fx, env=env, stdin=sin, capture_output=True, timeout=timeout)
         rc, so, se = r.returncode, r.stdout, r.stderr
     except subprocess.TimeoutExpired as e:
         rc, so, se = 'TIMEOUT', e.stdout or b'', e.stderr or b''
@@ -99,7 +104,11 @@ def main():
     ap.add_argument('cases', nargs='*'); ap.add_argument('--ours', required=True)
     ap.add_argument('--usage', default=''); ap.add_argument('--work', default='')
     ap.add_argument('--timeout', type=int, default=10); ap.add_argument('--report', default='')
+    ap.add_argument('--record', default=''); ap.add_argument('--golden', default='')
+    ap.add_argument('--shell', default='/bin/sh')
     a = ap.parse_args()
+    gold = {r['case']: r for r in json.load(open(a.golden))} if a.golden else None
+    recorded = []
     work = a.work or tempfile.mkdtemp(prefix='difftest.')
     os.makedirs(work, exist_ok=True)
     root = os.path.join(work, 'tree'); shutil.rmtree(root, ignore_errors=True); fixture(root)
@@ -120,14 +129,29 @@ def main():
         cases.append(('usage', '%s -@ </dev/null' % t, None))
     fails = 0; rep = []
     for src, line, sf in cases:
-        ro = run(line, root, ourp, work, sf, a.timeout)
-        rs = run(line, root, sysp, work, sf, a.timeout)
+        if a.record:
+            rs = run(line, root, sysp, work, sf, a.timeout)
+            recorded.append(dict(rs, case=line)); continue
+        if gold is None:
+            ro = run(line, root, ourp, work, sf, a.timeout, a.shell)
+            rs = run(line, root, sysp, work, sf, a.timeout)
+        else:
+            if line not in gold: print('NOGOLD %s' % line); fails += 1; continue
+            ro = run(line, root, ':'.join(ours), work, sf, a.timeout, a.shell)
+            rs = gold[line]
         diffs = [k for k in ('rc', 'out', 'err', 'state') if rs[k] != ro[k]]
         status = 'PASS' if not diffs else 'FAIL'
         if diffs: fails += 1
         print('%s [%s] %s%s' % (status, src, line, '' if not diffs else '  <- ' + ','.join(diffs)), flush=True)
         rep.append({'case': line, 'src': src, 'status': status, 'diff': diffs,
                     'apple': rs if diffs else None, 'ours': ro if diffs else None})
+    if a.record:
+        json.dump(recorded, open(a.record, 'w'), indent=0)
+        print('recorded %d cases' % len(recorded)); return
+    if gold is not None:
+        print('SUMMARY cases=%d fail=%d' % (len(cases), fails))
+        if a.report: json.dump({'cases': rep}, open(a.report, 'w'), indent=1)
+        sys.exit(1 if fails else 0)
     # prove the override: which file does each first word resolve to under our PATH
     seen = {}
     for src, line, sf in cases:
