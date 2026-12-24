@@ -4,10 +4,11 @@ Apple's open source terminal tools, built as Mach-O for pearOS from Apple's own 
 Mac's tools: the same command line runs against Apple's and against ours and exit status, stdout, stderr and the file tree afterwards are diffed.
 
 Projects in `upstream/` (unmodified, see `PROVENANCE.md`): `shell_cmds`, `file_cmds`, `text_cmds`, `system_cmds`, `adv_cmds`, `network_cmds`,
-`diskdev_cmds`, `basic_cmds`, `misc_cmds`, `developer_cmds`, `bash` (3.2, GPL), `zsh` (5.9), and `xnu-headers` (private headers the tools include).
+`diskdev_cmds`, `basic_cmds`, `misc_cmds`, `developer_cmds`, `patch_cmds` (diff, cmp, patch), `awk`, `less`, `libarchive` (tar, cpio), `bash` (3.2, GPL),
+`zsh` (5.9), and `xnu-headers` and `headers` (private headers the tools include).
 
 ## Build (on macOS with the Command Line Tools; no Xcode)
-    for r in shell_cmds file_cmds text_cmds system_cmds adv_cmds network_cmds diskdev_cmds basic_cmds misc_cmds developer_cmds bash; do
+    for r in shell_cmds file_cmds text_cmds system_cmds adv_cmds network_cmds diskdev_cmds basic_cmds misc_cmds developer_cmds bash patch_cmds awk less libarchive; do
         python3 tools/build.py $r --out out
     done
     sh tools/build-zsh.sh out

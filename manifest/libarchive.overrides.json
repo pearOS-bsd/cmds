@@ -1,0 +1,42 @@
+{
+ "bsdtar_test": {
+  "skip": "test"
+ },
+ "libarchive_test": {
+  "skip": "test"
+ },
+ "bsdcpio_test": {
+  "skip": "test"
+ },
+ "entitlement_test": {
+  "skip": "test"
+ },
+ "tar": {
+  "product": "bsdtar",
+  "libs": [
+   "-larchive"
+  ],
+  "droplibs": [
+   "libarchive"
+  ],
+  "cflags": [
+   "-I$ROOT/upstream/libarchive/libarchive/libarchive",
+   "-I$ROOT/upstream/libarchive/libarchive/libarchive_fe",
+   "-I$ROOT/upstream/libarchive"
+  ]
+ },
+ "cpio": {
+  "product": "bsdcpio",
+  "libs": [
+   "-larchive"
+  ],
+  "droplibs": [
+   "libarchive"
+  ],
+  "cflags": [
+   "-I$ROOT/upstream/libarchive/libarchive/libarchive",
+   "-I$ROOT/upstream/libarchive/libarchive/libarchive_fe",
+   "-I$ROOT/upstream/libarchive"
+  ]
+ }
+}

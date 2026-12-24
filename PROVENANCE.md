@@ -20,6 +20,10 @@ No Apple binary, framework or artwork is in this repository.
 | `upstream/developer_cmds` | apple-oss-distributions/developer_cmds (developer_cmds-89) | `e8d73a4` | BSD per file | none |
 | `upstream/bash` | apple-oss-distributions/bash (bash-144): bash 3.2 as macOS ships it | `51bf3fc` | **GPL-2.0-or-later** (`bash-3.2/COPYING`) | none |
 | `upstream/zsh` | apple-oss-distributions/zsh (zsh-118): zsh 5.9 | `666e91a` | zsh licence (MIT-like, `zsh/LICENCE`); a few completion functions are GPL-marked | none |
+| `upstream/patch_cmds` | apple-oss-distributions/patch_cmds (patch_cmds-75) | `3806430` | BSD per file | `diffstat/` (autoconf scripts), `tests/` |
+| `upstream/awk` | apple-oss-distributions/awk (awk-40): the One True Awk | `a958d4f` | Lucent (MIT-like, `src/LICENSE`) | `src/testdir/`, the generated `awkgram.tab.[ch]` |
+| `upstream/less` | apple-oss-distributions/less (less-50) | `7e433f3` | less licence (BSD-like, `less/LICENSE`) or GPL-3; taken under the less licence | none |
+| `upstream/libarchive` | apple-oss-distributions/libarchive (libarchive-167.120.3): `tar`, `cpio`, `libarchive_fe`, headers of `libarchive` (the library itself is the Mac's) | `5649597` | BSD per file | tests, autoconf and CMake build files |
 | `upstream/xnu-headers` | apple-oss-distributions/xnu (xnu-12377.121.6): the headers with the PRIVATE parts that the SDK strips | `ac9718f` | APSL 2.0 | only the headers the tools include |
 
 `file_cmds/gzip/gzip.c` says "GPL free gzip using zlib": it is the BSD gzip, not GNU.
@@ -32,3 +36,19 @@ Our own files (BSD-2-Clause): `tools/`, `tests/`, `manifest/`, `include/`, `over
 
 ## bash (GPL)
 The bash binary built from `upstream/bash` is under the GPL (owner's decision: GPL components may be used; unmodified in `upstream/`, built as a separate program that nothing else links). Its licence text ships with the source (`upstream/bash/bash-3.2/COPYING`) and must go to the image at `/usr/share/doc/pearos/bash/COPYING`, with a pointer to this repository.
+
+## Headers from Apple's open projects (`upstream/headers`)
+Unmodified files the tools include and the public SDK does not have. Licence headers are in each file.
+
+| folder | origin | licence |
+|---|---|---|
+| `launchd/` | apple-oss-distributions/launchd `liblaunch/` | Apache 2.0 |
+| `xnu/`, `skywalk/`, `kd/`, `Kernel/libkern/`, `System/sys/` | apple-oss-distributions/xnu | APSL 2.0 |
+| `IOKit/kext/` | apple-oss-distributions/IOKitUser `kext.subproj/` | APSL 2.0 |
+| `dyld/` | apple-oss-distributions/dyld | APSL 2.0 |
+| `os/` | apple-oss-distributions/Libc `libdarwin/h`, `os/` | Apache 2.0 / APSL 2.0 |
+| `System/uuid/` | apple-oss-distributions/Libc `uuid/` | APSL 2.0 |
+| `CommonCrypto/` | apple-oss-distributions/CommonCrypto `include/Private/` | APSL 2.0 |
+
+`include/` is ours (BSD-2-Clause): declarations of private interfaces, written from how the tools use them and, where a number matters, from macOS'
+own binaries (each file says which). `src/diskdev_cmds/fskit_support.m` is Apple's file, modified (see its first lines).

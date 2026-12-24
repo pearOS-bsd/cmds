@@ -1,6 +1,9 @@
 {
  "nohup": {
-  "private": true
+  "private": true,
+  "cflags": [
+   "-I$ROOT/upstream/headers/launchd"
+  ]
  },
  "su": {
   "private": true

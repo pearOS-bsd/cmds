@@ -13,7 +13,7 @@ ap.add_argument('--out', default='out'); ap.add_argument('--root', default='out/
 ap.add_argument('--layout', default=os.path.join(os.path.dirname(__file__), '..', 'manifest', 'layout.tsv'))
 a = ap.parse_args()
 # file name our build gives -> name on the Mac, where they differ
-ALIAS = {'locate.bigram': 'bigram', 'locate.code': 'code'}
+ALIAS = {'locate.bigram': 'bigram', 'locate.code': 'code', 'bsdcpio': 'cpio'}
 # one program under several names (Apple's xcodescripts and Makefiles link or copy them; macOS has some as separate copies)
 VARIANTS = {'grep': 'egrep fgrep zegrep zfgrep bzgrep bzegrep bzfgrep', 'md5': 'md5sum sha1 sha1sum sha224 sha224sum sha256 sha256sum sha384 sha384sum sha512 sha512sum rmd160',
             'gzip': 'gunzip zcat gzcat', 'compress': 'uncompress', 'chown': 'chgrp', 'test': '[', 'stat': 'readlink', 'rm': 'unlink', 'ln': 'link',

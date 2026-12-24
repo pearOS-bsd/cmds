@@ -1,6 +1,9 @@
 {
  "pkill": {
-  "private": true
+  "private": true,
+  "libs": [
+   "-lsysmon"
+  ]
  },
  "ps": {
   "private": true

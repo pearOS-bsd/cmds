@@ -2,3 +2,6 @@
 which sh
 which -a sh
 ipcs -a | head -1
+ipcs -M | head -2
+# pgrep asks sysmond, which serves only programs signed with Apple's entitlement
+pgrep -q nosuchprocessname; echo $?

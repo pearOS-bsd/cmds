@@ -1,0 +1,8 @@
+{
+ "libdiff_test": {
+  "skip": "test helper"
+ },
+ "diffstat": {
+  "skip": "not taken (autoconf files)"
+ }
+}

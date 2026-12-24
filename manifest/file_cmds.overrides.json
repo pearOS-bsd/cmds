@@ -1,9 +1,18 @@
 {
  "ipcs": {
-  "private": true
+  "private": true,
+  "defs": [
+   "user32_time_t=int32_t",
+   "user64_time_t=long long",
+   "user32_addr_t=uint32_t",
+   "user64_addr_t=uint64_t"
+  ]
  },
  "mtree": {
-  "private": true
+  "private": true,
+  "cflags": [
+   "-I$ROOT/upstream/headers"
+  ]
  },
  "gzip": {
   "cflags": [

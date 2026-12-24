@@ -9,30 +9,92 @@
   "private": true
  },
  "memory_pressure": {
-  "private": true
+  "private": true,
+  "cflags": [
+   "-I$ROOT/include/pear-dispatch"
+  ]
  },
  "nvram": {
   "private": true
  },
  "sc_usage": {
-  "private": true
+  "private": true,
+  "cflags": [
+   "-I$ROOT/upstream/headers/kd",
+   "-include",
+   "sys/kdebug_private.h",
+   "-Wno-int-conversion"
+  ]
  },
  "latency": {
-  "private": true
+  "private": true,
+  "cflags": [
+   "-I$ROOT/upstream/headers/kd",
+   "-include",
+   "sys/kdebug_private.h",
+   "-Wno-int-conversion"
+  ]
  },
  "stackshot": {
   "private": true
  },
  "taskpolicy": {
-  "private": true
+  "private": true,
+  "cflags": [
+   "-I$ROOT/upstream/headers/xnu/spawn",
+   "-I$ROOT/upstream/headers/xnu",
+   "-include",
+   "pear/iopol.h"
+  ]
  },
  "vm_purgeable_stat": {
   "private": true
  },
  "shutdown": {
-  "private": true
+  "private": true,
+  "cflags": [
+   "-I$ROOT/upstream/headers/launchd",
+   "-I$ROOT/upstream/headers"
+  ]
  },
  "getconf": {
   "private": true
+ },
+ "zprint": {
+  "cflags": [
+   "-I$ROOT/upstream/headers",
+   "-I$ROOT/upstream/headers/Kernel"
+  ]
+ },
+ "gcore": {
+  "cflags": [
+   "-I$ROOT/upstream/headers/dyld",
+   "-I$ROOT/include/System",
+   "-I$ROOT/upstream/headers/xnu",
+   "-include",
+   "pear/bridgeos.h"
+  ]
+ },
+ "reboot": {
+  "private": true,
+  "cflags": [
+   "-I$ROOT/upstream/headers",
+   "-I$ROOT/upstream/headers/launchd"
+  ]
+ },
+ "chpass": {
+  "defs": [
+   "TM_YEAR_BASE=1900",
+   "EPOCH_YEAR=1970"
+  ]
+ },
+ "passwd": {
+  "libs": [
+   "-framework",
+   "CoreFoundation",
+   "-framework",
+   "OpenDirectory",
+   "-lpam"
+  ]
  }
 }

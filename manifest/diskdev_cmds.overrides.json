@@ -1,6 +1,9 @@
 {
  "vsdbutil": {
-  "private": true
+  "private": true,
+  "cflags": [
+   "-I$ROOT/upstream/headers"
+  ]
  },
  "umount": {
   "private": true,
@@ -19,6 +22,27 @@
  },
  "fsck": {
   "droplibs": [
+   "APFS"
+  ]
+ },
+ "mount": {
+  "src": [
+   "$ROOT/src/diskdev_cmds/fskit_support.m",
+   "mount.tproj/mount_tmpfs.c",
+   "edt_fstab/edt_fstab.c",
+   "mount.tproj/mount.c",
+   "mount_flags_dir/mount_flags.c",
+   "disklib/disklib/vfslist.c"
+  ],
+  "cflags": [
+   "-I$ROOT/upstream/diskdev_cmds/disklib",
+   "-I$ROOT/upstream/headers",
+   "-Wno-int-conversion"
+  ],
+  "droplibs": [
+   "FSKit",
+   "LiveFS",
+   "UserManagementLayout",
    "APFS"
   ]
  }

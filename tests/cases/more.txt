@@ -1,0 +1,52 @@
+# diff, cmp, patch, diff3, sdiff
+diff words.txt nums.txt
+diff -u words.txt nums.txt | tail -n +3
+diff -c join1.txt join2.txt | tail -n +3
+diff -y -W 60 join1.txt join2.txt
+diff -q words.txt nums.txt; diff -s nums.txt hard.txt
+diff -rN a b | head -40
+diff -i -w -b tabs.txt tabs.txt; echo $?
+diff -e join1.txt join2.txt
+diff missing words.txt
+cmp words.txt nums.txt
+cmp -l join1.txt join2.txt | head
+cmp nums.txt hard.txt; echo $?
+cmp -s words.txt nums.txt; echo $?
+diff3 join1.txt join2.txt words.txt | head -20
+sdiff -w 60 join1.txt join2.txt
+diff -u join1.txt join2.txt > p.diff; cp join1.txt t.txt; patch t.txt < p.diff; cat t.txt
+diff -u join1.txt join2.txt > p.diff; cp join2.txt t.txt; patch -R t.txt p.diff; cmp t.txt join1.txt && echo same
+# awk
+awk '{print $2, $1}' join1.txt
+awk -F, '{s+=$2} END {print s}' csv.txt
+awk 'BEGIN{for(i=0;i<5;i++) printf "%02d|", i*i; print ""}'
+awk '/fig|pear/{n++; print NR": "$0} END{print n}' words.txt
+awk '{a[$1]++} END{for(k in a) if(a[k]>1) print k, a[k]}' words.txt | sort
+awk 'BEGIN{s="hello world"; print toupper(s), length(s), substr(s,3,4), index(s,"o"), split(s,p,"o"); gsub(/o/,"0",s); print s; printf "%.3f %d %x %c\n", 22/7, "12abc", 255, 65}'
+awk -v n=3 'NR<=n' lines.txt
+awk 'BEGIN{"echo pipe" | getline x; print x; print "to sort\nabc" | "sort"}'
+awk 'BEGIN{print 1/0}'
+# tar (bsdtar) and cpio
+tar -cf t.tar a; tar -tf t.tar
+tar -cf t.tar a; mkdir x; tar -xf t.tar -C x; ls -R x
+tar -czf t.tgz a; tar -tzf t.tgz
+tar -cjf t.tbz a; tar -tvf t.tbz | awk '{print $1, $5, $NF}'
+tar -cJf t.txz words.txt; tar -xOf t.txz words.txt
+tar --zstd -cf t.tzst words.txt; tar -tf t.tzst
+tar -cf - a | tar -tf - | wc -l
+tar -cf t.zip --format zip words.txt; tar -tf t.zip
+tar -xf missing.tar
+find a -type f | cpio -o 2>/dev/null | cpio -it 2>/dev/null
+# less and more on a pipe copy their input
+less words.txt
+less -N join1.txt | cat
+more words.txt
+# other tools added with them
+getconf PATH
+getconf PAGE_SIZE; getconf ARG_MAX; getconf NAME_MAX .
+getconf LINK_MAX bogus
+localedef --help 2>&1 | head -3
+mtree -c -k type,size -p a | grep -v '^#' | head -20
+pgrep -q nosuchprocessname; echo $?
+nohup echo quiet 2>/dev/null; cat nohup.out 2>/dev/null
+su nosuchuser; echo $?

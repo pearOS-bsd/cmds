@@ -1,0 +1,113 @@
+{
+ "lesskey": {
+  "type": "com.apple.product-type.tool",
+  "product": "lessecho",
+  "src": [
+   "less/Source/less/xbuf.c",
+   "less/Source/less/version.c",
+   "less/Source/less/lesskey.c",
+   "less/Source/less/lesskey_parse.c"
+  ],
+  "settings": {
+   "ALWAYS_SEARCH_USER_PATHS": "NO",
+   "COPY_PHASE_STRIP": "YES",
+   "DEBUG_INFORMATION_FORMAT": "dwarf-with-dsym",
+   "GCC_ENABLE_FIX_AND_CONTINUE": "NO",
+   "GCC_MODEL_TUNING": "G5",
+   "PREBINDING": "NO",
+   "PRODUCT_NAME": "$(TARGET_NAME)",
+   "SKIP_INSTALL": "NO",
+   "ZERO_LINK": "NO"
+  },
+  "libs": [],
+  "deps": []
+ },
+ "lessecho": {
+  "type": "com.apple.product-type.tool",
+  "product": "lessecho",
+  "src": [
+   "less/Source/less/lessecho.c"
+  ],
+  "settings": {
+   "ALWAYS_SEARCH_USER_PATHS": "NO",
+   "COPY_PHASE_STRIP": "YES",
+   "DEBUG_INFORMATION_FORMAT": "dwarf-with-dsym",
+   "GCC_ENABLE_FIX_AND_CONTINUE": "NO",
+   "GCC_MODEL_TUNING": "G5",
+   "PREBINDING": "NO",
+   "PRODUCT_NAME": "lessecho",
+   "SKIP_INSTALL": "NO",
+   "ZERO_LINK": "NO"
+  },
+  "libs": [],
+  "deps": []
+ },
+ "less": {
+  "type": "com.apple.product-type.tool",
+  "product": "less",
+  "src": [
+   "less/Source/less/pattern.c",
+   "less/Source/less/cvt.c",
+   "less/Source/less/brac.c",
+   "less/Source/less/ch.c",
+   "less/Source/less/xbuf.c",
+   "less/Source/less/charset.c",
+   "less/Source/less/cmdbuf.c",
+   "less/Source/less/command.c",
+   "less/Source/less/decode.c",
+   "less/Source/less/edit.c",
+   "less/Source/less/filename.c",
+   "less/Source/less/lesskey_parse.c",
+   "less/Source/less/forwback.c",
+   "less/Source/less/help.c",
+   "less/Source/less/ifile.c",
+   "less/Source/less/input.c",
+   "less/Source/less/jump.c",
+   "less/Source/less/line.c",
+   "less/Source/less/linenum.c",
+   "less/Source/less/lsystem.c",
+   "less/Source/less/main.c",
+   "less/Source/less/mark.c",
+   "less/Source/less/optfunc.c",
+   "less/Source/less/option.c",
+   "less/Source/less/opttbl.c",
+   "less/Source/less/os.c",
+   "less/Source/less/output.c",
+   "less/Source/less/position.c",
+   "less/Source/less/prompt.c",
+   "less/Source/less/screen.c",
+   "less/Source/less/search.c",
+   "less/Source/less/signal.c",
+   "less/Source/less/tags.c",
+   "less/Source/less/evar.c",
+   "less/Source/less/ttyin.c",
+   "less/Source/less/version.c"
+  ],
+  "settings": {
+   "ALWAYS_SEARCH_USER_PATHS": "NO",
+   "DEBUG_INFORMATION_FORMAT": "dwarf-with-dsym",
+   "GCC_MODEL_TUNING": "G5",
+   "GCC_PREPROCESSOR_DEFINITIONS": [
+    "SYSDIR='\"/etc\"'",
+    "BINDIR='\"/usr/bin\"'"
+   ],
+   "PRODUCT_NAME": "less",
+   "SKIP_INSTALL": "NO"
+  },
+  "libs": [
+   "/usr/lib/libncurses.dylib"
+  ],
+  "deps": []
+ },
+ "__project__": {
+  "settings": {
+   "GCC_C_LANGUAGE_STANDARD": "gnu99",
+   "GCC_WARN_ABOUT_RETURN_TYPE": "YES",
+   "GCC_WARN_UNUSED_VARIABLE": "YES",
+   "HEADER_SEARCH_PATHS": "$(SRCROOT)",
+   "INSTALL_PATH": "/usr/bin",
+   "PREBINDING": "NO",
+   "SDKROOT": ""
+  }
+ }
+}

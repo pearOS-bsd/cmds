@@ -1,0 +1,23 @@
+{
+ "echo": {
+  "skip": "test helper"
+ },
+ "awk": {
+  "src": [
+   "src/b.c",
+   "src/lex.c",
+   "src/lib.c",
+   "$ROOT/generated/awk/awkgram.tab.c",
+   "src/main.c",
+   "src/parse.c",
+   "src/proctab.c",
+   "src/run.c",
+   "src/tran.c"
+  ],
+  "cflags": [
+   "-I$ROOT/generated/awk",
+   "-I$ROOT/upstream/awk/src"
+  ],
+  "product": "awk"
+ }
+}

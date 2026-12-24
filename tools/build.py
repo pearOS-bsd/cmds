@@ -78,7 +78,8 @@ def header_dirs():
 
 VERSIONS = {'shell_cmds': '329', 'file_cmds': '479', 'system_cmds': '1042.120.1', 'text_cmds': '199',
             'network_cmds': '741.100.2', 'adv_cmds': '237', 'diskdev_cmds': '757',
-            'basic_cmds': '70', 'misc_cmds': '45', 'developer_cmds': '89', 'bash': '144'}
+            'basic_cmds': '70', 'misc_cmds': '45', 'developer_cmds': '89', 'bash': '144',
+            'patch_cmds': '75', 'awk': '40', 'less': '50', 'libarchive': '167.120.3'}
 def xcconfig(path, seen=None):
     """Read an .xcconfig (with #include) into a dict of key -> string."""
     d = {}
@@ -129,10 +130,11 @@ def build(name):
             if k != '__project__' and v.get('type', '').endswith('library.static') and (m.group(1) in (k, v.get('product'), v.get('settings', {}).get('PRODUCT_NAME')) or 'lib' + m.group(1) == k):
                 srcs += v['src']; deplibs.add(l); inlib.update((x, k) for x in v['src']); break
     ys = dict((os.path.basename(x)[:-2], x) for v in man.values() if isinstance(v, dict) for x in v.get('src', []) if x.endswith('.y'))
-    if not ys:
-        ys = dict((f[:-2], os.path.join(dp, f)) for dp, dn, fn in os.walk(src) for f in fn if f.endswith('.y'))
+    for dp, dn, fn in os.walk(src):
+        for f in fn:
+            if f.endswith('.y'): ys.setdefault(f[:-2], os.path.join(dp, f))
     srcs = [ys.get(os.path.basename(x)[:-2], x) if x.startswith('Derived Files') and x.endswith('.c') else x for x in srcs]
-    srcs = list(dict.fromkeys(srcs)); srcs = ov.get('src', srcs)
+    srcs = list(dict.fromkeys(srcs)); srcs = [x.replace('$ROOT', root) for x in ov.get('src', srcs)]
     gen = None
     if any('/BUILT/' in x for x in srcs) and name == 'sh':
         try: gen = gen_sh(out)
@@ -158,8 +160,16 @@ def build(name):
     base += ['-I' + i for i in inc] + cf + [c.replace('$ROOT', root) for c in ov.get('cflags', [])]
     if gen: base += ['-I' + gen]
     libobjs = {}; objs = []; log = ''; usecxx = [False]
-    for s in sorted(srcs, key=lambda x: not x.endswith('.y')):
+    for s in sorted(srcs, key=lambda x: not x.endswith(('.y', '.defs'))):
         p = s if os.path.isabs(s) else resolve(s)
+        if not p and s.endswith('.c') and 'Generated Source/' in s:
+            # getconf: Apple's Xcode rule runs its awk stand-in for gperf on the .gperf files
+            gp = resolve(s.replace('Generated Source/', '')[:-2] + '.gperf')
+            if gp:
+                p = os.path.join(tmp, os.path.basename(s))
+                r = subprocess.run(['awk', '-f', os.path.join(os.path.dirname(gp), 'fake-gperf.awk'), gp], capture_output=True, text=True)
+                if r.returncode: return name, 'FAIL', r.stderr[-800:]
+                open(p, 'w').write(r.stdout)
         if not p: return name, 'FAIL', 'missing source ' + s
         if p.endswith('.y'):
             # parsers are generated once with byacc (public domain) into generated/<repo>/; no yacc/bison needed here
@@ -178,6 +188,12 @@ def build(name):
             c = os.path.join(tmp, os.path.basename(p)[:-2] + '.c')
             r = subprocess.run(['lex', '-o', c, p], cwd=tmp, capture_output=True, text=True); log += r.stderr
             if r.returncode: return name, 'FAIL', log
+            p = c
+        if p.endswith('.defs'):
+            # a MIG interface: the client stubs and their header (Command Line Tools have mig)
+            b = os.path.basename(p)[:-5]; c = os.path.join(tmp, b + 'User.c')
+            r = subprocess.run(['xcrun', 'mig', '-arch', arch, '-isysroot', sdk] + [c.replace('$ROOT', root) for c in ov.get('cflags', []) if c.startswith('-I')] + ['-header', os.path.join(tmp, b + '.h'), '-user', c, '-server', '/dev/null', p], cwd=tmp, capture_output=True, text=True)
+            if r.returncode: return name, 'FAIL', (r.stderr or r.stdout)[-800:]
             p = c
         if not p.endswith(('.c', '.m', '.mm', '.cc', '.cpp')): continue
         o = os.path.join(tmp, re.sub(r'[/]', '_', os.path.relpath(p, src if p.startswith(src) else tmp)) + '.o')

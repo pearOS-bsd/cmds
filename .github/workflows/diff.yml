@@ -10,7 +10,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: build
         run: |
-          for r in shell_cmds file_cmds text_cmds system_cmds diskdev_cmds adv_cmds network_cmds basic_cmds misc_cmds developer_cmds bash; do
+          for r in shell_cmds file_cmds text_cmds system_cmds diskdev_cmds adv_cmds network_cmds basic_cmds misc_cmds developer_cmds bash patch_cmds awk less libarchive; do
             python3 tools/build.py $r --out out -j 3
           done
           sh tools/build-zsh.sh out
@@ -25,7 +25,7 @@ jobs:
         run: |
           R=$PWD/out/root
           sudo python3 tests/difftest.py --ours $R/bin,$R/usr/bin,$R/sbin,$R/usr/sbin --work /private/tmp/dt --report report.json \
-            tests/cases/shell_cmds.txt tests/cases/file_cmds.txt tests/cases/text_cmds.txt tests/cases/meta.txt > run.log 2>&1 || true
+            tests/cases/shell_cmds.txt tests/cases/file_cmds.txt tests/cases/text_cmds.txt tests/cases/meta.txt tests/cases/more.txt > run.log 2>&1 || true
           grep -v '^PASS' run.log || true
           python3 tools/check-diffs.py report.json tests/known-diffs.txt
       - uses: actions/upload-artifact@v4

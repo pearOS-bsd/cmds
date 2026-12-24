@@ -6,16 +6,28 @@
   "private": true
  },
  "ifconfig": {
-  "private": true
+  "private": true,
+  "defs": [
+   "IF_NETEM_MODEL_IOD=2",
+   "IF_NETEM_MODEL_FPD=3"
+  ]
  },
  "kdumpd": {
   "private": true
  },
  "ndp": {
-  "private": true
+  "private": true,
+  "cflags": [
+   "-Wno-int-conversion"
+  ]
  },
  "netstat": {
-  "private": true
+  "private": true,
+  "cflags": [
+   "-I$ROOT/upstream/headers",
+   "-I$ROOT/upstream/headers/xnu",
+   "-Wno-int-conversion"
+  ]
  },
  "ping": {
   "private": true
