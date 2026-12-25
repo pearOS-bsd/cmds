@@ -1,0 +1,35 @@
+# tools the boot scripts use (iso launchd/, overlay/) that had no differential case; read-only, the same machine answers both sides
+ps -p 1 -o pid=,ppid=,user=,comm=
+ps -o pid= -p 1; echo $?
+ps -p 999999; echo $?
+ps -U root -o user= | sort -u
+ps axo pid=,comm= | grep -c launchd >/dev/null; echo $?
+ps -p $$ -o ppid= >/dev/null; echo $?
+ps -q; echo $?
+pgrep -x launchd
+pgrep -x no-such-process; echo $?
+pgrep -l -u root -x launchd
+sysctl -n hw.ncpu
+sysctl -n hw.memsize
+sysctl hw.pagesize kern.ostype kern.maxproc
+sysctl -n kern.boottime | sed 's/usec.*//'
+sysctl -n no.such.name; echo $?
+sysctl -q no.such.name; echo $?
+mount | awk '$3 == "/" { print $2, $3 }'
+mount -Z; echo $?
+df / | awk 'NR == 2 { print $1, $NF }'
+df -P / | head -1
+ifconfig -l | tr ' ' '\n' | grep -x lo0
+ifconfig lo0 | head -4
+ifconfig nosuch0; echo $?
+route -n get 127.0.0.1 | grep -E 'interface|destination'
+netstat -rn | head -3 | tail -1
+hostname
+uname -sm
+uptime | grep -c load
+date -u -r 0
+date -u -r 86400 +%Y%m%d-%H%M%S
+dmesg >/dev/null 2>&1; echo $?
+passwd -x; echo $?
+su no-such-user </dev/null; echo $?
+shutdown; echo $?

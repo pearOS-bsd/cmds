@@ -96,6 +96,15 @@ if 'man' in used:
     os.makedirs(a.root + '/private/etc', exist_ok=True)
     shutil.copyfile(os.path.join(up, 'man', 'man', 'man.conf'), a.root + '/private/etc/man.conf')
     listing.append('/private/etc/man.conf\tman\t644\troot\twheel\tfile')
+# the PAM stacks of the tools that log users in, from the same projects, at the Mac's path (/etc is /private/etc there)
+PAM = {'su': [('shell_cmds/su/su.pam', 'su')], 'login': [('system_cmds/login/pam.d/login', 'login'), ('system_cmds/login/pam.d/login.term', 'login.term')],
+       'passwd': [('system_cmds/passwd/passwd.pam', 'passwd')], 'chkpasswd': [('system_cmds/chkpasswd/chkpasswd.pam', 'chkpasswd')]}
+for tool, files in PAM.items():
+    if tool not in used: continue
+    for src, name in files:
+        os.makedirs(a.root + '/private/etc/pam.d', exist_ok=True)
+        shutil.copyfile(os.path.join(up, src), a.root + '/private/etc/pam.d/' + name); os.chmod(a.root + '/private/etc/pam.d/' + name, 0o644)
+        listing.append('/private/etc/pam.d/%s\t%s\t644\troot\twheel\tfile' % (name, src.split('/')[0]))
 open(a.root + '.list', 'w').write('\n'.join(listing) + '\n')
 left = sorted(set(built) - used)
 print('staged %d paths of %d tools; not installed by macOS: %s' % (len(listing), len(used), ' '.join(left)))
