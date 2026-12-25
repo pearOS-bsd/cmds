@@ -3,5 +3,8 @@ which sh
 which -a sh
 ipcs -a | head -1
 ipcs -M | head -2
-# pgrep asks sysmond, which serves only programs signed with Apple's entitlement
+# pgrep asks sysmond, which serves only programs with the entitlement com.apple.sysmond.client; ours is signed ad hoc with it, and a Mac with SIP
+# on kills such a program (Killed: 9). On pearOS it runs.
 pgrep -q nosuchprocessname; echo $?
+# strip names itself by the developer folder it runs from: the runner's Mac has Xcode selected, ours is at the Command Line Tools path
+install -s words.txt inst.out
