@@ -3,7 +3,8 @@
   "private": true,
   "libs": [
    "-lsysmon"
-  ]
+  ],
+  "entitlements": "pkill/entitlements.plist"
  },
  "ps": {
   "private": true

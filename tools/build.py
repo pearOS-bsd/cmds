@@ -229,6 +229,10 @@ def build(name):
     r = subprocess.run(['clang++' if usecxx[0] else 'clang', '-arch', arch, '-isysroot', sdk, '-mmacosx-version-min=' + str(st.get('MACOSX_DEPLOYMENT_TARGET', '14.0'))] + objs + lf + libs + ['-o', exe],
                        capture_output=True, text=True)
     if r.returncode: return name, 'FAIL', (r.stderr or r.stdout)[-1500:]
+    if ov.get('entitlements'):
+        # signed with the entitlements Apple's project gives the tool, where a daemon asks for them (sysmond: com.apple.sysmond.client)
+        r = subprocess.run(['codesign', '-s', '-', '-f', '--entitlements', os.path.join(src, ov['entitlements']), exe], capture_output=True, text=True)
+        if r.returncode: return name, 'FAIL', r.stderr[-800:]
     return name, 'OK', prod
 
 only = [x for x in a.only.split(',') if x]
