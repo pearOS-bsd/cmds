@@ -10,7 +10,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: build
         run: |
-          for r in shell_cmds file_cmds text_cmds system_cmds diskdev_cmds adv_cmds network_cmds basic_cmds misc_cmds developer_cmds bash patch_cmds awk less libarchive; do
+          for r in shell_cmds file_cmds text_cmds system_cmds diskdev_cmds adv_cmds network_cmds basic_cmds misc_cmds developer_cmds bash patch_cmds awk less libarchive cctools; do
             python3 tools/build.py $r --out out -j 3
           done
           sh tools/build-zsh.sh out

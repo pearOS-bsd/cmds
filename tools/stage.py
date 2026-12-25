@@ -61,6 +61,14 @@ for r in rows:
             if p in built and os.path.basename(path) in v.split(): name = p
     if not name: continue
     repo, src, target = built[name]
+    if path == '/usr/bin/strip':
+        # on the Mac an xcrun shim that runs the Command Line Tools' strip; here a script that runs it from where that one is, so it names itself as Apple's does
+        real_path = '/Library/Developer/CommandLineTools/usr/bin/strip'
+        os.makedirs(os.path.dirname(a.root + real_path), exist_ok=True); os.makedirs(a.root + '/usr/bin', exist_ok=True)
+        shutil.copyfile(src, a.root + real_path); os.chmod(a.root + real_path, 0o755); used.add(name)
+        open(a.root + path, 'w').write('#!/bin/sh\nexec %s "$@"\n' % real_path); os.chmod(a.root + path, 0o755)
+        listing.append('%s\t%s\t755\troot\twheel\tfile' % (real_path, repo)); listing.append('%s\t%s\t755\troot\twheel\tfile' % (path, repo))
+        continue
     dst = a.root + path
     os.makedirs(os.path.dirname(dst), exist_ok=True)
     used.add(name)
@@ -83,6 +91,11 @@ if os.path.isdir(z):
             else: shutil.copyfile(src, dst); os.chmod(dst, os.stat(src).st_mode & 0o777); kind = 'file'
             listing.append('%s\t%s\t%o\t%s\t%s\t%s' % (path, 'zsh', os.lstat(src).st_mode & 0o777, 'root', 'wheel', kind))
     used.add('zsh')
+# man's configuration, at the Mac's path
+if 'man' in used:
+    os.makedirs(a.root + '/private/etc', exist_ok=True)
+    shutil.copyfile(os.path.join(up, 'man', 'man', 'man.conf'), a.root + '/private/etc/man.conf')
+    listing.append('/private/etc/man.conf\tman\t644\troot\twheel\tfile')
 open(a.root + '.list', 'w').write('\n'.join(listing) + '\n')
 left = sorted(set(built) - used)
 print('staged %d paths of %d tools; not installed by macOS: %s' % (len(listing), len(used), ' '.join(left)))

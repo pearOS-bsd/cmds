@@ -25,6 +25,8 @@ No Apple binary, framework or artwork is in this repository.
 | `upstream/less` | apple-oss-distributions/less (less-50) | `7e433f3` | less licence (BSD-like, `less/LICENSE`) or GPL-3; taken under the less licence | none |
 | `upstream/libarchive` | apple-oss-distributions/libarchive (libarchive-167.120.3): `tar`, `cpio`, `libarchive_fe`, headers of `libarchive` (the library itself is the Mac's) | `5649597` | BSD per file | tests, autoconf and CMake build files |
 | `upstream/xnu-headers` | apple-oss-distributions/xnu (xnu-12377.121.6): the headers with the PRIVATE parts that the SDK strips | `ac9718f` | APSL 2.0 | only the headers the tools include |
+| `upstream/cctools` | apple-oss-distributions/cctools (cctools-994.1): what `strip` needs (`misc/strip.c`, `libstuff/`, `include/`) | `6f30194` | APSL 2.0 (`cctools/APPLE_LICENSE`) | everything else; `libstuff/lto.c`, `llvm.c`, `coff_bytesex.c`; the GPL headers `include/{coff,elf,opcode,gnu}` |
+| `upstream/man` | apple-oss-distributions/man (man-62): the `man` script (also `manpath`, `apropos`, `whatis`) and `man.conf` | `248fab9` | BSD-2-Clause | tests |
 
 `file_cmds/gzip/gzip.c` says "GPL free gzip using zlib": it is the BSD gzip, not GNU.
 Checked with `grep -rl "General Public"`: apart from man pages and the excluded `jq/`, no file carries a GPL header.

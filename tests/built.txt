@@ -19,6 +19,7 @@ bash recho
 bash zecho
 basic_cmds mesg
 basic_cmds write
+cctools strip
 developer_cmds asa
 developer_cmds ctags
 developer_cmds indent
