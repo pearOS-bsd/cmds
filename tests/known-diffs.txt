@@ -8,3 +8,5 @@ ipcs -M | head -2
 pgrep -q nosuchprocessname; echo $?
 # strip names itself by the developer folder it runs from: the runner's Mac has Xcode selected, ours is at the Command Line Tools path
 install -s words.txt inst.out
+# Apple's ps reads the command of pid 1 with com.apple.system-task-ports.read, which an ad-hoc build cannot have: ours prints (launchd)
+ps -p 1 -o pid=,ppid=,user=,comm=
