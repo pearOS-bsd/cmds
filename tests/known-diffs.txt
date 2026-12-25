@@ -10,3 +10,7 @@ pgrep -q nosuchprocessname; echo $?
 install -s words.txt inst.out
 # Apple's ps reads the command of pid 1 with com.apple.system-task-ports.read, which an ad-hoc build cannot have: ours prints (launchd)
 ps -p 1 -o pid=,ppid=,user=,comm=
+# the same kill of the ad-hoc entitled pgrep on the CI Mac, for the cases of tests/cases/boot.txt
+pgrep -x launchd
+pgrep -x no-such-process; echo $?
+pgrep -l -u root -x launchd
